@@ -8,7 +8,7 @@ use crkovnik_core::{
 use gloo_net::http::{Request, Response};
 use leptos::{prelude::*, task::spawn_local};
 
-use crate::{App, VERSION, api, news::ReleaseNotes, notifications, store, today, use_app};
+use crate::{App, VERSION, api, native, news::ReleaseNotes, store, today, use_app};
 
 #[derive(Clone, PartialEq)]
 pub struct Update {
@@ -61,7 +61,7 @@ pub fn UpdateSheet() -> impl IntoView {
     let app = use_app();
     let download = move |_| {
         spawn_local(async move {
-            if notifications::open_download().await.is_err() {
+            if native::open_download().await.is_err() {
                 app.say(format!("Prenosa ni mogoče odpreti. Obišči {}", api::BASE));
             }
         });

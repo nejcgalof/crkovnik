@@ -1,1001 +1,984 @@
-abeceda
-admiral
-advokat
-agregat
-aktiven
-akvarij
-almanah
-amandma
-analiza
-anemija
-apartma
-apnenec
-apostol
-aranžma
-artikel
-aspirin
-atomski
-atribut
-avenija
-avtobus
-avtomat
-bankrot
-barvilo
-begunec
-biblija
-bienale
-bilanca
-biomasa
-bistven
-bivanje
-blazina
-bližina
-bližnji
-blokada
-boginja
-bojišče
-bolezen
-bolnica
-bombnik
-božiček
-braniti
-breskev
-brigada
-brisača
-brošura
-brskati
-budizem
-celoten
-celovit
-cenzura
-ciciban
-čaroben
-časopis
-častiti
-častnik
-čebelar
-čeljust
-četrtek
-čistilo
-čistiti
-čistost
-članica
-črpalka
-čudaški
-čudovit
-dejanje
-dejaven
-dejstvo
-delavec
-delaven
-delavka
-delegat
-deležen
-delitev
-desnica
-deževje
-diagram
-diamant
-dihanje
-diploma
-dirkati
-diskurz
-dnevnik
-dobiček
-dobrava
-dobrina
-dobrota
-dodatek
-dodaten
-dogodek
-dogovor
-dohodek
-dojenje
-dolgčas
-določen
-dolžina
-dolžnik
-domačin
-domneva
-donator
-dosežek
-dosežen
-dostava
-dragulj
-društvo
-družina
-družiti
-duhovit
-dvigalo
-dvojček
-dvojica
-dvojnik
-dvomiti
-dvorana
-edinost
-element
-enačiti
-enakost
-epizoda
-erozija
-favorit
-februar
-fenomen
-filozof
-finance
-formula
-frizura
-gasilec
-general
-gibanje
-gladina
-glasilo
-glasnik
-glavica
-glavnik
-gledati
-gleženj
-globina
-gnojilo
-gojenje
-golazen
-golobič
-gorenji
-gorovje
-gostota
-govorec
-graditi
-gradivo
-gradnik
-gradnja
-grafika
-grmovje
-grofica
-grozdje
-grožnja
-grščina
-higiena
-hipnoza
-hitrost
-honorar
-hraniti
-hudoben
-idealen
-igralec
-igralka
-igranje
-igrišče
-iluzija
-imetnik
-imperij
-interes
-inzulin
-inženir
-ironija
-iskalec
-iskanje
-iskrica
-izbrati
-izcedek
-izčrpan
-izdelek
-izgovor
-izjemen
-izkušen
-izpisek
-izpoved
-izračun
-izrazit
-izreden
-izurjen
-izvedba
-izviren
-izvleči
-izzvati
-jabolko
-jamčiti
-jamstvo
-jaslice
-jasnost
-jastreb
-javnost
-jubilej
-kabinet
-kajenje
-kamenje
-kancler
-kapetan
-kapital
-kapitan
-kapsula
-karavan
-kariera
-kartica
-katalog
-katedra
-katolik
-kavarna
-kazalec
-kislina
-kislost
-kladivo
-klicati
-klinika
-ključen
-klobasa
-kmetija
-kolagen
-koledar
-kolegij
-kolesar
-komisar
-komplet
-koncept
-koncern
-koncert
-končati
-kongres
-konsenz
-kontakt
-konzola
-kopanje
-kopitar
-kopriva
-korenje
-koridor
-kostanj
-košarka
-kotiček
-kovanec
-kovanje
-kozarec
-kozolec
-kozorog
-krajina
-kratica
-krčenje
-krepiti
-krepost
-kristal
-krivica
-krompir
-kronika
-krožiti
-krožnik
-kršitev
-krutost
-kuhanje
-kuhinja
-kultura
-kuverta
-kvadrat
-kvartet
-lastnik
-ledenik
-ledvica
-legenda
-lekarna
-lekcija
-letalec
-letnica
-levičar
-ležišče
-licenca
-listina
-ljubica
-ljubiti
-lobanja
-ločitev
-ločnica
-logičen
-logotip
-lokalni
-lovilec
-magazin
-maraton
-marinec
-maskota
-maščoba
-materin
-mavrica
-medalja
-meglica
-mehanik
-menjati
-menjava
-merilec
-meritev
-mešanje
-metalec
-metanje
-milijon
-mineral
-minimum
-misijon
-misliti
-mladina
-mladost
-množica
-množina
-moderen
-modrost
-mogočen
-mojster
-molitev
-monitor
-monolog
-monopol
-montaža
-moškost
-motenje
-možakar
-možnost
-mravlja
-mučenik
-mustang
-muzikal
-nabrati
-nadloga
-nadškof
-nagovor
-nagrada
-nalepka
-naložba
-naložen
-namizje
-napačen
-napitek
-naporen
-napoved
-naprava
-naraven
-narečje
-naročje
-naselje
-nastati
-natakar
-natečaj
-naučiti
-navaden
-navadno
-navedba
-navesti
-navijač
-nebeški
-nedelja
-negotov
-nejasen
-nemiren
-nemočen
-nemogoč
-nenaden
-neroden
-nesreča
-netopir
-neuspeh
-nevaren
-nevesta
-neviden
-nevihta
-nezgoda
-nežnost
-nogomet
-nosilec
-nosilka
-nosorog
-novinar
-novinec
-nujnost
-občutek
-občutje
-obdobje
-obličje
-obljuba
-območje
-obračun
-obramba
-obrazec
-obrežje
-obrniti
-obrobje
-obrtnik
-obsežen
-obsodba
-obširen
-obtožba
-obuditi
-obvezen
-obzidje
-obzorje
-oceniti
-očiščen
-očitati
-odbijač
-odbojka
-oddelek
-odgovor
-odkriti
-odličen
-odločba
-odlomek
-odmerek
-odmeven
-odnesti
-odobren
-odpirač
-odporen
-odpoved
-odprava
-odpreti
-odprtje
-odrezan
-odsoten
-odtenek
-odvisen
-odvzeti
-odzvati
-ogorčen
-ograjen
-ogrlica
-ogrodje
-ogromen
-ogrožen
-okolica
-okostje
-okrasek
-okrasje
-okrašen
-okrilje
-okrogel
-okrožje
-oktober
-okusiti
-omarica
-omejiti
-omeniti
-omrežje
-opatija
-opaziti
-opisati
-oporoka
-oprijem
-orjaški
-osnutek
-ostanek
-otresti
-ovirati
-ozemlje
-ozirati
-označba
-ozračje
-oživiti
-pacient
-pameten
-paprika
-paradiž
-partija
-partner
-pasijon
-patriot
-pazljiv
-pedagog
-pekarna
-peljati
-pesnica
-peščica
-petelin
-peterka
-pianist
-pigment
-pijanec
-pingvin
-pisanje
-pisarna
-placebo
-plačati
-plačilo
-pladenj
-plakati
-plaketa
-planika
-planina
-planota
-plavati
-plesati
-plezati
-pločnik
-ploskev
-ploščad
-plošček
-plovilo
-pobočje
-počasen
-početje
-počitek
-počutje
-podatek
-podgana
-podlaga
-podoben
-podpora
-podreti
-poezija
-pogodba
-pogojen
-pogorje
-pogovor
-pogumen
-pohvala
-poizkus
-pojesti
-pokriti
-polbrat
-poletje
-policaj
-poligon
-polnilo
-polotok
-položaj
-položen
-ponosen
-ponoven
-ponudba
-popevka
-poplava
-poražen
-poreklo
-portret
-porušen
-poseben
-poslati
-postati
-postava
-potenje
-potepuh
-potomec
-potopis
-potreba
-povelje
-povodec
-površje
-povzeti
-pozdrav
-poznati
-pozoren
-požirek
-pragozd
-pravica
-pravilo
-pravnik
-praznik
-prebava
-predati
-predlog
-predmet
-prednik
-predpis
-predrag
-pregled
-prehlad
-prejeti
-preklic
-prekrit
-premier
-premlad
-prenova
-preplah
-preplet
-preseči
-preskok
-preskus
-prestiž
-prestol
-prestop
-pretres
-prevrat
-prevzem
-pričeti
-priimek
-prijava
-prijeti
-prilika
-primera
-princip
-prireja
-priseči
-pristan
-pristaš
-pristen
-pristop
-pritisk
-prizvok
-problem
-produkt
-program
-projekt
-prositi
-prostor
-prošnja
-protein
-protest
-prvenec
-pšenica
-publika
-pulover
-pustiti
-puščati
-puščava
-puščica
-rabljen
-ranljiv
-ravnati
-ravnina
-razbiti
-razcvet
-razglas
-razgled
-razkroj
-razlaga
-razlika
-razplet
-razpoka
-razumen
-rdečina
-reaktor
-redkost
-referat
-refleks
-reforma
-reklama
-replika
-resnica
-resnost
-rešitev
-revizor
-rezanje
-rezerva
-režiser
-ribolov
-risanka
-rodbina
-rodnost
-rojstvo
-rokomet
-rokopis
-romanca
-romanje
-rubrika
-ruščina
-sajenje
-samorog
-samotar
-sanjati
-satelit
-segment
-sekcija
-sekunda
-selitev
-seminar
-senator
-sendvič
-sesalec
-sesanje
-sestava
-shramba
-sijajen
-silovit
-simptom
-sindrom
-sinonim
-sinteza
-skakati
-skladba
-skladen
-sklican
-skočiti
-skrbeti
-skrbnik
-skrinja
-skromen
-skupina
-slabost
-sladica
-slasten
-slatina
-slediti
-slednji
-slikati
-slišati
-slutiti
-služiti
-smejati
-smetana
-smodnik
-snemati
-soavtor
-sočutje
-sodišče
-sodnica
-sodoben
-sodstvo
-sojenje
-soočiti
-soroden
-soseska
-sošolec
-soteska
-sotočje
-sožalje
-sožitje
-spekter
-speljan
-splošen
-spočiti
-spojina
-spontan
-sponzor
-spoznan
-sprehod
-sprejem
-sprevod
-spuščen
-sramota
-srečati
-sredica
-sredina
-stadion
-starost
-staviti
-stenski
-stikalo
-stojalo
-stolček
-stolpec
-stopalo
-stopiti
-stopnja
-storiti
-stotnik
-stranka
-strateg
-stražar
-strgalo
-strošek
-strupen
-subjekt
-suknjič
-sumljiv
-sušilec
-suveren
-svarilo
-svetnik
-svetost
-sveženj
-svoboda
-šampion
-ščititi
-ščitnik
-šibkost
-širitev
-škandal
-škofija
-školjka
-šolanje
-šolstvo
-štafeta
-število
-študent
-tableta
-tablica
-tajnica
-tajnost
-taktika
-tekstil
-telefon
-tempelj
-teorija
-tesnoba
-težaven
-težišče
-težnost
-tipičen
-tiskati
-tkanina
-točnost
-tolažba
-toplice
-toplota
-torbica
-tornado
-tovariš
-tovarna
-tožilec
-tožilka
-trajati
-trajekt
-traktor
-tramvaj
-travnik
-trčenje
-trditev
-trdnost
-trening
-trgovec
-tribuna
-trojica
-tropski
-truditi
-trženje
-tržišče
-tržnica
-turizem
-turneja
-tvegati
-tvoriti
-ubežati
-učbenik
-učenjak
-učitelj
-uganiti
-ugibati
-ugleden
-ugoditi
-ujetnik
-ukiniti
-ukinjen
-ukraden
-ukrasti
-ultimat
-umetnik
-umikati
-umiriti
-umirjen
-uničiti
-upirati
-uporaba
-upornik
-uradnik
-urediti
-urednik
-urejati
-urjenje
-uspešen
-ustreči
-utišati
-utopija
-utrditi
-utrinek
-uvajati
-užaljen
-uživati
-vajenec
-varnost
-varovan
-varstvo
-varuška
-vdanost
-večnost
-vednost
-velikan
-veljati
-verjeti
-verzija
-veselje
-vesolje
-vestnik
-veščina
-veteran
-viadukt
-vidnost
-violina
-vitamin
-viteški
-vizitka
-vladati
-vložiti
-vmesnik
-vodenje
-vodnica
-vodnjak
-vodovod
-vodstvo
-vojščak
-vojvoda
-volumen
-votlina
-voziček
-vozišče
-vpisati
-vpliven
-vpogled
-vračati
-vračilo
-vranica
-vrhunec
-vrnitev
-vročica
-vročina
-vrstica
-vršilec
-vrtenje
-vrtinec
-vrtnica
-vsebina
-vzdevek
-vzdušje
-vzornik
-zabaven
-začasen
-začetek
-začimba
-začuden
-zadetek
-zadruga
-zagnati
-zagovor
-zahteva
-zahvala
-zajeten
-zajetje
-zakonik
-zakopan
-zaledje
-založba
-zametek
-zamisel
-zanesti
-zanimiv
-zaostal
-zapoved
-zapreti
-zaprtje
-zarodek
-zasedba
-zaselek
-zasesti
-zasluga
-zasnova
-zaspati
-zastava
-zaščita
-zatreti
-zaupati
-zaupnik
-zaužiti
-zaveden
-zavetje
-zavitek
-zavreči
-zaznati
-zaznava
-zbežati
-zbirati
-zbornik
-zbuditi
-zdravje
-združba
-zdržati
-zelišče
-zgoditi
-zgradba
-zgrožen
-zibelka
-zlatnik
-zlomiti
-zmagati
-znanost
-znebiti
-znižati
-zorenje
-zrelost
-zvočnik
-zvonček
-žalitev
-žarišče
-žarnica
-želodec
-žičnica
-živahen
-županja
-župnija
-žuželka
+abeceda: črke jezika v ustaljenem zaporedju
+admiral: najvišji častnik mornarice; pisan metulj
+advokat: odvetnik
+agregat: naprava, ki sama proizvaja elektriko
+aktiven: dejaven
+akvarij: steklena posoda za ribe
+almanah: letni zbornik
+amandma: predlog za spremembo zakona
+analiza: razčlenitev na dele za boljše razumevanje
+anemija: slabokrvnost
+apartma: stanovanje za goste
+apnenec: usedlinska kamnina, značilna za Kras
+apostol: vsak od dvanajstih Kristusovih učencev
+aranžma: cvetlična kompozicija ali organizirano potovanje
+artikel: izdelek v prodaji
+aspirin: znano zdravilo proti bolečinam in vročini
+atomski: povezan z atomom
+atribut: značilna lastnost
+avenija: široka mestna ulica z drevoredom
+avtobus: veliko vozilo za prevoz potnikov
+avtomat: naprava, ki dela samodejno
+bankrot: finančni propad
+barvilo: snov za barvanje
+begunec: kdor pribeži pred vojno ali preganjanjem
+biblija: sveto pismo
+bienale: prireditev vsaki dve leti
+bilanca: prikaz premoženja in dolgov
+biomasa: rastlinska in živalska snov, tudi za gorivo
+bistven: najpomembnejši
+bivanje: življenje na določenem kraju
+blazina: mehka podloga za glavo
+bližina: majhna oddaljenost
+bližnji: tak, ki je blizu
+blokada: zapora poti ali dostopa
+boginja: božanstvo ženskega spola
+bojišče: kraj spopada
+bolezen: motnja zdravja
+bolnica: ustanova za zdravljenje; ženska, ki je bolna
+bombnik: letalo za odmetavanje bomb
+božiček: belobrad mož, ki prinaša darila
+braniti: varovati pred napadom
+breskev: sočno koščičasto sadje z žametno kožico
+brigada: velika vojaška ali delovna enota
+brisača: blago za brisanje telesa
+brošura: tanka, mehko vezana knjižica
+brskati: iskati po stvareh ali spletu
+budizem: vera, ki izhaja iz Budovega nauka
+celoten: tak, ki mu nič ne manjka
+celovit: tak, ki zajema vse dele
+cenzura: uradni nadzor nad objavami
+ciciban: predšolski otrok
+čaroben: čudovit, kot bi bil začaran
+časopis: tiskan občasnik z novicami
+častiti: izkazovati spoštovanje; plačati drugim pijačo
+častnik: vojak z višjim činom
+čebelar: kdor goji čebele
+čeljust: kost, v kateri so zobje
+četrtek: četrti dan v tednu
+čistilo: sredstvo za čiščenje
+čistiti: odstranjevati umazanijo
+čistost: stanje brez umazanije ali primesi
+članica: ženska, ki pripada organizaciji
+črpalka: naprava za premikanje tekočin
+čudaški: nenavaden v vedenju
+čudovit: izredno lep
+dejanje: kar kdo stori; del gledališke igre
+dejaven: tak, ki veliko dela
+dejstvo: kar je resnično
+delavec: kdor opravlja fizično ali plačano delo
+delaven: tak, ki rad dela
+delavka: ženska, ki dela v podjetju
+delegat: izvoljeni zastopnik
+deležen: tak, ki kaj prejme
+delitev: razdelitev na dele
+desnica: desna roka ali stranke desno od sredine
+deževje: dolgotrajen dež
+diagram: grafični prikaz podatkov
+diamant: najtrši in zelo dragocen kamen
+dihanje: vdihavanje in izdihavanje
+diploma: listina o končanem študiju
+dirkati: tekmovati v hitrosti
+diskurz: način govora o določeni temi
+dnevnik: zapiski po dnevih ali televizijska poročila
+dobiček: prihodek, zmanjšan za stroške
+dobrava: svetel gozd na ravnini
+dobrina: kar zadovoljuje potrebe ljudi
+dobrota: lastnost dobrega človeka; okusna jed
+dodatek: kar se doda
+dodaten: tak, ki se pridruži obstoječemu
+dogodek: kar se zgodi
+dogovor: sporazum
+dohodek: zasluženi denar
+dojenje: hranjenje otroka na prsih
+dolgčas: neprijeten občutek, ko ni kaj početi
+določen: točno opredeljen
+dolžina: razsežnost od začetka do konca
+dolžnik: kdor mora vrniti denar
+domačin: kdor živi v kraju
+domneva: neprepričana trditev
+donator: kdor podari denar ali opremo
+dosežek: uspešen rezultat
+dosežen: tak, do katerega je kdo prišel
+dostava: prinašanje blaga na dom
+dragulj: dragocen brušen kamen
+društvo: prostovoljno združenje ljudi
+družina: starši z otroki
+družiti: povezovati v skupino
+duhovit: tak, ki se zna domiselno šaliti
+dvigalo: naprava za prevoz med nadstropji
+dvojček: eden od dveh hkrati rojenih otrok
+dvojica: dva skupaj
+dvojnik: človek, ki je komu zelo podoben
+dvomiti: ne biti prepričan
+dvorana: velik prostor za prireditve
+edinost: enotnost, sloga
+element: osnovna snov ali sestavni del
+enačiti: imeti za enako
+enakost: stanje, ko so vsi enaki
+epizoda: posamezen del nadaljevanke
+erozija: odnašanje zemlje z vodo ali vetrom
+favorit: pričakovani zmagovalec
+februar: drugi mesec v letu
+fenomen: izjemen pojav ali človek
+filozof: mislec, ki preučuje temeljna vprašanja
+finance: denarne zadeve
+formula: zapis pravila s simboli; dirkalnik
+frizura: pričeska
+gasilec: kdor gasi požare
+general: visok vojaški častnik
+gibanje: spreminjanje lege
+gladina: površina mirne vode
+glasilo: časopis organizacije
+glasnik: kdor prinaša sporočila
+glavica: majhna glava, na primer solate
+glavnik: priprava za česanje
+gledati: usmerjati oči
+gleženj: sklep med nogo in stopalom
+globina: razdalja od vrha do dna
+gnojilo: snov za boljšo rast rastlin
+gojenje: skrb za rast rastlin ali živali
+golazen: gomazeče živali, mrčes
+gorenji: tak, ki je zgoraj
+gorovje: povezana skupina gora
+gostota: razmerje med maso in prostornino
+govorec: kdor govori pred občinstvom
+graditi: postavljati stavbo
+gradivo: material ali zbrani podatki
+gradnik: sestavni del večje celote
+gradnja: postavljanje stavb
+grafika: odtis umetniške risbe
+grmovje: več grmov skupaj
+grofica: plemkinja, grofova žena
+grozdje: plod vinske trte
+grožnja: napoved česa hudega
+grščina: jezik Grkov
+higiena: skrb za čistočo in zdravje
+hipnoza: spanju podobno stanje, vzbujeno s sugestijo
+hitrost: pot, opravljena v določenem času
+honorar: plačilo za avtorsko delo
+hraniti: dajati hrano ali spravljati
+hudoben: tak, ki dela zlo
+idealen: popoln
+igralec: kdor igra
+igralka: ženska, ki igra na odru ali v filmu
+igranje: ukvarjanje z igro ali glasbilom
+igrišče: prostor za igro
+iluzija: varljiva predstava
+imetnik: kdor ima kaj v lasti
+imperij: velika, mogočna država
+interes: zanimanje ali korist
+inzulin: hormon, ki uravnava sladkor v krvi
+inženir: strokovnjak z visoko tehnično izobrazbo
+ironija: posmeh, izražen z nasprotnim pomenom
+iskalec: kdor kaj išče
+iskanje: prizadevanje kaj najti
+izbrati: odločiti se za eno možnost
+izcedek: tekočina, ki se izceja
+izčrpan: popolnoma utrujen
+izdelek: kar je narejeno
+izgovor: opravičilo ali način izrekanja glasov
+izjemen: tak, ki zelo odstopa od navadnega
+izkušen: tak, ki ima veliko izkušenj
+izpisek: povzet zapis iz knjige ali evidence
+izpoved: odkrito razkritje osebnega
+izračun: rezultat računanja
+izrazit: jasno opazen
+izreden: nenavadno dober
+izurjen: z vajo usposobljen
+izvedba: uresničitev načrta ali nastop
+izviren: nov, neposneman
+izvleči: potegniti ven
+izzvati: povabiti na boj ali povzročiti
+jabolko: okroglo sadje z jablane
+jamčiti: zagotavljati za kaj
+jamstvo: zagotovilo
+jaslice: božična upodobitev hleva; varstvo najmlajših
+jasnost: razumljivost ali svetlost
+jastreb: ptica ujeda s širokimi krili
+javnost: vsi ljudje v družbi
+jubilej: okrogla obletnica
+kabinet: delovna soba ali predsednikovi sodelavci
+kajenje: vdihavanje tobačnega dima
+kamenje: več kamnov skupaj
+kancler: predsednik vlade v Nemčiji ali Avstriji
+kapetan: poveljnik ladje ali vodja moštva
+kapital: denar, vložen za dobiček
+kapitan: poveljnik ladje; prvi v moštvu
+kapsula: majhen ovoj z zdravilom ali vesoljska kabina
+karavan: osebni avto z velikim prtljažnikom
+kariera: poklicna pot
+kartica: majhna plastična ploščica za plačevanje
+katalog: urejen seznam izdelkov
+katedra: učiteljeva miza ali oddelek fakultete
+katolik: pripadnik katoliške cerkve
+kavarna: lokal, kjer strežejo kavo
+kazalec: prst poleg palca ali del ure
+kislina: jedka snov, nasprotna bazi
+kislost: lastnost kislega
+kladivo: orodje za zabijanje žebljev
+klicati: z glasom ali telefonom iskati stik
+klinika: bolnišnica za zdravljenje in študij
+ključen: odločilen
+klobasa: v črevo nadevano meso
+kmetija: posest z njivami in živino
+kolagen: beljakovina v koži in vezivu
+koledar: pregled dni v letu
+kolegij: skupina vodilnih ali zavod
+kolesar: kdor se vozi s kolesom
+komisar: uradnik s posebnimi pooblastili
+komplet: skupina stvari, ki sodijo skupaj
+koncept: osnovna zamisel
+koncern: skupina povezanih podjetij
+koncert: javni glasbeni nastop
+končati: priti do konca
+kongres: veliko strokovno ali politično zborovanje
+konsenz: soglasje vseh
+kontakt: stik
+konzola: nosilec v steni ali igralna naprava
+kopanje: umivanje v vodi ali delanje jame
+kopitar: žival s kopiti, na primer konj
+kopriva: pekoča zdravilna rastlina
+korenje: oranžna korenasta zelenjava
+koridor: ozek hodnik ali pas ozemlja
+kostanj: drevo z rjavimi plodovi za pečenje
+košarka: igra z metanjem žoge v obroč
+kotiček: majhen, prijeten prostor
+kovanec: kovinski denar
+kovanje: oblikovanje kovine z udarci
+kozarec: steklena posoda za pitje
+kozolec: slovenska lesena naprava za sušenje sena
+kozorog: gorska žival z velikimi rogovi; nebesno znamenje
+krajina: pokrajina
+kratica: okrajšava iz začetnih črk
+krčenje: zmanjševanje dolžine ali obsega
+krepiti: delati močnejše
+krepost: moralna vrlina
+kristal: trdna snov pravilnih oblik ali brušeno steklo
+krivica: nepravično dejanje
+krompir: gomolj za pire in pomfrit
+kronika: zapis dogodkov po časovnem redu
+krožiti: gibati se v krogu
+krožnik: plitva posoda za jed
+kršitev: neupoštevanje pravila
+krutost: velika okrutnost
+kuhanje: pripravljanje jedi
+kuhinja: prostor za pripravo hrane
+kultura: umetnost in način življenja skupnosti
+kuverta: ovojnica za pismo
+kvadrat: lik s štirimi enakimi stranicami
+kvartet: skupina štirih glasbenikov
+lastnik: kdor ima kaj v lasti
+ledenik: velika gmota ledu v gorah
+ledvica: organ, ki izloča seč
+legenda: izročilo o svetniku ali razlaga znakov
+lekarna: prodajalna zdravil
+lekcija: učna ura ali nauk
+letalec: kdor upravlja letalo
+letnica: številka leta
+levičar: kdor uporablja predvsem levo roko
+ležišče: prostor za spanje
+licenca: uradno dovoljenje
+listina: uradni dokument
+ljubica: ljubljena ženska ali zunajzakonska partnerka
+ljubiti: čutiti ljubezen
+lobanja: kosti glave
+ločitev: razveza zakona
+ločnica: meja med dvema stvarema
+logičen: tak, ki je v skladu z razumom
+logotip: grafični znak podjetja
+lokalni: povezan z določenim krajem
+lovilec: kdor ali kar lovi
+magazin: ilustrirana revija ali skladišče
+maraton: tek na 42 kilometrov
+marinec: pripadnik ameriške mornariške pehote
+maskota: predmet ali figura, ki prinaša srečo
+maščoba: mastna snov
+mavrica: barvni lok na nebu po dežju
+medalja: odlikovanje za uspeh
+meglica: rahla megla ali oblak plina v vesolju
+mehanik: kdor popravlja stroje
+menjati: dati eno za drugo
+menjava: zamenjava
+merilec: kdor ali kar meri
+meritev: ugotavljanje velikosti
+mešanje: združevanje snovi v zmes
+metalec: kdor meče, na primer kopje
+metanje: pošiljanje predmetov po zraku
+milijon: tisoč tisočev
+mineral: naravna anorganska snov
+minimum: najmanjša možna količina
+misijon: versko širjenje med drugače verujočimi
+misliti: ustvarjati misli
+mladina: mladi ljudje
+mladost: obdobje med otroštvom in zrelostjo
+množica: veliko ljudi skupaj
+množina: slovnično število za več kot dva
+moderen: sodoben
+modrost: globoko razumevanje življenja
+mogočen: velik in močan
+mojster: izvrsten poznavalec obrti
+molitev: pogovor z bogom
+monitor: računalniški zaslon
+monolog: govor ene same osebe
+monopol: izključna pravica na trgu
+montaža: sestavljanje delov ali filma
+moškost: značilnosti moškega
+motenje: oviranje pri delu
+možakar: krepak odrasel moški
+možnost: kar se lahko zgodi ali izbere
+mravlja: marljiva žuželka, ki živi v mravljišču
+mučenik: kdor trpi ali umre za prepričanje
+mustang: ameriški divji konj
+muzikal: gledališko delo s petjem in plesom
+nabrati: zbrati, na primer gobe
+nadloga: kar koga zelo moti
+nadškof: visok cerkveni dostojanstvenik
+nagovor: uvodni govor
+nagrada: priznanje za uspeh
+nalepka: samolepilna sličica
+naložba: denar, vložen za donos
+namizje: površina mize ali računalniškega zaslona
+napačen: tak, ki ni pravilen
+napitek: pijača
+naporen: tak, ki zahteva veliko moči
+napoved: predvidevanje, na primer vremena
+naprava: tehnični pripomoček
+naraven: tak, ki ga ni naredil človek
+narečje: govor določene pokrajine
+naročje: prostor med rokami in prsmi
+naselje: skupina hiš, kjer živijo ljudje
+nastati: začeti obstajati
+natakar: kdor streže v gostilni
+natečaj: razpis za najboljši predlog
+naučiti: pomagati pridobiti znanje
+navaden: običajen
+navedba: omenjen podatek ali citat
+navesti: povedati, zapisati kot podatek
+navijač: kdor glasno podpira moštvo
+nebeški: povezan z nebom; čudovit
+nedelja: zadnji dan v tednu
+negotov: tak, ki ni prepričan
+nejasen: težko razumljiv
+nemiren: tak, ki se ne umiri
+nemočen: tak, ki si ne more pomagati
+nemogoč: tak, ki se ne more zgoditi
+nenaden: nepričakovan in hiter
+neroden: nespreten
+nesreča: dogodek s hudimi posledicami
+netopir: leteči sesalec, dejaven ponoči
+neuspeh: slab izid
+nevaren: tak, ki lahko povzroči škodo
+nevesta: ženska na svoji poroki
+neviden: tak, ki ga ni mogoče videti
+nevihta: dež z bliskanjem in grmenjem
+nezgoda: manjša nesreča
+nežnost: ljubeče ravnanje
+nogomet: igra z brcanjem žoge v gol
+nosilec: kdor kaj nosi ali podporni del
+nosilka: ležišče za prenašanje ranjencev
+nosorog: velik sesalec z rogom na gobcu
+novinar: kdor pripravlja novice
+novinec: kdor je v čem nov
+nujnost: potreba po takojšnjem ukrepanju
+občutek: zaznava ali slutnja
+občutje: čustveno razpoloženje
+obdobje: daljši čas
+obličje: obraz
+obljuba: zagotovilo, da bomo kaj storili
+območje: omejen del prostora
+obračun: končni izračun ali spopad
+obramba: varovanje pred napadom
+obrazec: list z rubrikami za izpolnjevanje
+obrežje: zemlja ob vodi
+obrniti: spremeniti smer ali stran
+obrobje: zunanji del območja
+obrtnik: kdor opravlja obrt
+obsežen: tak, ki veliko zajema
+obsodba: odločitev, da je kdo kriv
+obširen: dolg in podroben
+obtožba: trditev, da je kdo kriv
+obuditi: spet oživiti
+obvezen: tak, ki ga je treba izpolniti
+obzidje: zid okrog mesta ali gradu
+obzorje: črta, kjer se stikata nebo in zemlja
+oceniti: določiti vrednost
+očiščen: tak, ki ni več umazan
+očitati: komu govoriti o njegovi krivdi
+odbijač: prednji ali zadnji ščitnik avtomobila
+odbojka: igra z žogo čez visoko mrežo
+oddelek: del ustanove ali skupina učencev
+odgovor: kar povemo na vprašanje
+odkriti: najti kaj neznanega
+odličen: zelo dober; najvišja ocena
+odločba: uradni pisni sklep
+odlomek: krajši del besedila
+odmerek: določena količina zdravila
+odmeven: tak, ki zbudi veliko pozornosti
+odnesti: vzeti s seboj proč
+odobren: tak, ki je dobil soglasje
+odpirač: priprava za odpiranje steklenic
+odporen: tak, ki ga težko kaj poškoduje
+odpoved: prekinitev pogodbe ali službe
+odprava: skupina raziskovalcev na poti
+odpreti: narediti dostopno
+odprtje: slovesen začetek delovanja
+odsoten: tak, ki ga ni zraven
+odtenek: različica barve
+odvisen: tak, ki ne more brez česa
+odvzeti: vzeti komu
+odzvati: odgovoriti na klic ali povabilo (se)
+ogorčen: zelo jezen zaradi krivice
+ogrlica: okras za okrog vratu
+ogrodje: nosilna zgradba
+ogromen: zelo velik
+ogrožen: tak, ki mu grozi nevarnost
+okolica: prostor okrog kraja
+okostje: vse kosti telesa
+okrasek: majhen okras
+okrasje: več okraskov skupaj
+okrilje: varstvo, zaščita
+okrogel: takšne oblike kot krog
+okrožje: upravno ali sodno območje
+oktober: deseti mesec v letu
+okusiti: poskusiti jed
+omarica: majhna omara
+omejiti: postaviti mejo
+omeniti: na kratko povedati o čem
+omrežje: sistem povezanih vodov ali računalnikov
+opatija: samostan pod vodstvom opata
+opaziti: z očmi zaznati
+opisati: z besedami predstaviti
+oporoka: zadnja volja o dediščini
+oprijem: trdno držanje
+orjaški: izredno velik
+osnutek: prva različica besedila
+ostanek: kar ostane
+otresti: s tresenjem odstraniti
+ovirati: delati kaj težje
+ozemlje: zemeljska površina države
+ozirati: gledati okoli sebe (se)
+označba: znak ali napis za prepoznavanje
+ozračje: plinski ovoj Zemlje; vzdušje
+oživiti: spet spraviti k življenju
+pacient: bolnik pri zdravniku
+pameten: tak, ki hitro razume
+paprika: zelenjava in rdeča začimba
+paradiž: raj
+partija: ena igra šaha ali politična stranka
+partner: kdor s kom sodeluje ali živi
+pasijon: uprizoritev Kristusovega trpljenja
+patriot: domoljub
+pazljiv: previden
+pedagog: strokovnjak za vzgojo
+pekarna: obrat, kjer pečejo kruh
+peljati: voziti ali voditi
+pesnica: ženska, ki piše pesmi
+peščica: količina, ki gre v pest
+petelin: samec kokoši
+peterka: število ali ocena pet
+pianist: kdor igra klavir
+pigment: snov, ki daje barvo
+pijanec: kdor pogosto preveč pije
+pingvin: črno-bela ptica, ki ne leti, a dobro plava
+pisanje: zapisovanje besedila
+pisarna: prostor za uradniško delo
+placebo: pripravek brez zdravilne učinkovine
+plačati: dati denar za blago
+plačilo: denar za opravljeno delo ali blago
+pladenj: plitva podloga za prenašanje kozarcev
+plakati: jokati
+plaketa: okrasna ploščica kot priznanje
+planika: bela zaščitena gorska cvetlica
+planina: gorski pašnik; gora
+planota: visoko ležeč raven svet
+plavati: premikati se v vodi
+plesati: gibati se po glasbi
+plezati: vzpenjati se z rokami in nogami
+pločnik: pot za pešce ob cesti
+ploskev: ravna površina
+ploščad: raven, utrjen prostor
+plošček: majhna okrogla plošča za hokej
+plovilo: ladja, čoln ali podobno
+pobočje: nagnjen del hriba
+počasen: tak, ki se giblje z majhno hitrostjo
+početje: kar kdo dela
+počitek: prenehanje dela za obnovo moči
+počutje: telesno in duševno stanje
+podatek: znano dejstvo
+podgana: glodavec, večji od miši
+podlaga: spodnja plast
+podoben: skoraj enak
+podpora: pomoč ali opora
+podreti: vreči na tla
+poezija: pesništvo
+pogodba: pisni dogovor
+pogojen: odvisen od pogoja
+pogorje: skupina gora
+pogovor: izmenjava besed med ljudmi
+pogumen: tak, ki si upa
+pohvala: priznanje z besedami
+poizkus: preizkušanje, eksperiment
+pojesti: do konca zaužiti hrano
+pokriti: dati nad kaj
+polbrat: brat po enem od staršev
+poletje: najtoplejši letni čas
+policaj: varuh javnega reda
+poligon: prostor za vaje
+polnilo: snov za polnjenje
+polotok: kopno, ki ga voda obdaja s treh strani
+položaj: mesto ali okoliščine
+položen: rahlo nagnjen
+ponosen: tak, ki čuti ponos
+ponoven: tak, ki se zgodi še enkrat
+ponudba: kar je na voljo za nakup
+popevka: lahka zabavna pesem
+poplava: razlitje vode čez bregove
+poražen: tak, ki je izgubil
+poreklo: izvor
+portret: slika osebe
+poseben: tak, ki ni kot drugi
+poslati: narediti, da kaj pride drugam
+postati: začeti biti
+postava: oblika telesa
+potenje: izločanje znoja
+potepuh: kdor se klati brez doma
+potomec: otrok, vnuk ali pravnuk
+potopis: opis potovanja
+potreba: kar je nujno
+povelje: vojaški ukaz
+povodec: trak za vodenje psa
+površje: zunanja plast zemlje
+povzeti: na kratko povedati vsebino
+pozdrav: besede ali gib ob srečanju
+poznati: vedeti, kdo ali kaj je
+pozoren: tak, ki zbrano spremlja
+požirek: količina, ki jo popijemo naenkrat
+pragozd: gozd, v katerega človek ne posega
+pravica: kar komu po zakonu pripada
+pravilo: določilo, kako ravnati
+pravnik: strokovnjak za zakone
+praznik: slavnosten dan
+prebava: predelava hrane v telesu
+predati: izročiti naprej
+predlog: zamisel, ki jo damo v razpravo
+predmet: stvar ali šolska snov
+prednik: sorodnik iz prejšnjih rodov
+predpis: uradno pravilo
+predrag: tak, ki preveč stane
+pregled: natančen ogled
+prehlad: blaga bolezen s kihanjem in kašljem
+prejeti: dobiti
+preklic: razveljavitev
+premier: predsednik vlade
+premlad: tak, ki še nima dovolj let
+prenova: obnova stavbe ali sistema
+preplah: nenadna splošna vznemirjenost
+preplet: tesna povezanost več stvari
+preseči: iti čez mejo
+preskok: skok čez kaj
+preskus: preverjanje, test
+prestiž: ugled
+prestol: vladarjev sedež
+prestop: prehod drugam, tudi na drugo vozilo
+pretres: huda vznemirjenost ali poškodba možganov
+prevrat: nasilna sprememba oblasti
+prevzem: sprejem v last ali vodenje
+pričeti: začeti
+priimek: družinsko ime
+prijava: uradna priglasitev
+prijeti: zgrabiti z roko
+prilika: priložnost ali svetopisemska zgodba
+primera: slikovito primerjanje
+princip: načelo
+prireja: pripravljanje dogodka; vrsta zloženega stavka
+priseči: slovesno zagotoviti resnico
+pristan: kraj, kjer se ustavljajo ladje
+pristaš: privrženec
+pristen: pravi, neponarejen
+pristop: način, kako se česa lotimo
+pritisk: delovanje sile na površino
+prizvok: komaj zaznaven dodaten pomen
+problem: težava, ki jo je treba rešiti
+produkt: izdelek ali rezultat množenja
+program: načrt dela ali navodila za računalnik
+projekt: načrtovano delo s ciljem
+prositi: želeti kaj od koga
+prostor: tridimenzionalna razsežnost ali soba
+prošnja: vljudna zahteva
+protein: beljakovina
+protest: javno izražanje nestrinjanja
+prvenec: prvo delo ali prvi otrok
+pšenica: žito za belo moko
+publika: občinstvo
+pulover: pleteno oblačilo čez glavo
+pustiti: ne vzeti ali dovoliti
+puščati: prepuščati tekočino ali dovoljevati
+puščava: suha pokrajina brez rastlin
+puščica: tanka palica s konico za lok
+rabljen: tak, ki ni nov
+ranljiv: tak, ki ga je lahko prizadeti
+ravnati: vesti se ali delati ravno
+ravnina: obsežen raven svet
+razbiti: z udarcem spremeniti v kose
+razcvet: obdobje največjega razvoja
+razglas: javno uradno obvestilo
+razgled: kar se vidi z višine
+razkroj: razpadanje snovi
+razlaga: pojasnilo pomena
+razlika: kar ni enako; rezultat odštevanja
+razplet: zaključek zgodbe
+razpoka: ozka odprtina v steni ali skali
+razumen: tak, ki premišljeno ravna
+rdečina: pordelo mesto na koži
+reaktor: naprava za jedrsko ali kemijsko reakcijo
+redkost: kar se redko najde
+referat: strokovno predavanje ali urad za študente
+refleks: nehoten odziv telesa
+reforma: izboljšava ureditve
+reklama: oglas
+replika: odgovor v pogovoru ali posnetek izdelka
+resnica: kar je v skladu z dejstvi
+resnost: lastnost resnega
+rešitev: izhod iz težave ali odgovor naloge
+revizor: kdor preverja poslovanje
+rezanje: ločevanje z nožem ali škarjami
+rezerva: zaloga za izjemne primere
+režiser: kdor vodi nastajanje filma ali predstave
+ribolov: lovljenje rib
+risanka: film z narisanimi junaki
+rodbina: vsi sorodniki istega rodu
+rodnost: število rojstev v prebivalstvu
+rojstvo: prihod otroka na svet
+rokomet: igra z metanjem žoge v gol
+rokopis: na roko napisano besedilo
+romanca: vrsta pripovedne pesmi; ljubezenska zveza
+romanje: potovanje na sveti kraj
+rubrika: stalni razdelek v časopisu
+ruščina: jezik Rusov
+sajenje: polaganje rastlin v zemljo
+samorog: pravljični konj z rogom
+samotar: kdor živi ali je rad sam
+sanjati: v spanju videti podobe
+satelit: naprava, ki kroži okrog Zemlje
+segment: posamezen odsek
+sekcija: oddelek organizacije
+sekunda: šestdeseti del minute
+selitev: odhod na drugo bivališče
+seminar: krajše izobraževanje ali študijska naloga
+senator: član senata
+sendvič: obložen kruh
+sesalec: žival, ki doji mladiče; naprava za čiščenje
+sesanje: vlečenje tekočine ali prahu
+sestava: iz česa kaj je
+shramba: prostor za živila
+sijajen: izvrsten
+silovit: zelo močan
+simptom: znak bolezni
+sindrom: skupina bolezenskih znakov
+sinonim: beseda z enakim pomenom
+sinteza: združitev delov v celoto
+skakati: večkrat se odrivati od tal
+skladba: glasbeno delo
+skladen: tak, da se deli ujemajo
+skočiti: odriniti se od tal
+skrbeti: negovati koga ali biti zaskrbljen
+skrbnik: kdor po zakonu skrbi za koga
+skrinja: velik lesen zaboj s pokrovom
+skromen: tak, ki se ne hvali
+skupina: več ljudi ali stvari skupaj
+slabost: šibka točka ali občutek pred bruhanjem
+sladica: sladka jed po kosilu
+slasten: zelo okusen
+slatina: mineralna voda
+slediti: iti za kom
+slednji: nazadnje omenjeni
+slikati: s čopičem ustvarjati slike ali fotografirati
+slišati: zaznati z ušesi
+slutiti: nejasno čutiti prihodnje
+služiti: dobivati denar za delo
+smejati: izražati veselje z glasom (se)
+smetana: mastni del mleka
+smodnik: eksplozivni prah za strelivo
+snemati: zapisovati sliko ali zvok
+soavtor: kdor ustvari delo skupaj z drugim
+sočutje: vživljanje v trpljenje drugega
+sodišče: ustanova, ki razsoja
+sodnica: ženska, ki razsoja
+sodoben: tak, ki je iz našega časa
+sodstvo: vsa sodišča v državi
+sojenje: odločanje o krivdi
+soočiti: postaviti iz oči v oči
+soroden: podoben ali v sorodu
+soseska: del naselja z bližnjimi hišami
+sošolec: kdor hodi v isti razred
+soteska: ozka in globoka dolina
+sotočje: kraj, kjer se združita reki
+sožalje: izraz sočutja ob smrti
+sožitje: življenje v slogi
+spekter: razpon barv ali možnosti
+splošen: tak, ki velja za vse
+spočiti: nabrati si novih moči (se)
+spojina: snov iz več povezanih elementov
+spontan: nenačrtovan, sproščen
+sponzor: kdor denarno podpira za oglas
+sprehod: lahkotna hoja za sprostitev
+sprejem: slovesna pogostitev ali prevzem
+sprevod: vrsta ljudi, ki slavnostno hodi
+sramota: izguba časti
+srečati: naleteti na koga
+sredica: mehki notranji del kruha
+sredina: točka, enako oddaljena od robov
+stadion: velik športni objekt s tribunami
+starost: število let ali pozno življenjsko obdobje
+staviti: tvegati denar na izid
+stenski: tak, ki je na steni
+stikalo: gumb za prižiganje luči
+stojalo: priprava, na katero kaj postavimo
+stolček: majhen stol
+stolpec: navpična vrsta v tabeli
+stopalo: spodnji del noge
+stopiti: narediti korak ali utekočiniti
+stopnja: raven razvoja ali enota za temperaturo
+storiti: narediti
+stotnik: vojaški čin, poveljnik čete
+stranka: kupec ali politična organizacija
+strateg: kdor načrtuje dolgoročno
+stražar: kdor straži
+strgalo: orodje za strganje
+strošek: porabljen denar
+strupen: tak, ki lahko zastrupi
+subjekt: osebek; oseba, ki deluje
+suknjič: zgornji del moške obleke
+sumljiv: tak, ki zbuja nezaupanje
+sušilec: naprava za sušenje
+suveren: neodvisen; samozavesten
+svarilo: opozorilo pred nevarnostjo
+svetnik: človek, ki ga cerkev časti; član sveta
+svetost: lastnost svetega
+sveženj: skupaj povezane stvari
+svoboda: možnost odločati o sebi
+šampion: zmagovalec, prvak
+ščititi: varovati pred nevarnostjo
+ščitnik: varovalni del opreme
+šibkost: pomanjkanje moči
+širitev: povečanje obsega
+škandal: sramoten javni dogodek
+škofija: cerkveno območje pod vodstvom škofa
+školjka: mehkužec z dvema lupinama
+šolanje: izobraževanje v šoli
+šolstvo: vse šole in njihova ureditev
+štafeta: tek, v katerem si ekipa predaja palico
+število: matematična količina
+študent: kdor študira na fakulteti
+tableta: v ploščico stisnjeno zdravilo
+tablica: majhna plošča ali prenosni računalnik
+tajnica: ženska, ki vodi pisarniška dela
+tajnost: stanje, ko je kaj skrito
+taktika: premišljen način boja ali igre
+tekstil: blago, tkanine
+telefon: naprava za pogovor na daljavo
+tempelj: stavba za čaščenje bogov
+teorija: strokovna razlaga pojavov
+tesnoba: neprijeten občutek nejasne ogroženosti
+težaven: tak, ki dela težave
+težišče: točka, v kateri je telo v ravnovesju
+težnost: sila, ki telesa vleče k Zemlji
+tipičen: značilen
+tiskati: s strojem prenašati besedilo na papir
+tkanina: blago
+točnost: prihajanje ob dogovorjenem času
+tolažba: kar komu olajša žalost
+toplice: zdravilišče s toplo vodo
+toplota: energija, ki prehaja s toplega na hladno
+torbica: majhna ženska torba
+tornado: uničujoč vrtinčast vihar
+tovariš: prijatelj, soborec
+tovarna: velik obrat za izdelovanje
+tožilec: kdor na sodišču zastopa obtožbo
+tožilka: ženska, ki toži
+trajati: potekati določen čas
+trajekt: ladja za prevoz avtomobilov
+traktor: kmetijsko vozilo z velikimi kolesi
+tramvaj: mestno tirno vozilo
+travnik: s travo porasla površina za košnjo
+trčenje: silovit stik vozil
+trditev: izjava, da je kaj res
+trdnost: odpornost proti lomljenju
+trening: športna vadba
+trgovec: kdor kupuje in prodaja
+tribuna: vzdignjen prostor za gledalce ali govornike
+trojica: trije skupaj
+tropski: povezan z vročimi kraji ob ravniku
+truditi: prizadevati si (se)
+trženje: dejavnosti za boljšo prodajo
+tržišče: območje prodaje
+tržnica: prostor s stojnicami
+turizem: potovanje zaradi oddiha
+turneja: niz nastopov v različnih krajih
+tvegati: izpostaviti se nevarnosti
+tvoriti: sestavljati, oblikovati
+ubežati: uspešno pobegniti
+učbenik: knjiga za učenje
+učenjak: znanstvenik z velikim znanjem
+učitelj: kdor poučuje
+uganiti: najti pravi odgovor
+ugibati: iskati odgovor brez gotovosti
+ugleden: tak, ki ga cenijo
+ugoditi: izpolniti željo
+ujetnik: kdor je zajet
+ukiniti: odpraviti, končati
+ukrasti: vzeti tuje brez dovoljenja
+ultimat: zadnja zahteva z grožnjo
+umetnik: kdor ustvarja umetnost
+umikati: odstranjevati s poti
+umiriti: narediti mirno
+umirjen: miren, zadržan
+uničiti: narediti neuporabno
+upirati: ne pristati na kaj (se)
+uporaba: raba česa v določen namen
+upornik: kdor se bori proti oblasti
+uradnik: zaposleni v uradu
+urediti: spraviti v red
+urednik: kdor pripravlja objave
+urejati: spravljati v red
+urjenje: vaja za spretnost
+uspešen: tak, ki dosega cilje
+ustreči: narediti, kar si kdo želi
+utišati: narediti tiho
+utopija: neuresničljiva zamisel popolne družbe
+utrditi: narediti trdno
+utrinek: svetla sled meteorja na nebu
+uvajati: začenjati uporabljati ali seznanjati
+užaljen: prizadet zaradi žalitve
+uživati: imeti užitek ali jesti
+vajenec: kdor se uči obrti
+varnost: stanje brez nevarnosti
+varovan: zaščiten
+varstvo: skrb za varnost otrok ali narave
+varuška: ženska, ki pazi na otroke
+vdanost: globoka zvestoba
+večnost: čas brez konca
+vednost: znanje o čem
+velikan: zelo velik človek
+veljati: imeti ceno ali biti v veljavi
+verjeti: imeti za resnično
+verzija: različica
+veselje: prijetno, radostno čustvo
+vesolje: ves prostor z zvezdami in planeti
+vestnik: naslov za glasilo ali časopis
+veščina: z vajo pridobljena spretnost
+veteran: nekdanji borec ali izkušen tekmovalec
+viadukt: visok most čez dolino
+vidnost: kako daleč se vidi
+violina: godalo s štirimi strunami
+vitamin: za zdravje nujna snov v hrani
+viteški: plemenit, kot vitez
+vizitka: kartica z osebnimi podatki
+vladati: voditi državo
+vložiti: dati v kaj ali oddati vlogo
+vmesnik: del, ki povezuje napravi ali uporabnika s programom
+vodenje: usmerjanje ljudi ali podjetja
+vodnica: ženska, ki spremlja turiste
+vodnjak: globoka jama z vodo
+vodovod: cevi za oskrbo z vodo
+vodstvo: ljudje, ki vodijo
+vojščak: nekdanji vojak
+vojvoda: visok plemič, vladar vojvodine
+volumen: prostornina
+votlina: prazen prostor v skali ali telesu
+voziček: majhno vozilo za otroka ali nakupe
+vozišče: del ceste za vozila
+vpisati: zapisati v seznam
+vpliven: tak, ki ima moč nad odločitvami
+vpogled: možnost seznanitve z vsebino
+vračati: dajati nazaj
+vračilo: vrnitev denarja
+vranica: organ, ki čisti kri, levo pod rebri
+vrhunec: najvišja točka
+vrnitev: prihod nazaj
+vročica: povišana telesna temperatura; razvnetost
+vročina: visoka temperatura
+vrstica: vodoravna vrsta besedila
+vršilec: kdor opravlja funkcijo
+vrtenje: gibanje okrog osi
+vrtinec: krožno gibanje vode ali zraka
+vrtnica: dišeča cvetlica s trni
+vsebina: kar je v čem
+vzdevek: šaljivo ali izmišljeno ime
+vzdušje: razpoloženje v prostoru
+vzornik: kdor je drugim zgled
+zabaven: tak, ki razveseljuje
+začasen: tak, ki ne bo trajal
+začetek: trenutek, ko se kaj začne
+začimba: dodatek za okus jedi
+začuden: presenečen
+zadetek: gol ali pravilen strel
+zadruga: združenje, na primer kmetov
+zagnati: spraviti v pogon
+zagovor: obramba na sodišču ali predstavitev diplome
+zahteva: odločno izražena želja
+zahvala: izraz hvaležnosti
+zajeten: precej velik, obilen
+zajetje: kraj, kjer zbirajo pitno vodo; ujetje
+zakonik: zbirka zakonov
+zaledje: ozemlje za obalo ali fronto
+založba: podjetje, ki izdaja knjige
+zametek: prva oblika česa
+zamisel: ideja
+zanesti: računati na koga (se); premakniti s poti
+zanimiv: tak, ki pritegne pozornost
+zaostal: počasnejši v razvoju
+zapoved: strogo pravilo, tudi versko
+zapreti: narediti nedostopno
+zaprtje: konec obratovanja ali težave s prebavo
+zarodek: živo bitje na začetku razvoja
+zasedba: igralci v filmu ali vojaška zasedenost
+zaselek: majhno naselje z nekaj hišami
+zasesti: vzeti v posest
+zasluga: kar je kdo dobrega prispeval
+zasnova: osnovna zamisel
+zaspati: začeti spati
+zastava: kos blaga z državnimi barvami
+zaščita: varovanje pred škodo
+zatreti: s silo ustaviti
+zaupati: verjeti komu
+zaupnik: človek, ki mu je mogoče povedati skrivnosti
+zaužiti: pojesti ali popiti
+zaveden: tak, ki ponosno čuti narodno pripadnost
+zavetje: varen kraj pred nevarnostjo
+zavitek: zavit paket ali jabolčna sladica
+zavreči: vreči v smeti ali zavrniti
+zaznati: opaziti s čutili
+zaznava: vtis, dobljen s čutili
+zbežati: pobegniti
+zbirati: spravljati skupaj
+zbornik: knjiga s prispevki več avtorjev
+zbuditi: predramiti iz spanja
+zdravje: stanje brez bolezni
+združba: skupina živali, rastlin ali ljudi
+zdržati: prenesti napor do konca
+zelišče: zdravilna ali dišavna rastlina
+zgoditi: postati resničnost (se)
+zgradba: hiša ali sestava česa
+zgrožen: pretresen ob hudem dejanju
+zibelka: posteljica, ki se ziba
+zlatnik: zlat kovanec
+zlomiti: s silo narediti na dva dela
+zmagati: biti boljši od nasprotnika
+znanost: sistematično raziskovanje sveta
+znebiti: odstraniti, kar moti (se)
+znižati: narediti nižje
+zorenje: postopno dozorevanje
+zrelost: polna razvitost
+zvočnik: naprava, ki oddaja zvok
+zvonček: majhen zvon ali bela pomladna cvetlica
+žalitev: beseda, ki prizadene čast
+žarišče: osrednja točka dogajanja ali vnetja
+žarnica: steklena bučka, ki sveti
+želodec: organ, ki prebavlja hrano
+žičnica: naprava za prevoz ljudi na goro
+živahen: poln energije
+županja: ženska, ki vodi občino
+župnija: območje, ki ga vodi župnik
+žuželka: majhna žival s šestimi nogami

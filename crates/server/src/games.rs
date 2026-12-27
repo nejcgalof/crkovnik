@@ -98,6 +98,9 @@ fn view(date: NaiveDate, answer: &Word, guesses: &[Word]) -> Game {
             .collect(),
         points: finished.then(|| points(attempts, solved)),
         answer: finished.then(|| answer.to_string()),
+        explanation: finished
+            .then(|| dictionary::explanation(answer).map(str::to_owned))
+            .flatten(),
     }
 }
 

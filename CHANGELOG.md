@@ -1,7 +1,11 @@
 # Kaj je novega
 
-Zapiski so namenjeni igralcem. Aplikacija jih pokaže po posodobitvi, zato mora biti
-na vrhu vedno razdelek z verzijo iz `Cargo.toml`.
+## 0.4.0
+
+- Ko končaš, izveš tudi, kaj današnja beseda pomeni. Gumb te popelje do uradnih
+  slovarjev na portalu Fran.
+- Nastavitve so razdeljene na profil, obvestila in podatke o aplikaciji.
+- Opomnik lahko nastaviš na katerokoli uro dneva.
 
 ## 0.3.0
 

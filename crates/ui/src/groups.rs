@@ -8,7 +8,7 @@ use crkovnik_core::{
 };
 use leptos::{ev::SubmitEvent, prelude::*, task::spawn_local};
 
-use crate::{api, today, use_app, welcome::copy};
+use crate::{api, explanation::Explanation, today, use_app, welcome::copy};
 
 #[component]
 pub fn Groups() -> impl IntoView {
@@ -154,6 +154,7 @@ fn GroupView(group: Group, on_leave: Callback<()>) -> impl IntoView {
     let week_data = RwSignal::new(None::<WeekStandings>);
     let id = StoredValue::new(group.id.clone());
     let code = StoredValue::new(group.invite_code.clone());
+    let last_member = group.members == 1;
 
     Effect::new(move |_| {
         let (weekly, date) = (weekly.get(), date.get());
@@ -197,9 +198,12 @@ fn GroupView(group: Group, on_leave: Callback<()>) -> impl IntoView {
         }
     };
     let leave = move |_| {
-        let sure = window()
-            .confirm_with_message("Zapustim skupino? Če se vrneš, stari rezultati ne štejejo več.")
-            .unwrap_or(false);
+        let question = if last_member {
+            "Zapustim skupino? V njej ni nikogar drugega, zato se bo izbrisala z vsemi rezultati."
+        } else {
+            "Zapustim skupino? Če se vrneš, stari rezultati ne štejejo več."
+        };
+        let sure = window().confirm_with_message(question).unwrap_or(false);
         if sure {
             spawn_local(async move {
                 match api::delete(&format!("/groups/{}/membership", id.get_value())).await {
@@ -298,7 +302,7 @@ fn DayView(data: DayStandings) -> impl IntoView {
         <Winners winners=data.winners period="dan" />
         {data
             .answer
-            .map(|answer| view! { <p class="hint">"Beseda: " <strong>{answer}</strong></p> })}
+            .map(|word| view! { <Explanation word explanation=data.explanation /> })}
         <ol class="standings">
             {data
                 .entries

@@ -57,7 +57,8 @@ Potisk na `main` po uspešnih testih objavi strežnik in
 samo zadnja izdana verzija. Novo izdaš tako:
 
 1. Povišaj `version` v `Cargo.toml` in `app/Cargo.toml`.
-2. Na vrh `CHANGELOG.md` dodaj razdelek z isto številko.
+2. Na vrh `CHANGELOG.md` dodaj razdelek z isto številko. Zapiske berejo igralci: aplikacija jih
+   pokaže po posodobitvi.
 3. Potisni na `main`. Nameščene aplikacije ponudijo posodobitev, ko jih igralec odpre.
 
 Pred objavo v trgovini je treba preverjanje novih verzij (`crates/ui/src/update.rs`)

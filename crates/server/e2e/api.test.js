@@ -92,8 +92,15 @@ function answerOn(date) {
   throw new Error(`ni besede za ${date}`);
 }
 
-const words = (length) =>
-  readFileSync(join(root, `data/resitve-${length}.txt`), "utf8").trim().split("\n");
+const explanations = new Map(
+  [5, 6, 7].flatMap((length) =>
+    readFileSync(join(root, `data/resitve-${length}.txt`), "utf8")
+      .trim()
+      .split("\n")
+      .map((line) => line.split(/: (.*)/, 2)),
+  ),
+);
+const words = (length) => [...explanations.keys()].filter((w) => w.length === length);
 
 /** Odigra dan; `attempts` = 7 pomeni, da igralec besede ne ugane. */
 async function play(as, date, attempts) {
@@ -136,6 +143,7 @@ test("vsi dobijo isto besedo, napačni vnosi ne porabijo poskusa", async () => {
   const start = await ok("GET", "/v1/today", { as: a, at: date });
   assert.deepEqual(start, {
     date, length: 5, max_attempts: 6, status: "waiting", guesses: [], points: null, answer: null,
+    explanation: null,
   });
   const answer = answerOn(date);
   const [miss] = words(5).filter((w) => w !== answer);
@@ -157,6 +165,7 @@ test("vsi dobijo isto besedo, napačni vnosi ne porabijo poskusa", async () => {
   assert.equal(done.status, "solved");
   assert.equal(done.points, 5);
   assert.equal(done.answer, answer);
+  assert.equal(done.explanation, explanations.get(answer));
   assert.deepEqual(done.guesses[1].marks, Array(5).fill("correct"));
   await fails(409, "already_finished", ...guess(miss));
   assert.deepEqual(await ok("GET", "/v1/today", { as: a, at: date }), done);

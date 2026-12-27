@@ -238,6 +238,9 @@ nav svg {
   gap: 0.75rem;
   padding: 0.75rem 0.5rem 0.6rem;
 }
+.play.finished {
+  min-height: max-content;
+}
 .play header {
   display: flex;
   align-items: baseline;
@@ -336,8 +339,17 @@ nav svg {
   background: var(--card);
   text-align: center;
 }
-.outcome strong {
+.explanation {
+  display: grid;
+  justify-items: center;
+  text-align: center;
+}
+.explanation strong {
   text-transform: uppercase;
+}
+.explanation button {
+  min-height: 2.5rem;
+  font-weight: 500;
 }
 .outcome .big {
   font-size: 1.9rem;
@@ -358,6 +370,20 @@ nav svg {
   border-radius: 1rem;
   background: var(--card);
   text-align: left;
+}
+.card small {
+  display: block;
+  color: var(--muted);
+  font-size: 0.85rem;
+  font-weight: 400;
+}
+.card hr {
+  width: 100%;
+  border: 0;
+  border-top: 1px solid var(--line);
+}
+.page > h2 {
+  margin-top: 0.6rem;
 }
 .line {
   display: flex;

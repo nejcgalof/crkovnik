@@ -129,8 +129,8 @@ adb shell input keyevent KEYCODE_HOME
 
 adb shell am start -W -n $app/.MainActivity
 tap "Nastavitve"
-adb shell input swipe 500 1700 500 300
-sleep 1
+for _ in 1 2 3; do adb shell input swipe 500 1700 500 300; sleep 1; done
+shot 4a-nastavitve
 tap "Izbriši račun"
 tap "OK"
 tap "Račun že imam"

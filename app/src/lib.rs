@@ -21,6 +21,22 @@ fn open_download(app: AppHandle) -> Result<(), String> {
         .map_err(|e| e.to_string())
 }
 
+/// Odpre slovarski portal Fran; dovoljene so samo besede.
+#[tauri::command(async)]
+fn open_dictionary(app: AppHandle, word: String) -> Result<(), String> {
+    if word.is_empty() || !word.chars().all(char::is_alphabetic) {
+        return Err("neveljavna beseda".to_owned());
+    }
+    let url = tauri::Url::parse_with_params(
+        "https://fran.si/iskanje",
+        [("View", "1"), ("Query", word.as_str())],
+    )
+    .map_err(|e| e.to_string())?;
+    app.opener()
+        .open_url(url, None::<&str>)
+        .map_err(|e| e.to_string())
+}
+
 #[cfg_attr(mobile, tauri::mobile_entry_point)]
 #[expect(clippy::expect_used, reason = "brez okna aplikacija nima česa početi")]
 pub fn run() {
@@ -30,7 +46,8 @@ pub fn run() {
         .plugin(winners::init())
         .invoke_handler(tauri::generate_handler![
             notifications::set_notifications,
-            open_download
+            open_download,
+            open_dictionary
         ])
         .run(tauri::generate_context!())
         .expect("aplikacije ni mogoče zagnati");

@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
-"""Zgradi seznama besed za strežnik.
+"""Zgradi seznam besed, ki jih igralec sme ugibati (dovoljene-N.txt).
 
-  dovoljene-N.txt  vse oblike, ki jih igralec sme ugibati
-  resitve-N.txt    pogoste osnovne oblike, iz katerih strežnik žreba besedo dneva
+Rešitve imajo ročno napisane razlage, zato resitve-N.txt ne spreminja: izpiše le
+pogoste osnovne oblike, ki v njem še manjkajo.
 
 Uporaba: zgradi.py HUNSPELL_MAPA TEZAVER.dat IZHODNA_MAPA
 Viri in licence: crates/server/data/README.md
@@ -50,13 +50,14 @@ def main(hunspell, tez, izhod):
     oblike = {b for b in razsiri(hunspell / "index.aff", hunspell / "index.dic") if set(b) <= crke}
     for n in DOLZINE:
         dovoljene = sorted((b for b in oblike if len(b) == n), key=kljuc)
-        resitve = [
+        imamo = {v.partition(":")[0] for v in open(izhod / f"resitve-{n}.txt", encoding="utf8")}
+        kandidati = [
             b for b in dovoljene
-            if b not in izloceno and zipf_frequency(b, "sl") >= MIN_POGOSTOST and osnovna(b, vrste)
+            if b not in izloceno and b not in imamo and zipf_frequency(b, "sl") >= MIN_POGOSTOST and osnovna(b, vrste)
         ]
         (izhod / f"dovoljene-{n}.txt").write_text("\n".join(dovoljene) + "\n", encoding="utf8")
-        (izhod / f"resitve-{n}.txt").write_text("\n".join(resitve) + "\n", encoding="utf8")
-        print(f"{n} črk: {len(dovoljene)} dovoljenih, {len(resitve)} rešitev")
+        print(f"{n} črk: {len(dovoljene)} dovoljenih, {len(imamo)} rešitev")
+        print("  nove možnosti:", " ".join(kandidati) or "nobene")
 
 
 if __name__ == "__main__":

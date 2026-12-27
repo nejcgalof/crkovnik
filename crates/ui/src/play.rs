@@ -8,7 +8,7 @@ use crkovnik_core::{
 };
 use leptos::{ev, prelude::*, task::spawn_local};
 
-use crate::{Tab, api, is_finished, use_app};
+use crate::{Tab, api, explanation::Explanation, is_finished, use_app};
 
 const KEYS: [&str; 3] = ["ertzuiopš", "asdfghjklčž", "cvbnm"];
 
@@ -283,13 +283,10 @@ fn Outcome(game: Game) -> impl IntoView {
     view! {
         <div class="outcome">
             <h2>{title}</h2>
-            {(game.status == GameStatus::Failed)
-                .then(|| {
-                    view! {
-                        <p>"Iskana beseda je bila " <strong>{game.answer.clone()}</strong> "."</p>
-                    }
-                })}
             <p class="big">{text::points(points)}</p>
+            {game
+                .answer
+                .map(|word| view! { <Explanation word explanation=game.explanation /> })}
             <button class="primary" on:click=move |_| app.tab.set(Tab::Groups)>
                 "Poglej lestvico"
             </button>
@@ -329,6 +326,7 @@ mod tests {
             ],
             points: None,
             answer: None,
+            explanation: None,
         };
         let known = known_marks(&game);
         assert_eq!(known[&'a'], Mark::Correct);

@@ -67,66 +67,13 @@ pub fn SettingsPage() -> impl IntoView {
             <header>
                 <h1>"Nastavitve"</h1>
             </header>
+            <h2>"Profil"</h2>
             <form class="card" on:submit=rename>
                 <label>
                     "Vzdevek" <input bind:value=nickname maxlength="20" autocomplete="off" />
                 </label>
                 <button>"Shrani vzdevek"</button>
             </form>
-            <div class="card">
-                <label class="line">
-                    "Opomnik za neodigrano igro"
-                    <input
-                        type="checkbox"
-                        role="switch"
-                        prop:checked=move || app.settings.get().reminder
-                        on:change:target=move |e| {
-                            change(|s, v| s.reminder = v == 1, u32::from(e.target().checked()));
-                        }
-                    />
-                </label>
-                <Show when=move || app.settings.get().reminder>
-                    <label class="line">
-                        "Ob uri"
-                        <select on:change:target=move |e| {
-                            if let Ok(hour) = e.target().value().parse() {
-                                change(|s, v| s.reminder_hour = v, hour);
-                            }
-                        }>
-                            {(8..=23)
-                                .map(|hour| {
-                                    view! {
-                                        <option
-                                            value=hour
-                                            selected=app.settings.get_untracked().reminder_hour == hour
-                                        >
-                                            {hour}
-                                            ".00"
-                                        </option>
-                                    }
-                                })
-                                .collect_view()}
-                        </select>
-                    </label>
-                </Show>
-                <label class="line">
-                    "Zmagovalci vsako jutro ob 8.00"
-                    <input
-                        type="checkbox"
-                        role="switch"
-                        prop:checked=move || app.settings.get().winners
-                        on:change:target=move |e| {
-                            change(|s, v| s.winners = v == 1, u32::from(e.target().checked()));
-                        }
-                    />
-                </label>
-            </div>
-            <Show when=move || app.update.with(Option::is_some)>
-                <button class="card line" on:click=move |_| app.update_shown.set(true)>
-                    "Na voljo je nova verzija"
-                    <span class="hint">{move || app.update.get().map(|u| u.version)}</span>
-                </button>
-            </Show>
             <div class="card">
                 <p>"S kodo za obnovitev preneseš račun na nov telefon. Ne deli je z drugimi."</p>
                 <Show
@@ -145,6 +92,75 @@ pub fn SettingsPage() -> impl IntoView {
                     )>"Kopiraj"</button>
                 </Show>
             </div>
+
+            <h2>"Obvestila"</h2>
+            <div class="card">
+                <label class="line">
+                    <span>
+                        "Opomnik za igro"
+                        <small>"Samo, če današnja beseda še čaka"</small>
+                    </span>
+                    <input
+                        type="checkbox"
+                        role="switch"
+                        prop:checked=move || app.settings.get().reminder
+                        on:change:target=move |e| {
+                            change(|s, v| s.reminder = v == 1, u32::from(e.target().checked()));
+                        }
+                    />
+                </label>
+                <Show when=move || app.settings.get().reminder>
+                    <label class="line">
+                        "Ura opomnika"
+                        <select on:change:target=move |e| {
+                            if let Ok(hour) = e.target().value().parse() {
+                                change(|s, v| s.reminder_hour = v, hour);
+                            }
+                        }>
+                            {(0..24)
+                                .map(|hour| {
+                                    view! {
+                                        <option
+                                            value=hour
+                                            selected=app.settings.get_untracked().reminder_hour == hour
+                                        >
+                                            {hour}
+                                            ".00"
+                                        </option>
+                                    }
+                                })
+                                .collect_view()}
+                        </select>
+                    </label>
+                </Show>
+                <hr />
+                <label class="line">
+                    <span>
+                        "Zmagovalci"
+                        <small>"Vsako jutro ob 8.00, ob ponedeljkih tudi tedenski"</small>
+                    </span>
+                    <input
+                        type="checkbox"
+                        role="switch"
+                        prop:checked=move || app.settings.get().winners
+                        on:change:target=move |e| {
+                            change(|s, v| s.winners = v == 1, u32::from(e.target().checked()));
+                        }
+                    />
+                </label>
+                <hr />
+                <p class="hint">
+                    "Ure veljajo po slovenskem času. Telefon lahko obvestilo nekoliko zamakne."
+                </p>
+            </div>
+
+            <h2>"O aplikaciji"</h2>
+            <Show when=move || app.update.with(Option::is_some)>
+                <button class="card line" on:click=move |_| app.update_shown.set(true)>
+                    "Na voljo je nova verzija"
+                    <span class="hint">{move || app.update.get().map(|u| u.version)}</span>
+                </button>
+            </Show>
             <button class="card line" on:click=move |_| app.news.set(true)>
                 "Kaj je novega"
                 <span class="hint">"verzija " {VERSION}</span>

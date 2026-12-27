@@ -1,10 +1,14 @@
 # Slovar
 
 - `dovoljene-N.txt`: besede dolžine N, ki jih igralec sme ugibati, tudi sklonjene.
-- `resitve-N.txt`: pogoste osnovne oblike, med katerimi strežnik izžreba besedo dneva.
+- `resitve-N.txt`: vrstice `beseda: razlaga`, med katerimi strežnik izžreba besedo dneva.
 
-Neprimerno rešitev dodaj v `tools/slovar/izloceno.txt` in izbriši njeno vrstico iz
-`resitve-N.txt`. Vsaka rešitev mora biti tudi med dovoljenimi; to preveri `build.rs`.
+Razlago popraviš neposredno v `resitve-N.txt`. Neprimerno rešitev tam izbriši in jo
+dodaj v `tools/slovar/izloceno.txt`. Da ima vsaka rešitev razlago in je med dovoljenimi,
+preveri `build.rs`.
+
+Razlage je za igro na novo napisal Claude in niso prepisane iz nobenega slovarja. Za
+uradni pomen aplikacija odpre portal [Fran](https://fran.si).
 
 ## Viri in licence
 
@@ -15,7 +19,7 @@ Neprimerno rešitev dodaj v `tools/slovar/izloceno.txt` in izbriši njeno vrstic
 | `simplemma` | izbor osnovnih oblik | MIT |
 | `wordfreq` (R. Speer) | izbor po pogostosti | koda Apache 2.0, podatki CC BY-SA 4.0 |
 
-Seznama sta izpeljana iz slovarja Hunspell, zato zanju velja njegova licenca. Pred
+Seznama besed sta izpeljana iz slovarja Hunspell, zato zanju velja njegova licenca. Pred
 objavo v trgovini je treba licence še enkrat preveriti in vire navesti v aplikaciji.
 
 ## Ponovna gradnja

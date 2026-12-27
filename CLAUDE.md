@@ -6,7 +6,6 @@ Glej `README.md` za pravila igre, zgradbo in ukaze.
 - Stroški morajo ostati 0 EUR, storitve pa brez plačilne kartice (Cloudflare Workers
   Free: 10 ms procesorskega časa in 50 poizvedb na zahtevek).
 - Pravila sodijo v `crates/core`, ki ne sme biti odvisen od strežnika ali zaslona.
-- Igra je napisana od začetka: ne prevzemaj kode ali podatkov iz `zigcccc/petka-app`.
 - Rešitev dneva ne sme priti do aplikacije pred koncem igre.
 - Ključev in gesel ni v repozitoriju; sodijo v GitHub Secrets.
 - Ob dilemi glede obnašanja igre vprašaj lastnika.

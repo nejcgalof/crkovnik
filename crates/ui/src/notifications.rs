@@ -4,13 +4,9 @@
 
 use chrono::{DateTime, Days, NaiveDate, SecondsFormat, Utc};
 use crkovnik_core::calendar;
-use js_sys::{Function, Promise, Reflect};
 use serde::Serialize;
-use serde_wasm_bindgen::Serializer;
-use wasm_bindgen::{JsCast, JsValue};
-use wasm_bindgen_futures::JsFuture;
 
-use crate::store::Settings;
+use crate::{native, store::Settings};
 
 /// Če igralec aplikacije teden dni ne odpre, ga pustimo pri miru.
 const DAYS_AHEAD: u64 = 7;
@@ -44,8 +40,7 @@ struct Arguments {
     schedule: Schedule,
 }
 
-/// `finished` je dan, ki ga je igralec že odigral. V navadnem brskalniku, kjer
-/// ovoja Tauri ni, se ne zgodi nič.
+/// `finished` je dan, ki ga je igralec že odigral.
 pub async fn schedule(
     now: DateTime<Utc>,
     finished: Option<NaiveDate>,
@@ -72,30 +67,9 @@ pub async fn cancel_all() {
 }
 
 async fn send(schedule: Schedule) {
-    if let Err(e) = invoke("set_notifications", &Arguments { schedule }).await {
+    if let Err(e) = native::invoke("set_notifications", &Arguments { schedule }).await {
         leptos::logging::warn!("obvestil ni mogoče nastaviti: {e:?}");
     }
-}
-
-/// Odpre prenos zadnjega APK-ja v brskalniku telefona.
-pub async fn open_download() -> Result<(), JsValue> {
-    #[derive(Serialize)]
-    struct NoArguments {}
-    invoke("open_download", &NoArguments {}).await
-}
-
-async fn invoke(command: &str, arguments: &impl Serialize) -> Result<(), JsValue> {
-    let tauri = Reflect::get(&js_sys::global(), &"__TAURI_INTERNALS__".into())?;
-    if tauri.is_undefined() {
-        return Ok(());
-    }
-    let invoke: Function = Reflect::get(&tauri, &"invoke".into())?.dyn_into()?;
-    // Manjkajoča vrednost mora biti `null`, slovarji pa navadni objekti.
-    let arguments = arguments.serialize(&Serializer::json_compatible())?;
-    let promise: Promise = invoke
-        .call2(&tauri, &command.into(), &arguments)?
-        .dyn_into()?;
-    JsFuture::from(promise).await.map(|_| ())
 }
 
 #[cfg(test)]
