@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="sl">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="description" content="Slovenska dnevna besedna igra za vso družbo." />
+    <title>Črkovnik</title>
+    <style>
+      :root { --bg: #e9edf2; --card: #fff; --ink: #17212e; --muted: #566273; --accent: #12766b; }
+      @media (prefers-color-scheme: dark) {
+        :root { --bg: #111923; --card: #1b2633; --ink: #e8edf3; --muted: #9dabbc; --accent: #1c9485; }
+      }
+      * { box-sizing: border-box; margin: 0; }
+      body {
+        max-width: 32rem; margin: 0 auto; padding: 3rem 1.25rem; display: grid; gap: 1.5rem;
+        background: var(--bg); color: var(--ink); font: 1.05rem/1.5 system-ui, sans-serif;
+      }
+      h1 { display: flex; gap: 0.25rem; font-size: clamp(1.1rem, 7vw, 2.1rem); font-weight: 800; }
+      h1 span {
+        flex: 1; display: grid; place-items: center; aspect-ratio: 5 / 6; border-radius: 0.4rem;
+        background: var(--card); box-shadow: inset 0 -0.25rem 0 rgb(0 0 0 / 0.2);
+      }
+      h1 span:nth-child(3n + 1) { background: var(--accent); color: #fff; }
+      h1 span:nth-child(5) { background: #f2b632; color: #2b1d00; }
+      h2 { font-size: 1.2rem; }
+      .button {
+        display: block; padding: 1rem; border-radius: 0.75rem; background: var(--accent); color: #fff;
+        font-weight: 700; text-align: center; text-decoration: none;
+      }
+      .button:focus-visible { outline: 3px solid #f2b632; outline-offset: 2px; }
+      section { padding: 1.25rem; border-radius: 1rem; background: var(--card); }
+      ol, ul { padding-left: 1.25rem; }
+      li { margin-top: 0.4rem; }
+      p { color: var(--muted); }
+    </style>
+  </head>
+  <body>
+    <h1 aria-label="Črkovnik">
+      <span>Č</span><span>R</span><span>K</span><span>O</span><span>V</span><span>N</span><span>I</span><span>K</span>
+    </h1>
+    <p>Ena slovenska beseda na dan, za vso družbo ista. Za telefone Android.</p>
+    <a class="button" href="crkovnik.apk" download>Prenesi<span id="version"></span></a>
+    <section>
+      <h2>Namestitev</h2>
+      <ol>
+        <li>Odpri preneseno datoteko.</li>
+        <li>Če telefon vpraša, dovoli brskalniku nameščanje aplikacij.</li>
+        <li>Potrdi namestitev. Ob posodobitvi račun in rezultati ostanejo.</li>
+      </ol>
+    </section>
+    <section id="news" hidden>
+      <h2>Kaj je novega</h2>
+      <ul></ul>
+    </section>
+    <script>
+      const get = (file) => fetch(file).then((r) => (r.ok ? r : Promise.reject(r.status)));
+      get("latest.json")
+        .then((r) => r.json())
+        .then(({ version }) => {
+          document.getElementById("version").textContent = ` verzijo ${version}`;
+        })
+        .catch(() => {});
+      get("CHANGELOG.md")
+        .then((r) => r.text())
+        .then((text) => {
+          const latest = text.split(/^## .*$/m)[1] ?? "";
+          const items = latest.replace(/\n +/g, " ").match(/^- .+$/gm) ?? [];
+          const news = document.getElementById("news");
+          for (const item of items) {
+            const li = document.createElement("li");
+            li.textContent = item.slice(2);
+            news.querySelector("ul").append(li);
+          }
+          news.hidden = items.length === 0;
+        })
+        .catch(() => {});
+    </script>
+  </body>
+</html>

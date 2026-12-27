@@ -43,7 +43,7 @@ pub async fn require_member(db: &D1Database, group: &str, player: &str) -> ApiRe
         .ok_or(ApiError::NotFound)
 }
 
-async fn groups_of(db: &D1Database, player: &str) -> ApiResult<Vec<Group>> {
+pub async fn groups_of(db: &D1Database, player: &str) -> ApiResult<Vec<Group>> {
     Ok(db
         .prepare(format!("{SELECT_GROUPS} ORDER BY g.name"))
         .bind(&[player.into()])?

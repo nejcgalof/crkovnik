@@ -1,10 +1,12 @@
-//! Opomnik za neodigrano igro. Telefon ga sproži sam, brez interneta, zato ga
-//! aplikacija ob vsakem odprtju in po končani igri razporedi na novo.
+//! Obvestila na telefonu. Opomnik za neodigrano igro telefon sproži sam, brez
+//! interneta, zato ga aplikacija ob vsakem odprtju in po končani igri razporedi
+//! na novo. Po zmagovalce gre telefon na strežnik vsako noč.
 
 use chrono::{DateTime, Days, NaiveDate, SecondsFormat, Utc};
 use crkovnik_core::calendar;
 use js_sys::{Function, Promise, Reflect};
 use serde::Serialize;
+use serde_wasm_bindgen::Serializer;
 use wasm_bindgen::{JsCast, JsValue};
 use wasm_bindgen_futures::JsFuture;
 
@@ -31,20 +33,55 @@ fn times(
 }
 
 #[derive(Serialize)]
+struct Schedule {
+    reminders: Vec<String>,
+    /// S tem žetonom telefon vpraša po zmagovalcih; `None` obvestila izklopi.
+    winners_token: Option<String>,
+}
+
+#[derive(Serialize)]
 struct Arguments {
-    times: Vec<String>,
+    schedule: Schedule,
 }
 
 /// `finished` je dan, ki ga je igralec že odigral. V navadnem brskalniku, kjer
 /// ovoja Tauri ni, se ne zgodi nič.
-pub async fn schedule(now: DateTime<Utc>, finished: Option<NaiveDate>, settings: Settings) {
-    let times = times(now, finished, settings)
+pub async fn schedule(
+    now: DateTime<Utc>,
+    finished: Option<NaiveDate>,
+    settings: Settings,
+    token: &str,
+) {
+    let reminders = times(now, finished, settings)
         .iter()
         .map(|t| t.to_rfc3339_opts(SecondsFormat::Secs, true))
         .collect();
-    if let Err(e) = invoke("set_reminders", &Arguments { times }).await {
-        leptos::logging::warn!("opomnika ni mogoče nastaviti: {e:?}");
+    send(Schedule {
+        reminders,
+        winners_token: settings.winners.then(|| token.to_owned()),
+    })
+    .await;
+}
+
+pub async fn cancel_all() {
+    send(Schedule {
+        reminders: Vec::new(),
+        winners_token: None,
+    })
+    .await;
+}
+
+async fn send(schedule: Schedule) {
+    if let Err(e) = invoke("set_notifications", &Arguments { schedule }).await {
+        leptos::logging::warn!("obvestil ni mogoče nastaviti: {e:?}");
     }
+}
+
+/// Odpre prenos zadnjega APK-ja v brskalniku telefona.
+pub async fn open_download() -> Result<(), JsValue> {
+    #[derive(Serialize)]
+    struct NoArguments {}
+    invoke("open_download", &NoArguments {}).await
 }
 
 async fn invoke(command: &str, arguments: &impl Serialize) -> Result<(), JsValue> {
@@ -53,7 +90,8 @@ async fn invoke(command: &str, arguments: &impl Serialize) -> Result<(), JsValue
         return Ok(());
     }
     let invoke: Function = Reflect::get(&tauri, &"invoke".into())?.dyn_into()?;
-    let arguments = serde_wasm_bindgen::to_value(arguments)?;
+    // Manjkajoča vrednost mora biti `null`, slovarji pa navadni objekti.
+    let arguments = arguments.serialize(&Serializer::json_compatible())?;
     let promise: Promise = invoke
         .call2(&tauri, &command.into(), &arguments)?
         .dyn_into()?;
@@ -67,6 +105,7 @@ mod tests {
     const ON: Settings = Settings {
         reminder: true,
         reminder_hour: 19,
+        winners: true,
     };
 
     fn plan(now: &str, finished: Option<&str>, settings: Settings) -> Vec<String> {

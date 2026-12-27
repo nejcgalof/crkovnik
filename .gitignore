@@ -8,3 +8,7 @@ build/
 crates/ui/dist/
 app/target/
 app/gen/
+# Doda jih objava
+crates/server/public/crkovnik.apk
+crates/server/public/latest.json
+crates/server/public/CHANGELOG.md

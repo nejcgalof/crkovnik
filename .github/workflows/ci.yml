@@ -1,5 +1,7 @@
-name: Preverjanje
+name: Preverjanje in objava
 
+# Vsak potisk na main objavi strežnik. APK se zgradi samo, če verzije iz
+# Cargo.toml še ni na strani za prenos; sicer objava ohrani prejšnjega.
 on:
   push:
     branches: [main]
@@ -8,14 +10,15 @@ on:
 permissions:
   contents: read
 
-concurrency:
-  group: ${{ github.workflow }}-${{ github.ref }}
-  cancel-in-progress: true
+env:
+  SERVER: https://crkovnik.crkovnik.workers.dev
 
 jobs:
   test:
     runs-on: ubuntu-latest
     timeout-minutes: 30
+    outputs:
+      release: ${{ steps.version.outputs.release }}
     steps:
       - uses: actions/checkout@v5
       - uses: actions/setup-node@v5
@@ -25,6 +28,15 @@ jobs:
           cache-dependency-path: crates/server/package-lock.json
       - run: rustup toolchain install stable --profile minimal --component clippy,rustfmt --target wasm32-unknown-unknown && rustup default stable
       - uses: Swatinem/rust-cache@v2
+      - name: Verzija
+        id: version
+        run: |
+          version() { cargo metadata --format-version 1 --no-deps --manifest-path "$1" | jq -r '.packages[0].version'; }
+          ours=$(version crates/ui/Cargo.toml)
+          [ "$ours" = "$(version app/Cargo.toml)" ] || { echo "::error::Verziji v Cargo.toml in app/Cargo.toml se razlikujeta."; exit 1; }
+          live=$(curl -fsS "$SERVER/latest.json" | jq -r .version || true)
+          echo "Izdana verzija: ${live:-nobena}, v repozitoriju: $ours"
+          [ "$live" = "$ours" ] || echo "release=$ours" >> "$GITHUB_OUTPUT"
       - run: cargo fmt --all --check
       - run: cargo clippy --workspace --all-targets --locked -- -D warnings
       - run: cargo test --workspace --locked
@@ -32,46 +44,107 @@ jobs:
       - run: npm ci && npm test
         working-directory: crates/server
 
-  deploy:
+  apk:
     needs: test
-    if: github.event_name == 'push'
+    if: github.event_name == 'push' && needs.test.outputs.release
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    env:
+      CRKOVNIK_API_URL: https://crkovnik.crkovnik.workers.dev
+      VERSION: ${{ needs.test.outputs.release }}
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: app/package-lock.json
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: 21
+      - run: rustup toolchain install stable --profile minimal --target wasm32-unknown-unknown --target aarch64-linux-android && rustup default stable
+      - uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: |
+            .
+            app
+      - uses: taiki-e/install-action@v2
+        with:
+          tool: trunk@0.22.3
+      - run: trunk build --release --locked
+        working-directory: crates/ui
+      # Iz verzije Tauri izračuna tudi številko, po kateri Android prepozna posodobitev.
+      - name: APK
+        working-directory: app
+        run: |
+          export NDK_HOME="${ANDROID_NDK_LATEST_HOME:-$ANDROID_NDK_HOME}"
+          android/prepare.sh
+          npm run tauri -- android build --ci --apk --target aarch64 --config "{\"version\":\"$VERSION\"}"
+      # Android dovoli posodobitev samo, če je nova verzija podpisana z istim ključem.
+      - name: Podpis
+        env:
+          KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+          KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+        run: |
+          [ -n "$KEYSTORE_BASE64" ] || { echo "::error::Ključa za podpis ni med skrivnostmi."; exit 1; }
+          key="$RUNNER_TEMP/key.jks"
+          base64 -d <<< "$KEYSTORE_BASE64" > "$key"
+          tools=$(ls -d "$ANDROID_HOME"/build-tools/* | sort -V | tail -1)
+          "$tools/zipalign" -f -P 16 4 "$(find app/gen/android -name '*release*.apk' | head -1)" aligned.apk
+          "$tools/apksigner" sign --ks "$key" --ks-pass env:KEYSTORE_PASSWORD --out crkovnik.apk aligned.apk
+          rm -f "$key"
+          "$tools/apksigner" verify --print-certs crkovnik.apk
+          "$tools/aapt2" dump badging crkovnik.apk | grep -E '^(package|native-code|uses-permission)' | tee badging.txt
+          grep -q "versionName='$VERSION'" badging.txt
+      - uses: actions/upload-artifact@v4
+        with:
+          name: crkovnik.apk
+          path: crkovnik.apk
+          retention-days: 14
+
+  deploy:
+    needs: [test, apk]
+    # APK sme biti izpuščen, ne sme pa spodleteti.
+    if: github.event_name == 'push' && !cancelled() && needs.test.result == 'success' && needs.apk.result != 'failure'
     runs-on: ubuntu-latest
     timeout-minutes: 30
-    concurrency: objava-streznika
+    concurrency: objava
     env:
       CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
       CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
       WRANGLER_SEND_METRICS: "false"
+      VERSION: ${{ needs.test.outputs.release }}
     defaults:
       run:
         working-directory: crates/server
     steps:
-      - id: check
-        working-directory: .
-        run: |
-          if [ -n "$CLOUDFLARE_API_TOKEN" ] && [ -n "$CLOUDFLARE_ACCOUNT_ID" ]; then
-            echo "ready=true" >> "$GITHUB_OUTPUT"
-          else
-            echo "::warning::Skrivnosti za Cloudflare nista nastavljeni; strežnik ni objavljen."
-          fi
-      - if: steps.check.outputs.ready
-        uses: actions/checkout@v5
-      - if: steps.check.outputs.ready
-        uses: actions/setup-node@v5
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
         with:
           node-version: 22
           cache: npm
           cache-dependency-path: crates/server/package-lock.json
-      - if: steps.check.outputs.ready
-        run: rustup toolchain install stable --profile minimal --target wasm32-unknown-unknown && rustup default stable
-      - if: steps.check.outputs.ready
-        uses: Swatinem/rust-cache@v2
-      - if: steps.check.outputs.ready
+      - run: rustup toolchain install stable --profile minimal --target wasm32-unknown-unknown && rustup default stable
+      - uses: Swatinem/rust-cache@v2
+      - run: command -v worker-build || cargo install --locked worker-build@0.10.0
+      - run: npm ci
+      - if: env.VERSION
+        uses: actions/download-artifact@v5
+        with:
+          name: crkovnik.apk
+          path: crates/server/public
+      - name: Stran za prenos
         run: |
-          command -v worker-build || cargo install --locked worker-build@0.10.0
-          npm ci
+          cp ../../CHANGELOG.md public/
+          if [ -n "$VERSION" ]; then
+            jq -n --arg version "$VERSION" '{$version}' > public/latest.json
+          else
+            curl -fsS -o public/latest.json "$SERVER/latest.json"
+            curl -fsS -o public/crkovnik.apk "$SERVER/crkovnik.apk"
+          fi
+          ls -l public
       - name: Baza in strežnik
-        if: steps.check.outputs.ready
         run: |
           id() { npx wrangler d1 list --json | jq -r '.[] | select(.name == "crkovnik") | .uuid'; }
           [ -n "$(id)" ] || npx wrangler d1 create crkovnik --location eeur
@@ -80,3 +153,10 @@ jobs:
           sed -i "s/^database_id = .*/database_id = \"$database\"/" wrangler.toml
           npx wrangler d1 migrations apply crkovnik --remote
           npx wrangler deploy
+      - name: Preverjanje objavljenega
+        run: |
+          sleep 10
+          curl -fsS "$SERVER/v1/health"; echo
+          curl -fsS "$SERVER/latest.json"
+          curl -fsSI "$SERVER/crkovnik.apk" | grep -iE '^(content-type|content-length)'
+          curl -fsSI "$SERVER/latest.json" | grep -i '^access-control-allow-origin'

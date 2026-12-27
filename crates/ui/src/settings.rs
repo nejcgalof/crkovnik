@@ -49,11 +49,7 @@ pub fn SettingsPage() -> impl IntoView {
             spawn_local(async move {
                 match api::delete("/me").await {
                     Ok(()) => {
-                        let off = store::Settings {
-                            reminder: false,
-                            ..store::Settings::default()
-                        };
-                        crate::reminder::schedule(crate::now(), None, off).await;
+                        crate::notifications::cancel_all().await;
                         store::clear();
                         app.settings.set(store::Settings::default());
                         app.game.set(None);
@@ -113,7 +109,24 @@ pub fn SettingsPage() -> impl IntoView {
                         </select>
                     </label>
                 </Show>
+                <label class="line">
+                    "Zmagovalci vsako jutro ob 8.00"
+                    <input
+                        type="checkbox"
+                        role="switch"
+                        prop:checked=move || app.settings.get().winners
+                        on:change:target=move |e| {
+                            change(|s, v| s.winners = v == 1, u32::from(e.target().checked()));
+                        }
+                    />
+                </label>
             </div>
+            <Show when=move || app.update.with(Option::is_some)>
+                <button class="card line" on:click=move |_| app.update_shown.set(true)>
+                    "Na voljo je nova verzija"
+                    <span class="hint">{move || app.update.get().map(|u| u.version)}</span>
+                </button>
+            </Show>
             <div class="card">
                 <p>"S kodo za obnovitev preneseš račun na nov telefon. Ne deli je z drugimi."</p>
                 <Show

@@ -113,6 +113,21 @@ pub struct DayStandings {
     pub winners: Vec<Player>,
 }
 
+/// Besedilo jutranjega obvestila o zmagovalcih; brez vrstic obvestila ni.
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
+pub struct Announcement {
+    /// Dan, ki se je končal. Telefon isti dan razglasi samo enkrat.
+    pub date: NaiveDate,
+    pub title: String,
+    pub lines: Vec<String>,
+}
+
+/// Zadnja izdana verzija aplikacije, `latest.json` na strežniku.
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
+pub struct Latest {
+    pub version: String,
+}
+
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
 pub struct WeekEntry {
     pub player: Player,

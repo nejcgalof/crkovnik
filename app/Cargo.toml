@@ -1,7 +1,7 @@
 [package]
 name = "crkovnik-app"
 description = "Črkovnik za telefon"
-version = "0.1.0"
+version = "0.2.0"
 edition = "2024"
 rust-version = "1.91"
 publish = false
@@ -17,6 +17,7 @@ tauri-build = "2"
 serde = { version = "1", features = ["derive"] }
 tauri = "2"
 tauri-plugin-notification = "2"
+tauri-plugin-opener = "2"
 time = { version = "0.3", features = ["parsing"] }
 
 [lints.rust]

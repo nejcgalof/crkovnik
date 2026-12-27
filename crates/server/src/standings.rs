@@ -6,9 +6,10 @@ use axum::{
 };
 use chrono::{Days, NaiveDate};
 use crkovnik_core::{
-    api::{DayEntry, DayStandings, GameStatus, Player, WeekEntry, WeekStandings},
+    api::{Announcement, DayEntry, DayStandings, GameStatus, Player, WeekEntry, WeekStandings},
     calendar,
     game::ranks,
+    text,
 };
 use serde::Deserialize;
 use worker::{D1Database, wasm_bindgen::JsValue};
@@ -19,7 +20,7 @@ use crate::{
     clock::Today,
     error::{ApiError, ApiResult},
     games::stored_answer,
-    groups::require_member,
+    groups::{groups_of, require_member},
 };
 
 /// Zapiše zmagovalce končanih dni in tednov, ki še niso zapisani. Klic sme
@@ -259,4 +260,121 @@ pub async fn week(
         entries,
         winners: winners(&db, &group, "week", start).await?,
     }))
+}
+
+#[derive(Deserialize)]
+struct WinnerRow {
+    group_id: String,
+    group_name: String,
+    period: String,
+    points: u32,
+    nickname: String,
+}
+
+/// Ena vrstica za vsak dan ali teden v skupini. Ime skupine je odveč, če je
+/// igralec samo v eni. Vrstice istega izida morajo biti skupaj.
+fn announcement_lines(rows: &[WinnerRow], several_groups: bool) -> Vec<String> {
+    rows.chunk_by(|a, b| (&a.group_id, &a.period) == (&b.group_id, &b.period))
+        .map(|winners| {
+            let first = &winners[0];
+            let names: Vec<String> = winners.iter().map(|w| w.nickname.clone()).collect();
+            let period = if first.period == "week" {
+                "teden"
+            } else {
+                "dan"
+            };
+            let group = if several_groups {
+                format!("{}: ", first.group_name)
+            } else {
+                String::new()
+            };
+            format!(
+                "{group}{} {} {period} ({})",
+                text::list(&names),
+                text::wins(names.len()),
+                text::points(first.points)
+            )
+        })
+        .collect()
+}
+
+/// Zmagovalci včerajšnjega dne, ob ponedeljkih tudi prejšnjega tedna.
+#[worker::send]
+pub async fn announcement(
+    State(state): State<AppState>,
+    Auth(player): Auth,
+    Today(today): Today,
+) -> ApiResult<Json<Announcement>> {
+    let db = state.db()?;
+    let groups = groups_of(&db, &player.id).await?;
+    for group in &groups {
+        record_winners(&db, today, Some(&group.id)).await?;
+    }
+    let yesterday = today - Days::new(1);
+    let week = calendar::week_start(yesterday);
+    let week_ended = calendar::week_start(today) == today;
+    let rows: Vec<WinnerRow> = db
+        .prepare(
+            "SELECT g.id AS group_id, g.name AS group_name, w.period, w.points, p.nickname
+             FROM memberships m
+             JOIN groups g ON g.id = m.group_id
+             JOIN winners w ON w.group_id = m.group_id
+             JOIN players p ON p.id = w.player_id
+             WHERE m.player_id = ?1 AND m.joined_on <= ?2
+               AND ((w.period = 'day' AND w.start_date = ?2)
+                    OR (w.period = 'week' AND w.start_date = ?3 AND ?4 = 1))
+             ORDER BY g.name, g.id, w.period DESC, p.nickname",
+        )
+        .bind(&[
+            player.id.into(),
+            yesterday.to_string().into(),
+            week.to_string().into(),
+            u32::from(week_ended).into(),
+        ])?
+        .all()
+        .await?
+        .results()?;
+    Ok(Json(Announcement {
+        date: yesterday,
+        title: "Znani so zmagovalci".to_owned(),
+        lines: announcement_lines(&rows, groups.len() > 1),
+    }))
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    fn row(group: &str, period: &str, points: u32, nickname: &str) -> WinnerRow {
+        WinnerRow {
+            group_id: group.to_owned(),
+            group_name: group.to_owned(),
+            period: period.to_owned(),
+            points,
+            nickname: nickname.to_owned(),
+        }
+    }
+
+    #[test]
+    fn announces_ties_together() {
+        let rows = [
+            row("Druščina", "week", 21, "Ana"),
+            row("Druščina", "week", 21, "Bor"),
+            row("Druščina", "day", 5, "Cene"),
+            row("Služba", "day", 2, "Ana"),
+        ];
+        assert_eq!(
+            announcement_lines(&rows, true),
+            [
+                "Druščina: Ana in Bor osvojita teden (21 točk)",
+                "Druščina: Cene osvoji dan (5 točk)",
+                "Služba: Ana osvoji dan (2 točki)",
+            ]
+        );
+        assert_eq!(
+            announcement_lines(&rows[2..3], false),
+            ["Cene osvoji dan (5 točk)"]
+        );
+        assert!(announcement_lines(&[], false).is_empty());
+    }
 }

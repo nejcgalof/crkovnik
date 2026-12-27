@@ -4,11 +4,11 @@ use crkovnik_core::{
         CreateGroupRequest, DayEntry, DayStandings, GameStatus, Group, JoinGroupRequest, Player,
         WeekStandings,
     },
-    calendar,
+    calendar, text,
 };
 use leptos::{ev::SubmitEvent, prelude::*, task::spawn_local};
 
-use crate::{api, text, today, use_app, welcome::copy};
+use crate::{api, today, use_app, welcome::copy};
 
 #[component]
 pub fn Groups() -> impl IntoView {

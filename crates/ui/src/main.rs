@@ -4,11 +4,11 @@
 mod api;
 mod groups;
 mod news;
+mod notifications;
 mod play;
-mod reminder;
 mod settings;
 mod store;
-mod text;
+mod update;
 mod welcome;
 
 use chrono::{DateTime, NaiveDate, Utc};
@@ -50,6 +50,8 @@ pub struct App {
     pub game: RwSignal<Option<Game>>,
     pub tab: RwSignal<Tab>,
     pub news: RwSignal<bool>,
+    pub update: RwSignal<Option<update::Update>>,
+    pub update_shown: RwSignal<bool>,
     /// Koda, ki jo je treba pokazati takoj po prijavi.
     pub new_code: RwSignal<Option<String>>,
     toast: RwSignal<Option<(u32, String)>>,
@@ -63,6 +65,8 @@ impl App {
             news: RwSignal::new(updated && session.is_some()),
             session: RwSignal::new(session),
             settings: RwSignal::new(store::settings()),
+            update: RwSignal::new(None),
+            update_shown: RwSignal::new(false),
             game: RwSignal::new(None),
             tab: RwSignal::new(Tab::Play),
             new_code: RwSignal::new(None),
@@ -128,6 +132,7 @@ fn Root() -> impl IntoView {
     Effect::new(move |_| {
         if signed_in.get() {
             spawn_local(app.load_game());
+            spawn_local(update::check(app));
         }
     });
     // Ob vrnitvi v aplikacijo je lahko že nov dan ali pa je igralec igral drugje.
@@ -135,19 +140,26 @@ fn Root() -> impl IntoView {
         let visible = document().visibility_state() == web_sys::VisibilityState::Visible;
         if visible && signed_in.get_untracked() {
             spawn_local(app.load_game());
+            spawn_local(update::check(app));
         }
     });
     on_cleanup(move || handle.remove());
 
-    // Opomnik sledi nastavitvam in odigrani igri.
+    // Obvestila sledijo prijavi, nastavitvam in odigrani igri.
     let finished = Memo::new(move |_| {
         app.game
             .with(|g| g.as_ref().map(|g| is_finished(g).then_some(g.date)))
     });
     Effect::new(move |_| {
         let settings = app.settings.get();
-        if let (true, Some(finished)) = (signed_in.get(), finished.get()) {
-            spawn_local(reminder::schedule(now(), finished, settings));
+        signed_in.track();
+        let token = app
+            .session
+            .with_untracked(|s| Some(s.as_ref()?.token.clone()));
+        if let (Some(token), Some(finished)) = (token, finished.get()) {
+            spawn_local(async move {
+                notifications::schedule(now(), finished, settings, &token).await;
+            });
         }
     });
 
@@ -184,6 +196,7 @@ fn Root() -> impl IntoView {
             <Show when=move || app.news.get()>
                 <news::News />
             </Show>
+            <update::UpdateSheet />
             <welcome::RecoveryCode />
         </Show>
         <div class="toast" role="status" class:shown=move || app.toast.with(Option::is_some)>

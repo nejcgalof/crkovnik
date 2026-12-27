@@ -1,5 +1,6 @@
 //! Podatki, ki ostanejo na telefonu.
 
+use chrono::NaiveDate;
 use gloo_storage::{LocalStorage, Storage};
 use serde::{Deserialize, Serialize};
 
@@ -7,6 +8,7 @@ const SESSION: &str = "session";
 const SETTINGS: &str = "settings";
 const RECOVERY: &str = "recovery";
 const SEEN_VERSION: &str = "seen_version";
+const POSTPONED: &str = "postponed_update";
 
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
 pub struct Session {
@@ -14,10 +16,13 @@ pub struct Session {
     pub nickname: String,
 }
 
+// Privzete vrednosti dopolnijo nastavitve, shranjene v starejši verziji.
 #[derive(Clone, Copy, Debug, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
 pub struct Settings {
     pub reminder: bool,
     pub reminder_hour: u32,
+    pub winners: bool,
 }
 
 impl Default for Settings {
@@ -25,6 +30,7 @@ impl Default for Settings {
         Self {
             reminder: true,
             reminder_hour: 19,
+            winners: true,
         }
     }
 }
@@ -66,6 +72,15 @@ pub fn clear() {
     for key in [SESSION, SETTINGS, RECOVERY] {
         LocalStorage::delete(key);
     }
+}
+
+/// Verzija, ki jo je igralec odložil, in dan, ko jo je.
+pub fn postponed_update() -> Option<(String, NaiveDate)> {
+    LocalStorage::get(POSTPONED).ok()
+}
+
+pub fn postpone_update(version: &str, today: NaiveDate) {
+    save(POSTPONED, (version, today));
 }
 
 /// Ali je to prvi zagon po posodobitvi. Ob prvi namestitvi ni.

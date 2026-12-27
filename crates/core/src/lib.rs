@@ -3,5 +3,7 @@
 
 pub mod api;
 pub mod calendar;
+pub mod changelog;
 pub mod game;
+pub mod text;
 pub mod word;

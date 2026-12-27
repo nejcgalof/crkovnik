@@ -60,6 +60,7 @@ fn router(env: Env) -> Router {
         .route("/v1/groups/{id}/membership", delete(groups::leave))
         .route("/v1/groups/{id}/days/{date}", get(standings::day))
         .route("/v1/groups/{id}/weeks/{date}", get(standings::week))
+        .route("/v1/winners", get(standings::announcement))
         .fallback(|| async { ApiError::NotFound })
         .layer(cors)
         .with_state(AppState { env })

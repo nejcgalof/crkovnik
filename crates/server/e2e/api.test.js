@@ -258,9 +258,28 @@ test("skupina: dnevni in tedenski zmagovalci", async () => {
   // Dan, ko ni igral nihče, nima zmagovalca.
   assert.deepEqual((await day("2026-11-11", next)).winners, []);
 
+  // Jutranje obvestilo: ob ponedeljkih tudi teden, sicer samo dan.
+  const announced = (as, at) => ok("GET", "/v1/winners", { as, at });
+  assert.deepEqual(await announced(ana, next), {
+    date: sunday,
+    title: "Znani so zmagovalci",
+    lines: ["Bor in Cene osvojita teden (6 točk)", "Cene osvoji dan (1 točka)"],
+  });
+  assert.deepEqual((await announced(ana, "2026-11-17")).lines, []);
+  assert.deepEqual((await announced(outsider, next)).lines, []);
+
   await ok("DELETE", `/v1/groups/${group.id}/membership`, { as: cene });
   assert.deepEqual(await ok("GET", "/v1/groups", { as: cene }), []);
   assert.equal((await ok("GET", "/v1/groups", { as: ana }))[0].members, 2);
+});
+
+test("stran za prenos", async () => {
+  const page = await fetch(`${BASE}/`);
+  assert.equal(page.status, 200);
+  assert.match(await page.text(), /Prenesi/);
+  // Aplikacija bere te datoteke z drugega izvora.
+  const headers = readFileSync(join(root, "public/_headers"), "utf8");
+  for (const file of ["/latest.json", "/CHANGELOG.md"]) assert.ok(headers.includes(file));
 });
 
 test("nočno opravilo se izvede", async () => {

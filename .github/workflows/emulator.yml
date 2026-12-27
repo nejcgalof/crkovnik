@@ -36,20 +36,30 @@ jobs:
           tool: trunk@0.22.3
       - name: APK za emulator
         env:
-          CRKOVNIK_API_URL: https://crkovnik.crkovnik.workers.dev
+          CRKOVNIK_API_URL: http://localhost:8787
         run: |
           (cd crates/ui && trunk build --release --locked)
           export NDK_HOME="${ANDROID_NDK_LATEST_HOME:-$ANDROID_NDK_HOME}"
           cd app
-          npm ci
-          npm run tauri -- android init --ci --skip-targets-install
-          npm run tauri -- icon icon.svg
-          cp -r android/. gen/android/
-          npm run tauri -- android build --ci --apk --target x86_64
+          android/prepare.sh
+          # Samo tukaj sme aplikacija do strežnika brez šifriranja.
+          sed -i 's/\["usesCleartextTraffic"\] = "false"/["usesCleartextTraffic"] = "true"/' gen/android/app/build.gradle.kts
+          npm run tauri -- android build --ci --apk --target x86_64 --config '{"version":"0.0.1"}'
           tools=$(ls -d "$ANDROID_HOME"/build-tools/* | sort -V | tail -1)
           keytool -genkeypair -keystore k.jks -storepass zacasno -alias k -keyalg RSA -validity 30 -dname CN=preizkus
           "$tools/zipalign" -f -P 16 4 "$(find gen/android -name '*release*.apk' | head -1)" aligned.apk
           "$tools/apksigner" sign --ks k.jks --ks-pass pass:zacasno --out "$GITHUB_WORKSPACE/preizkus.apk" aligned.apk
+      - run: command -v worker-build || cargo install --locked worker-build@0.10.0
+      - name: Lokalni strežnik
+        working-directory: crates/server
+        run: |
+          npm ci
+          cp ../../CHANGELOG.md public/
+          echo '{"version":"99.0.0"}' > public/latest.json
+          npx wrangler d1 migrations apply crkovnik --local
+          nohup npx wrangler dev --port 8787 --var TEST_CLOCK:1 > "$RUNNER_TEMP/server.log" 2>&1 &
+          for _ in $(seq 150); do curl -fsS localhost:8787/v1/health && break; sleep 2; done
+          echo "CODE=$(node ../../app/test/seed.js)" >> "$GITHUB_ENV"
       - run: echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules && sudo udevadm control --reload-rules && sudo udevadm trigger --name-match=kvm
       - uses: reactivecircus/android-emulator-runner@v2
         with:
@@ -58,7 +68,7 @@ jobs:
           arch: x86_64
           profile: pixel_7
           disable-animations: true
-          script: app/test/emulator.sh preizkus.apk
+          script: app/test/emulator.sh preizkus.apk "$CODE"
       - if: always()
         uses: actions/upload-artifact@v4
         with:

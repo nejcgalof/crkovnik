@@ -5,6 +5,10 @@ compatibility_date = "2026-12-01"
 [build]
 command = "worker-build --release"
 
+# Stran za prenos in zadnji APK. Česar tu ni, dobi strežnik.
+[assets]
+directory = "public"
+
 [[d1_databases]]
 binding = "DB"
 database_name = "crkovnik"

@@ -21,7 +21,7 @@ besedo, točke pa se seštevajo v tedensko lestvico.
 | `crates/server` | strežnik (Axum) za Cloudflare Workers z bazo D1 |
 | `crates/server/data` | slovar; viri in licence so v tamkajšnjem `README.md` |
 | `crates/ui` | zasloni (Leptos) |
-| `app` | ovoj Tauri 2 za Android; `app/android` se prekopira čez ustvarjeni projekt |
+| `app` | ovoj Tauri 2 za Android; `app/android` dopolni ustvarjeni projekt |
 | `tools/slovar` | skripta, ki zgradi slovar |
 
 Besedo dneva izžreba strežnik ob prvem zahtevku v dnevu in jo shrani v bazo. V kodi
@@ -48,17 +48,30 @@ Za lokalni razvoj račun pri Cloudflaru ni potreben.
 
 ## Izdaja
 
-Potisk na `main` po uspešnih testih objavi strežnik (`ci.yml`) in zgradi APK
-(`apk.yml`), ki je med artefakti zagona. Pred novo verzijo povišaj `version` v
-`Cargo.toml` in `app/Cargo.toml` ter dodaj razdelek v `CHANGELOG.md`.
+Potisk na `main` po uspešnih testih objavi strežnik in
+[stran za prenos](https://crkovnik.crkovnik.workers.dev) (`ci.yml`). Na strani je vedno
+samo zadnja izdana verzija. Novo izdaš tako:
+
+1. Povišaj `version` v `Cargo.toml` in `app/Cargo.toml`.
+2. Na vrh `CHANGELOG.md` dodaj razdelek z isto številko.
+3. Potisni na `main`. Nameščene aplikacije ponudijo posodobitev, ko jih igralec odpre.
+
+Pred objavo v trgovini je treba preverjanje novih verzij (`crates/ui/src/update.rs`)
+izklopiti, ker aplikacije iz trgovine posodablja samo trgovina.
 
 | Skrivnost na GitHubu | Namen |
 |---|---|
 | `CLOUDFLARE_API_TOKEN`, `CLOUDFLARE_ACCOUNT_ID` | objava strežnika |
 | `ANDROID_KEYSTORE_BASE64`, `ANDROID_KEYSTORE_PASSWORD` | podpis APK-ja |
 
-Naslov strežnika za aplikacijo je v `apk.yml`. Potisk na vejo `preizkus` aplikacijo
+Naslov strežnika za aplikacijo je v `ci.yml`. Potisk na vejo `preizkus` aplikacijo
 namesti v emulator in jo preklika (`emulator.yml`).
+
+## Obvestila
+
+Brez storitev za potisna sporočila. Opomnik telefon razporedi sam. Po zmagovalce gre
+ponoči na strežnik (WorkManager) in jih pokaže ob 8.00; če ponoči ni povezave, takoj ko
+jo dobi. Android sme oboje zamakniti, navadno za nekaj minut, največ za kako uro. Na iOS nočni prevzem ni zanesljiv.
 
 ## API
 
@@ -77,4 +90,5 @@ sporočil so v `crates/core/src/api.rs`. Napaka ima vedno obliko
 | `POST /v1/groups/join` | pridružitev s kodo |
 | `DELETE /v1/groups/{id}/membership` | izstop |
 | `GET /v1/groups/{id}/days/{datum}` | dnevni rezultat in zmagovalec |
+| `GET /v1/winners` | besedilo jutranjega obvestila |
 | `GET /v1/groups/{id}/weeks/{datum}` | tedenska lestvica, zmagovalec in število osvojenih tednov |

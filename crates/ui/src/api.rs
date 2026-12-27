@@ -7,7 +7,7 @@ use serde::{Serialize, de::DeserializeOwned};
 use crate::store;
 
 /// Naslov strežnika se določi ob gradnji.
-const BASE: &str = match option_env!("CRKOVNIK_API_URL") {
+pub const BASE: &str = match option_env!("CRKOVNIK_API_URL") {
     Some(url) if !url.is_empty() => url,
     _ => "http://localhost:8787",
 };

@@ -1,0 +1,10 @@
+/latest.json
+  Access-Control-Allow-Origin: *
+  Cache-Control: no-cache
+/CHANGELOG.md
+  Access-Control-Allow-Origin: *
+  Content-Type: text/markdown; charset=utf-8
+  Cache-Control: no-cache
+/crkovnik.apk
+  Content-Type: application/vnd.android.package-archive
+  Cache-Control: no-cache

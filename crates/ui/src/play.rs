@@ -3,11 +3,12 @@ use std::collections::HashMap;
 use crkovnik_core::{
     api::{Game, GameStatus, GuessRequest},
     game::Mark,
+    text,
     word::ALPHABET,
 };
 use leptos::{ev, prelude::*, task::spawn_local};
 
-use crate::{Tab, api, is_finished, text, use_app};
+use crate::{Tab, api, is_finished, use_app};
 
 const KEYS: [&str; 3] = ["ertzuiopš", "asdfghjklčž", "cvbnm"];
 
