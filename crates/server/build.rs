@@ -10,15 +10,7 @@ fn main() {
     let out = env::var("OUT_DIR").unwrap();
     for length in 5..=7 {
         let allowed = write("dovoljene", length, &out, read("dovoljene", length));
-        let answers = read("resitve", length)
-            .into_iter()
-            .map(|line| {
-                let (word, explanation) = line.split_once(": ").unwrap_or_default();
-                assert!(!explanation.is_empty(), "rešitev »{line}« nima razlage");
-                word.to_owned()
-            })
-            .collect();
-        for answer in write("resitve", length, &out, answers) {
+        for answer in write("resitve", length, &out, read("resitve", length)) {
             assert!(
                 allowed.binary_search(&answer).is_ok(),
                 "rešitev »{answer}« ni med dovoljenimi besedami"

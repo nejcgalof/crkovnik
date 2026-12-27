@@ -15,7 +15,8 @@ besedo, točke pa se seštevajo v tedensko lestvico.
   neodigrano prinese 0.
 - Teden traja od ponedeljka do nedelje. Izenačeni si dnevno ali tedensko zmago delijo.
 - Rezultati štejejo za skupino od dneva pridružitve.
-- Beseda, ki je ni v slovarju, ne porabi poskusa.
+- Rešitev je vedno samostalnik v osnovni obliki, ugibati pa je mogoče z vsemi besedami in
+  oblikami iz slovarja. Beseda, ki je ni v njem, ne porabi poskusa.
 
 ## Zgradba
 

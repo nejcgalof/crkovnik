@@ -24,20 +24,6 @@ fn answers(length: usize) -> &'static [u8] {
     }
 }
 
-/// Kratka razlaga rešitve. Besede, ki so bile pozneje izločene, je nimajo.
-pub fn explanation(answer: &Word) -> Option<&'static str> {
-    let lines = match answer.len() {
-        5 => include_str!("../data/resitve-5.txt"),
-        6 => include_str!("../data/resitve-6.txt"),
-        7 => include_str!("../data/resitve-7.txt"),
-        _ => return None,
-    };
-    let answer = answer.to_string();
-    lines
-        .lines()
-        .find_map(|line| line.strip_prefix(answer.as_str())?.strip_prefix(": "))
-}
-
 /// Dvojiško iskanje po besedah stalne dolžine.
 pub fn is_allowed(word: &Word) -> bool {
     let (words, target) = (allowed(word.len()), word.letters());
@@ -92,20 +78,9 @@ mod tests {
         for length in 5..=7 {
             assert!(answers(length).len() / length > 500);
             for answer in answers(length).chunks_exact(length) {
-                let answer = Word::from_letters(answer).unwrap();
-                assert!(is_allowed(&answer));
-                assert!(explanation(&answer).is_some(), "{answer}");
+                assert!(is_allowed(&Word::from_letters(answer).unwrap()));
             }
         }
-    }
-
-    #[test]
-    fn explains_only_answers() {
-        assert_eq!(
-            explanation(&word("naselje")),
-            Some("skupina hiš, kjer živijo ljudje")
-        );
-        assert_eq!(explanation(&word("naselja")), None);
     }
 
     #[test]

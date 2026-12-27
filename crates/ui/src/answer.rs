@@ -2,9 +2,9 @@ use leptos::{prelude::*, task::spawn_local};
 
 use crate::{native, use_app};
 
-/// Rešitev s kratkim pomenom in povezavo do uradnih slovarjev.
+/// Rešitev s povezavo do njenega pomena v slovarjih.
 #[component]
-pub fn Explanation(word: String, explanation: Option<String>) -> impl IntoView {
+pub fn Answer(word: String) -> impl IntoView {
     let app = use_app();
     let query = word.clone();
     let open = move |_| {
@@ -16,13 +16,10 @@ pub fn Explanation(word: String, explanation: Option<String>) -> impl IntoView {
         });
     };
     view! {
-        <div class="explanation">
-            <p>
-                <strong>{word}</strong>
-                {explanation.map(|text| format!(" – {text}"))}
-            </p>
+        <div class="answer">
+            <strong>{word}</strong>
             <button class="link" on:click=open>
-                "Več na portalu Fran"
+                "Pomen na portalu Fran"
             </button>
         </div>
     }

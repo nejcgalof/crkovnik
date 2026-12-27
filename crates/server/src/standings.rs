@@ -18,7 +18,6 @@ use crate::{
     AppState,
     auth::Auth,
     clock::Today,
-    dictionary,
     error::{ApiError, ApiResult},
     games::stored_answer,
     groups::{groups_of, require_member},
@@ -139,7 +138,7 @@ pub async fn day(
 
     let i_finished = rows.iter().any(|r| r.id == player.id && r.points.is_some());
     let answer = if is_final || i_finished {
-        stored_answer(&db, date).await?
+        stored_answer(&db, date).await?.map(|w| w.to_string())
     } else {
         None
     };
@@ -166,11 +165,7 @@ pub async fn day(
     Ok(Json(DayStandings {
         date,
         is_final,
-        explanation: answer
-            .as_ref()
-            .and_then(dictionary::explanation)
-            .map(str::to_owned),
-        answer: answer.map(|w| w.to_string()),
+        answer,
         entries,
         winners: winners(&db, &group, "day", date).await?,
     }))

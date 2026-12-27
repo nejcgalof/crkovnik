@@ -64,9 +64,6 @@ pub struct Game {
     pub points: Option<u8>,
     /// Znana šele, ko igralec konča.
     pub answer: Option<String>,
-    /// Kratek pomen rešitve.
-    #[serde(default)]
-    pub explanation: Option<String>,
 }
 
 #[derive(Clone, Debug, Serialize, Deserialize)]
@@ -111,8 +108,6 @@ pub struct DayStandings {
     /// Dan je mimo in rezultat se ne more več spremeniti.
     pub is_final: bool,
     pub answer: Option<String>,
-    #[serde(default)]
-    pub explanation: Option<String>,
     pub entries: Vec<DayEntry>,
     /// Izenačeni si zmago delijo; prazno, dokler dan ni končan.
     pub winners: Vec<Player>,

@@ -120,7 +120,14 @@ pub fn RecoveryCode() -> impl IntoView {
                         app.new_code.get_untracked().unwrap_or_default(),
                         "Koda je kopirana.",
                     )>"Kopiraj"</button>
-                    <button class="primary" on:click=move |_| app.new_code.set(None)>
+                    <button
+                        class="primary"
+                        on:click=move |_| {
+                            app.new_code.set(None);
+                            // Nov igralec najprej spozna pravila.
+                            app.rules.set(true);
+                        }
+                    >
                         "Koda je shranjena"
                     </button>
                 </section>

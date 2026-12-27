@@ -8,11 +8,11 @@ use crkovnik_core::{
 };
 use leptos::{ev, prelude::*, task::spawn_local};
 
-use crate::{Tab, api, explanation::Explanation, is_finished, use_app};
+use crate::{Tab, answer::Answer, api, is_finished, use_app};
 
 const KEYS: [&str; 3] = ["ertzuiopš", "asdfghjklčž", "cvbnm"];
 
-fn mark_class(mark: Mark) -> &'static str {
+pub fn mark_class(mark: Mark) -> &'static str {
     match mark {
         Mark::Correct => "correct",
         Mark::Present => "present",
@@ -115,8 +115,14 @@ pub fn Play() -> impl IntoView {
         }
     };
 
+    let overlay_open = move || {
+        app.news.get_untracked()
+            || app.rules.get_untracked()
+            || app.update_shown.get_untracked()
+            || app.new_code.with_untracked(Option::is_some)
+    };
     let keyboard = window_event_listener(ev::keydown, move |event| {
-        if event.ctrl_key() || event.meta_key() || app.news.get_untracked() {
+        if event.ctrl_key() || event.meta_key() || overlay_open() {
             return;
         }
         match event.key().to_lowercase().as_str() {
@@ -227,6 +233,13 @@ pub fn Play() -> impl IntoView {
                                 <header>
                                     <h1>"Črkovnik"</h1>
                                     <p>{text::date(game.date)} " · " {game.length} " črk"</p>
+                                    <button
+                                        class="help"
+                                        aria-label="Pravila igre"
+                                        on:click=move |_| app.rules.set(true)
+                                    >
+                                        "?"
+                                    </button>
                                 </header>
                                 <div class="board" style=format!("--n:{}", game.length)>
                                     {(0..usize::from(game.max_attempts))
@@ -286,7 +299,7 @@ fn Outcome(game: Game) -> impl IntoView {
             <p class="big">{text::points(points)}</p>
             {game
                 .answer
-                .map(|word| view! { <Explanation word explanation=game.explanation /> })}
+                .map(|word| view! { <Answer word /> })}
             <button class="primary" on:click=move |_| app.tab.set(Tab::Groups)>
                 "Poglej lestvico"
             </button>
@@ -326,7 +339,6 @@ mod tests {
             ],
             points: None,
             answer: None,
-            explanation: None,
         };
         let known = known_marks(&game);
         assert_eq!(known[&'a'], Mark::Correct);

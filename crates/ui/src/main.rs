@@ -1,13 +1,14 @@
 //! Zasloni igre Črkovnik. Tečejo v spletnem pogledu aplikacije Tauri, za
 //! razvoj pa tudi v navadnem brskalniku.
 
+mod answer;
 mod api;
-mod explanation;
 mod groups;
 mod native;
 mod news;
 mod notifications;
 mod play;
+mod rules;
 mod settings;
 mod store;
 mod update;
@@ -52,6 +53,7 @@ pub struct App {
     pub game: RwSignal<Option<Game>>,
     pub tab: RwSignal<Tab>,
     pub news: RwSignal<bool>,
+    pub rules: RwSignal<bool>,
     pub update: RwSignal<Option<update::Update>>,
     pub update_shown: RwSignal<bool>,
     /// Koda, ki jo je treba pokazati takoj po prijavi.
@@ -69,6 +71,7 @@ impl App {
             settings: RwSignal::new(store::settings()),
             update: RwSignal::new(None),
             update_shown: RwSignal::new(false),
+            rules: RwSignal::new(false),
             game: RwSignal::new(None),
             tab: RwSignal::new(Tab::Play),
             new_code: RwSignal::new(None),
@@ -197,6 +200,9 @@ fn Root() -> impl IntoView {
             </nav>
             <Show when=move || app.news.get()>
                 <news::News />
+            </Show>
+            <Show when=move || app.rules.get()>
+                <rules::Rules />
             </Show>
             <update::UpdateSheet />
             <welcome::RecoveryCode />

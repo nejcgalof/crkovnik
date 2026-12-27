@@ -1,814 +1,724 @@
-afera: sramoten ali sporen dogodek, ki razburi javnost
-agent: zastopnik podjetja ali tajni sodelavec obveščevalne službe
-alarm: znak ali naprava, ki opozori na nevarnost
-album: knjiga za slike ali zbirka skladb na enem izdaju
-angel: v veri nebeško bitje, božji sel
-april: četrti mesec v letu
-arena: prizorišče, obdano z gledalci
-arhiv: urejena zbirka starih dokumentov ali prostor zanjo
-astma: bolezen dihal z napadi težkega dihanja
-atlas: zbirka zemljevidov v knjigi
-atlet: športnik, ki teče, skače ali meče
-atrij: notranje dvorišče hiše
-avtor: kdor je ustvaril delo, na primer knjigo
-baker: rdečkasta kovina, dober prevodnik elektrike
-balet: umetniški ples na odru
-balon: z zrakom ali plinom napolnjena napihljiva vreča
-banda: skupina nepridipravov ali godba na pihala
-banja: kad za kopanje
-banka: ustanova, ki hrani in posoja denar
-barka: manjša ladja ali čoln
-baron: plemič nižje stopnje
-barva: lastnost, po kateri ločimo rdeče od modrega
-bazar: orientalska tržnica
-bazen: umetna kotanja z vodo za plavanje
-bedak: neumen človek
-besen: zelo jezen; okužen s steklino
-beton: strjena mešanica cementa, peska in vode
-bezeg: grm z belimi cveti in črnimi jagodami
-biser: bleščeča kroglica, ki nastane v školjki
-bitje: kar živi ali obstaja; tudi utripanje srca
-bitka: večji spopad med vojskama
-bivak: zasilno zavetišče v gorah
-blato: razmočena zemlja
-blisk: močna svetloba ob streli
-blišč: močan sijaj; razkošje
-boben: tolkalo z napeto opno
-bober: glodavec, ki na vodi gradi jezove
-bogat: tak, ki ima veliko premoženja
-bolan: tak, ki ni zdrav
-boleč: tak, ki povzroča bolečino
-bomba: razstrelivo v ohišju
-borba: boj, prizadevanje za kaj
-borec: kdor se bori
-borka: ženska, ki se bori
-borza: trg vrednostnih papirjev ali blaga
-božič: praznik Kristusovega rojstva, 25. december
-brada: del obraza pod usti ali dlake na njem
-brati: razbirati zapisano besedilo
-breme: težek tovor ali skrb
-breza: drevo z belim lubjem
-briga: skrb, zadeva, ki koga zanima
-brlog: zavetje divje živali, zlasti medveda
-bruto: s težo embalaže ali pred odbitjem davkov
-bučka: manjša buča; zelenjava ali posodica
-buden: tak, ki ne spi
-bukev: listavec z gladkim sivim lubjem
-burja: močan in mrzel veter na Primorskem
-cesar: vladar cesarstva
-cesta: urejena pot za vozila
-cikel: zaporedje, ki se ponavlja
-cimet: dišeča začimba iz skorje drevesa
-citat: dobesedno navedene besede drugega
-citre: ljudsko glasbilo s strunami
-curek: tanek tok tekočine
-česen: dišavnica z ostrim vonjem in stroki
-četrt: četrtina ali del mesta
-čopič: priprava s ščetinami za barvanje
-čreda: večja skupina živine
-črevo: cevast del prebavil
-čuden: nenavaden, tuj
-čudež: dogodek, ki ga ni mogoče razložiti
-čuvaj: kdor kaj varuje
-čvrst: trden, močan
-datum: dan, mesec in leto
-davek: obvezna dajatev državi
-davka: nalezljiva bolezen grla, difterija
-debel: obilen v obsegu, nasproten tanek
-deblo: olesenelo steblo drevesa
-deček: moški otrok
-dedek: očetov ali materin oče
-dedič: kdor podeduje premoženje
-dekan: predstojnik fakultete
-dekle: mlada ženska
-delec: zelo majhen del snovi
-delež: del, ki pripada posamezniku
-delta: razvejano ustje reke; grška črka
-denar: plačilno sredstvo, kovanci in bankovci
-derbi: pomembna tekma med tekmecema
-deska: dolg, raven kos lesa
-desni: na strani, nasprotni levi
-dieta: poseben način prehranjevanja
-dijak: učenec srednje šole
-dirka: tekmovanje v hitrosti
-divji: neudomačen, neobrzdan
-dlaka: nitast izrastek na koži sesalcev
-dober: tak, ki ima zaželene lastnosti
-dobit: dobitek pri igri, tudi zaslužek
-dokaz: kar potrjuje resničnost trditve
-dolar: denarna enota Združenih držav Amerike
-domač: povezan z domom, nasproten tuj
-donos: dohodek ali pridelek
-dopis: uradno pismo
-dotik: stik z roko ali drugim delom telesa
-dovoz: pripeljevanje ali pot do hiše
-draga: podolgovata kotanja ali ljubljena ženska
-drama: odrsko delo ali pretresljiv dogodek
-drevo: visoka rastlina z deblom in krošnjo
-drhal: razgrajaška množica
-ducat: dvanajst kosov
-dušik: plin, glavna sestavina zraka
-efekt: učinek
-ekipa: skupina, ki skupaj dela ali tekmuje
-ekran: zaslon
-elita: izbrana, najboljša skupina ljudi
-enota: osnovna mera ali zaokrožena celota
-etapa: del poti ali dela
-etika: nauk o moralnem ravnanju
-farma: velika kmetija za rejo živali
-farsa: burkaška igra; norčevanje iz česa
-firma: podjetje
-fizik: znanstvenik, ki preučuje snov in energijo
-fižol: stročnica z užitnim zrnjem
-flora: rastlinstvo območja
-fokus: gorišče, središče pozornosti
-forma: oblika; telesna pripravljenost
-forum: prostor za javno razpravo
-frank: denarna enota Švice
-galeb: bel morski ptič
-garda: izbrana vojaška enota
-genij: izjemno nadarjen človek
-genom: celoten dedni zapis organizma
-geslo: skrivna beseda za dostop
-gesta: gib roke ali pomenljivo dejanje
-glava: del telesa z možgani in obrazom
-glina: gnetljiva zemlja za lončarstvo
-glive: skupina organizmov, kamor sodijo gobe
-gneča: velika množica na tesnem
-gobec: usta živali
-godba: glasba ali orkester pihal
-godec: ljudski glasbenik
-golob: siva ptica mestnih trgov, simbol miru
-gotov: končan, pripravljen ali prepričan
-govor: sposobnost govorjenja ali javni nastop
-gripa: nalezljiva virusna bolezen z vročino
-groza: zelo močan strah
-grupa: skupina
-gusar: morski ropar
-haiku: kratka japonska pesem s 17 zlogi
-heker: kdor vdira v računalniške sisteme
-heroj: junak
-hiška: majhna hiša
-hiter: tak, ki se giblje z veliko hitrostjo
-hlače: oblačilo za noge in spodnji del trupa
-hmelj: ovijalka, ki daje pivu grenkobo
-hokej: šport s palicami in ploščkom ali žogico
-horda: divja, neurejena množica
-hrana: kar jemo
-hrbet: zadnja stran trupa
-hrček: majhen glodavec z ličnimi vrečkami
-hrošč: žuželka s trdimi pokrovkami; napaka v programu
-human: človekoljuben
-humor: smisel za smešno
-ideal: popoln vzor
-ideja: zamisel
-idila: miren, srečen prizor
-idiot: žaljivka za neumnega človeka
-ikona: sveta podoba; sličica na zaslonu
-imeti: biti lastnik česa
-iskra: droben žareč delec
-islam: vera, ki jo je oznanil Mohamed
-izbor: izbiranje ali izbrana skupina
-izgon: prisilna odstranitev iz kraja
-izhod: vrata ali pot ven
-izkop: jama, ki nastane s kopanjem
-izlet: krajše potovanje za zabavo
-izliv: kraj, kjer se reka steka v morje
-izpad: prenehanje delovanja, na primer elektrike
-izpis: natisnjeno ali izpisano besedilo
-izpit: preverjanje znanja
-izpuh: plini, ki prihajajo iz motorja
-izraz: beseda ali videz obraza
-izrek: znana misel ali matematična trditev
-izsek: izrezan del celote
-iztok: mesto, kjer voda odteka
-izvir: kraj, kjer voda priteče iz zemlje
-izvod: posamezen primerek tiskanega dela
-izvor: začetek, poreklo
-izvoz: prodaja blaga v tujino
-izziv: zahtevna naloga ali poziv na boj
-jadro: platno, ki ga na čolnu napenja veter
-jajce: kar znese kokoš
-jakna: kratko vrhnje oblačilo
-janež: dišavnica z vonjem po sladkem korenu
-jarek: podolgovata poglobitev v zemlji
-jašek: navpičen prostor, na primer za dvigalo
-javor: listavec z dlanastimi listi
-jedro: notranji, osrednji del
-jeklo: trdna zlitina železa in ogljika
-jelen: gozdna žival z rogovjem
-jelka: iglavec s ploskimi iglicami
-jereb: gozdna ptica, sorodna kokoši
-jesen: letni čas med poletjem in zimo
-jetra: velik organ, ki čisti kri
-jezen: poln jeze
-jezik: gibljiv organ v ustih ali sistem besed
-ježek: majhna žival z bodicami
-jopič: krajše vrhnje oblačilo z rokavi
-julij: sedmi mesec v letu
-junak: pogumen človek ali glavna oseba zgodbe
-junij: šesti mesec v letu
-jutro: začetek dneva
-kabel: ovit vodnik za elektriko
-kakav: prah za čokolado in napitek iz njega
-kakor: veznik za primerjanje, enako kot
-kalij: mehka kovina, pomembna za telo
-kalup: votla oblika za ulivanje
-kamen: trd kos kamnine
-kamin: odprto ognjišče v sobi
-kanal: umetna struga ali televizijski program
-kelih: čaša na peclju
-kemik: strokovnjak za snovi in reakcije
-kipar: umetnik, ki oblikuje kipe
-kipec: majhen kip
-kisel: tak, ki ima okus po limoni
-kisik: plin, potreben za dihanje
-klica: mlada rastlina, ki požene iz semena
-klima: podnebje ali klimatska naprava
-ključ: priprava za odklepanje
-kljun: roženi del ptičje glave
-klovn: šaljivec v cirkusu
-kobra: strupenjača, ki razširi vrat
-kocka: telo s šestimi kvadratnimi ploskvami
-koder: zavit pramen las
-kokoš: domača perutnina, ki nese jajca
-kolač: okroglo pecivo
-kolar: obrtnik, ki izdeluje vozove
-komad: kos
-komar: žuželka, ki pika in sesa kri
-kombi: večje vozilo za prevoz ljudi ali blaga
-komet: nebesno telo z repom
-komik: kdor poklicno zabava ljudi
-konec: kjer se kaj neha
-kopel: umivanje telesa v vodi
-koper: dišavnica z nitastimi listi
-kopje: orožje z dolgim ročajem in ostjo
-korak: premik noge pri hoji
-koran: sveta knjiga islama
-koren: podzemni del rastline
-kosec: kdor kosi travo
-kotel: velika kovinska posoda
-kovač: obrtnik, ki oblikuje žareče železo
-kozel: samec koze
-kožuh: krzneno oblačilo ali živalska dlaka
-kralj: vladar kraljevine
-krava: domača žival, ki daje mleko
-krema: gosta, mazava zmes
-krhek: tak, ki se hitro zlomi
-krilo: del telesa za letenje ali žensko oblačilo
-kriti: pokrivati ali poravnati stroške
-kriza: zelo težek položaj
-krmar: kdor usmerja čoln
-krona: okras vladarjeve glave
-krsta: zaboj za pokop mrliča
-krvav: umazan od krvi
-krzno: ustrojena koža z dlako
-kuhar: kdor poklicno pripravlja jedi
-kupec: kdor kaj kupi
-kupon: listek, ki prinaša popust ali ugodnost
-kurir: kdor raznaša pošiljke ali sporočila
-kužek: majhen pes
-labod: velik bel vodni ptič z dolgim vratom
-lačen: tak, ki potrebuje hrano
-ladja: veliko plovilo
-laser: naprava, ki oddaja ozek snop svetlobe
-lesen: narejen iz lesa
-letak: list z oglasom ali obvestilom
-ličen: lepo urejen, prikupen
-lijak: priprava za nalivanje v ozko odprtino
-liker: sladka alkoholna pijača
-limit: zgornja meja
-liter: enota za prostornino
-litij: najlažja kovina, uporabna v baterijah
-lonec: posoda za kuhanje
-losos: riba z rožnatim mesom
-lovec: kdor lovi divjad
-lubje: zunanja plast debla
-lučka: majhna luč
-lumen: enota za svetlobni tok
-lutka: figura za igro ali gledališče
-maček: samec mačke
-mačka: domača žival, ki prede in lovi miši
-malik: podoba, ki jo častijo kot boga
-marec: tretji mesec v letu
-marka: nekdanji nemški denar; znamka izdelka
-maska: pokrivalo za obraz
-maslo: mlečna maščoba za namaz
-mavec: bel prah, ki se z vodo strdi
-medij: sredstvo za prenos sporočil
-megla: drobne kapljice vode nad tlemi
-mehek: tak, ki se pod pritiskom vda
-mehur: z zrakom ali tekočino napolnjena krogla
-menih: član moškega samostana
-mesar: kdor seka in prodaja meso
-mesec: Zemljin satelit ali dvanajstina leta
-mesto: večje naselje ali prostor za kaj
-meter: osnovna enota za dolžino
-metro: podzemna železnica
-milja: dolžinska mera, okrog 1,6 kilometra
-milje: okolje, v katerem kdo živi
-minus: znak za odštevanje
-miren: brez hrupa ali razburjenja
-mirno: na tih, umirjen način
-misel: kar nastane pri razmišljanju
-mizar: obrtnik, ki izdeluje pohištvo
-mleko: bela tekočina, ki jo dajejo sesalci
-močen: ki ima veliko moči
-model: vzorec ali oseba, ki predstavlja oblačila
-moder: razumen in izkušen; barve neba
-modul: samostojen del večje celote
-moker: prepojen z vodo
-morje: velika slana voda
-moški: odrasel človek moškega spola
-moten: tak, ki ni prozoren
-motiv: razlog za dejanje ali tema slike
-motor: stroj, ki poganja vozilo
-mozeg: mehko tkivo v kosteh
-možen: tak, da se lahko zgodi
-mreža: prepletene niti za lov ali šport
-mrzel: zelo hladen
-mucek: mlad ali majhen maček
-mucka: majhna mačka
-mulec: nagajiv deček
-muzej: ustanova, ki razstavlja predmete iz preteklosti
-naboj: strelivo ali količina elektrine
-nabor: izbrana množica; nekdaj vpoklic v vojsko
-način: kako kaj poteka ali se dela
-načrt: zamisel, kako kaj izvesti
-nadev: polnilo v jedi
-nafta: gosta tekočina, iz katere pridobivajo bencin
-nagib: nagnjenost ali vzrok za dejanje
-nagon: prirojeno vedenje živali
-nahod: vnetje nosne sluznice
-najem: uporaba tuje stvari za plačilo
-najti: odkriti, kar iščeš
-nakit: okras, na primer prstan ali verižica
-nakup: pridobitev blaga za denar
-namaz: kar se maže na kruh
-namen: kar želimo doseči
-namig: prikrito dano pojasnilo
-nanos: plast snovi, ki jo prinese voda ali veter
-napad: nenadno nasilno dejanje proti komu
-napet: močno nategnjen ali vznemirljiv
-napis: besedilo na vidnem mestu
-napor: velika poraba moči
-narod: skupnost ljudi s skupnim jezikom in kulturo
-nasad: zemljišče, zasajeno z rastlinami
-nasip: umetna vzpetina iz zemlje
-nateg: stanje napetosti; prevara
-natis: tiskanje ali natisnjeno besedilo
-naval: množičen pritisk ljudi
-navor: količina, ki povzroča vrtenje
-naziv: uradno ime ali strokovni naslov
-nazor: prepričanje o svetu
-nečak: sin brata ali sestre
-nemir: stanje vznemirjenosti
-nemoč: stanje brez moči
-nered: stanje brez reda
-nežen: ljubeč ali občutljiv
-ničla: številka nič
-nizek: majhen po višini
-njiva: obdelano polje
-noben: niti eden
-norec: neumen ali nespameten človek
-norma: predpisana mera ali pravilo
-notar: pravnik, ki overja listine
-nujen: tak, ki ne sme čakati
-obala: kopno ob morju ali jezeru
-občan: prebivalec občine
-obhod: pregledna pot, na primer zdravnika
-obisk: prihod h komu za krajši čas
-objem: ovitje rok okrog koga
-oblak: vidna gmota vodnih kapljic na nebu
-obliž: lepljiv trak za rano
-obrat: sprememba smeri; tovarna
-obraz: sprednji del glave
-obred: slovesno dejanje po ustaljenih pravilih
-obris: zunanja črta predmeta
-obroč: predmet v obliki kroga
-obrok: hrana, pojedena naenkrat; del plačila
-obseg: dolžina okrog lika ali količina
-obtok: kroženje, na primer krvi
-obzir: upoštevanje čustev drugih
-ocean: največja slana voda med celinami
-ocena: mnenje o vrednosti ali znanju
-očala: leče v okviru za boljši vid
-odboj: odskok od ovire
-odbor: skupina, izbrana za določeno nalogo
-odcep: mesto, kjer se loči stranska pot
-oddih: počitek
-odeja: pokrivalo za spanje
-odhod: začetek poti stran
-oditi: zapustiti kraj
-odkup: nakup od pridelovalca ali lastnika
-odlok: uradna odločitev oblasti
-odmev: zvok, ki se vrne od ovire
-odmik: premik stran od česa
-odmor: krajši premor med delom
-odnos: razmerje med ljudmi
-odpad: neuporaben ostanek
-odpor: upiranje ali močna nenaklonjenost
-odred: vojaška ali partizanska enota
-odsek: del poti ali ustanove
-odsev: slika v zrcalu ali na vodi
-odtis: sled, ki ostane po pritisku
-odtok: odprtina, skozi katero teče voda
-odziv: odgovor na dejanje ali klic
-ogenj: gorenje s plamenom
-oglas: objava, ki kaj ponuja
-ogled: gledanje z namenom spoznavanja
-oglej: umazanija v koži, črna pikica
-oglje: gorivo iz počasi žganega lesa
-oklep: kovinska zaščita telesa
-okraj: upravna enota ali njeno sodišče
-okras: predmet, ki kaj polepša
-oksid: spojina s kisikom
-oktet: skupina osmih pevcev ali glasbenikov
-okvir: obroba slike ali okna
-oliva: oljka ali njen plod
-oltar: miza za bogoslužje v cerkvi
-omaka: gosta tekočina k jedi
-omara: pohištvo za shranjevanje
-opeka: zidak ali strešnik iz žgane gline
-opera: glasbeno gledališko delo s petjem
-opica: spretna žival, sorodna človeku
-opora: kar koga ali kaj podpira
-organ: del telesa s posebno nalogo
-osama: samota
-oseba: posamezen človek
-oster: tak, ki dobro reže
-otrok: človek pred puberteto
-ovčar: pastir ovc ali pasemski pes
-ovira: kar preprečuje pot ali delo
-padec: nenaden premik na tla
-pajek: osmeronoga žival, ki plete mreže
-paket: zavita pošiljka
-palec: najdebelejši prst
-palma: drevo toplih krajev s pahljačastimi listi
-pamet: sposobnost razumnega mišljenja
-panel: plošča za oblogo
-papež: poglavar katoliške cerkve
-papir: tanek material za pisanje
-parka: daljša bunda s kapuco
-pasma: skupina domačih živali s skupnimi lastnostmi
-pasta: gosta zmes, na primer za zobe
-pasti: premakniti se na tla ali krmiti živino
-pečat: odtis v vosku ali žig
-pedal: del, ki ga pritiskamo z nogo
-pekel: v veri kraj večnega trpljenja
-pepel: prah, ki ostane po gorenju
-perje: ptičja odeja
-pesek: drobna kamnita zrna
-pesem: krajše besedilo v verzih ali za petje
-petek: peti dan v tednu
-petje: izražanje melodije z glasom
-pevec: kdor poje
-pevka: ženska, ki poje
-pilot: kdor upravlja letalo
-pinot: vrsta grozdja in vina
-pirat: morski ropar
-pisan: raznobarven
-pisar: nekdanji uradnik, ki je prepisoval listine
-pisec: kdor napiše besedilo
-pismo: pisno sporočilo v ovojnici
-pitje: uživanje tekočine
-pizza: italijanska jed iz testa s paradižnikom in sirom
-plast: enakomerno razporejena snov na površini
-plašč: daljše vrhnje oblačilo
-plato: raven, dvignjen prostor
-plaža: peščena ali kamnita obala za kopanje
-pleme: skupnost z istimi predniki
-pleza: vrvna ali klinasta priprava za vzpenjanje
-plima: dviganje morske gladine
-poduk: pojasnilo, nauk
-pogoj: kar mora biti izpolnjeno
-pogon: naprava, ki kaj premika
-pogum: sposobnost premagati strah
-pohod: daljša organizirana hoja
-pojav: kar se zgodi ali opazi
-pojem: miselna predstava o čem
-pokal: okrasna čaša za zmagovalca
-pokoj: mir ali upokojitev
-polet: potovanje po zraku
-polje: obdelovalna površina
-polog: denar, vplačan vnaprej
-pomen: kar beseda ali dejanje sporoča
-pomoč: dejanje, ki komu olajša položaj
-pomol: del pristanišča, ki sega v morje
-ponev: plitva posoda za cvrtje
-ponos: občutek lastne vrednosti
-popek: jamica na sredini trebuha
-poper: pekoča začimba v zrnih
-popis: urejeno zapisovanje podatkov
-poraz: izgubljena tekma ali boj
-porod: rojevanje otroka
-poseg: dejanje, ki kaj spremeni; operacija
-posel: delo ali trgovska dejavnost
-pošta: ustanova za prenos pisem in paketov
-potek: razvoj dogajanja od začetka do konca
-potok: majhna reka
-potop: ladijska nesreča; huda poplava
-povod: neposreden vzrok
-pozen: tak, ki pride proti koncu ali po roku
-poziv: uradna zahteva
-požar: velik, uničujoč ogenj
-požig: namerna povzročitev požara
-pravi: resničen, ustrezen
-prior: predstojnik samostana
-priti: prispeti kam
-proga: tir ali barvasta črta
-proso: žito z drobnimi rumenimi zrni
-prost: nezaseden ali svoboden
-proza: besedilo, ki ni v verzih
-pršut: na zraku sušena svinjska krača
-prvak: zmagovalec tekmovanja
-ptica: žival s perjem in krili
-puder: prah za ličenje
-punca: dekle
-pušča: odročen, zapuščen kraj
-puška: dolgo strelno orožje
-račun: listina o plačilu ali računska naloga
-radar: naprava za odkrivanje oddaljenih predmetov
-radio: naprava za poslušanje oddaj
-rahel: nežen, ne trden
-raven: gladek, brez vzpetin; stopnja
-razum: sposobnost mišljenja
-rebro: ukrivljena kost prsnega koša
-redek: tak, ki ga je malo
-reden: tak, ki se ponavlja v enakih presledkih
-reklo: ustaljena besedna zveza
-resen: tak, ki se ne šali
-reven: tak, ki ima malo denarja
-revež: ubog človek
-režim: način vladanja ali ureditev
-ribič: kdor lovi ribe
-risba: slika, narejena s črtami
-ritem: enakomerno ponavljanje v glasbi
-robot: stroj, ki samodejno opravlja delo
-ročaj: del predmeta, za katerega primemo
-rojak: človek iz istega kraja
-rokav: del oblačila, ki pokriva roko
-roman: daljše pripovedno delo
-romar: kdor potuje na sveti kraj
-ropar: kdor krade s silo
-rotor: vrteči se del stroja
-rožič: strok sredozemskega drevesa; majhen rog
-rubin: rdeč drag kamen
-rudar: delavec v rudniku
-rumen: barve limone
-sadež: užiten plod
-sadje: užitni plodovi dreves in grmov
-salon: reprezentativna soba ali lokal
-samec: žival moškega spola
-sanje: podobe, ki jih vidimo v spanju
-scena: oder, prizor
-sedež: del pohištva za sedenje
-sedlo: usnjen sedež za jezdenje
-sejem: prireditev s prodajo blaga
-selen: kemijski element, pomemben v prehrani
-senat: del parlamenta ali skupina sodnikov
-serum: tekoči del krvi; pripravek za kožo
-sesti: spustiti se na sedež
-sever: stran neba, kamor kaže kompas
-sfera: krogla ali področje
-shema: poenostavljen prikaz
-sidro: težka priprava, ki drži ladjo
-sijaj: močna, enakomerna svetloba
-sirup: gosta, sladka tekočina
-sivka: dišeča rastlina z vijoličnimi cveti
-skala: velik kos kamnine
-skica: hitra, okvirna risba
-sklad: namenski denar ali sloj kamnine
-sklep: gibljivi stik kosti ali končna odločitev
-sklic: povabilo na sejo
-sklop: skupina povezanih delov
-skrit: tak, ki ga ni mogoče videti
-skuša: modrikasta morska riba
-skuta: mehak svež sir
-slama: suha stebla požetega žita
-slana: zmrznjena rosa
-slika: podoba na papirju ali platnu
-slovo: poslavljanje
-sluga: služabnik
-smola: lepljiv izcedek iglavcev; nesreča
-smrad: neprijeten vonj
-sodba: odločitev sodišča
-sokol: hitra ptica ujeda
-solza: kapljica, ki priteče iz očesa
-sonar: naprava, ki predmete pod vodo zaznava z zvokom
-sonce: zvezda, okrog katere kroži Zemlja
-sonda: merilna priprava ali vesoljsko plovilo
-sorta: vrsta gojene rastline
-spati: počivati z zaprtimi očmi, brez zavesti
-splet: svetovno računalniško omrežje strani
-sreča: ugodno naključje ali zadovoljstvo
-sreda: tretji dan v tednu
-sršen: velika žuželka, podobna osi
-starš: oče ali mati
-start: začetek tekme
-stati: biti pokonci na nogah
-stava: dogovor za denar o izidu
-stena: navpična ploskev, ki omejuje prostor
-steza: ozka pot
-stisk: močan prijem ali gneča
-stolp: visoka, ozka stavba
-stoti: vrstilni števnik števila sto
-strah: občutek ob nevarnosti
-stran: smer, bok ali ploskev lista
-stres: napetost zaradi obremenitev
-strip: zgodba v sličicah z oblački
-stroj: naprava, ki opravlja delo
-strok: plod fižola ali del česna
-strop: zgornja ploskev sobe
-stvar: predmet ali zadeva
-sunek: kratek, močan udarec
-surov: nekuhan ali grob
-sveča: voščen valj s stenjem
-šakal: volku podobna zver
-šerif: varuh reda v ameriškem okrožju
-šibek: brez moči
-šifra: skrivni zapis ali koda
-šipek: divja vrtnica in njen rdeči plod
-širok: tak, ki ima veliko širino
-šiška: okrogla izrastlina na hrastovem listu
-škoda: izguba ali poškodba
-škrat: majhno pravljično bitje
-škrob: snov iz krompirja ali žita za zgoščevanje
-šofer: voznik
-šolar: otrok, ki hodi v šolo
-šopek: v snop povezane rože
-šotor: zložljivo bivališče iz platna
-šport: telesna dejavnost, tudi tekmovalna
-tabla: velika plošča za pisanje v razredu
-tabor: skupno bivanje v naravi
-tajna: skrivnost
-taksi: avtomobil za prevoz potnikov za plačilo
-talec: kdor je ujet za izsiljevanje
-tanek: tak, ki ima majhno debelino
-tarča: cilj pri streljanju
-tašča: mati žene ali moža; ptica pevka
-tečaj: krajše izobraževanje ali cena valute
-teden: sedem dni
-tekač: kdor teče
-tekma: športno srečanje
-tekoč: tak, ki teče; gladek
-tekst: besedilo
-temen: brez svetlobe
-tempo: hitrost izvajanja
-tenis: igra z loparji in žogico čez mrežo
-teran: rdeče vino s Krasa
-teren: zemljišče ali območje dela
-tesar: obrtnik, ki postavlja ostrešja
-tesen: tak, ki stiska ali ima malo prostora
-testo: gnetena zmes moke in vode
-težak: tak, ki ima veliko maso; zahteven
-tiger: velika progasta mačka
-tipka: gumb na tipkovnici ali klavirju
-tiran: okruten vladar
-titan: lahka, trdna kovina; velikan iz mitov
-tkivo: skupina enakih celic
-tobak: rastlina, katere liste kadijo
-točka: pika, enota pri točkovanju
-topel: prijetno ogret
-torba: priročna vreča za nošenje stvari
-torek: drugi dan v tednu
-torta: slavnostno pecivo s kremo
-tovor: blago, ki se prevaža
-tožba: zahtevek na sodišču
-trakt: del stavbe ali telesa
-trasa: začrtana pot ceste
-trata: s travo porasel prostor
-trava: nizke zelene rastline na travniku
-trden: tak, ki se težko zlomi
-trend: splošna smer razvoja
-tujec: človek iz druge države
-tujek: predmet, ki ne sodi v telo
-tulec: votel valj, na primer za strelivo
-tunel: podzemni prehod
-učiti: predajati znanje
-ugled: dobro mnenje drugih o kom
-ugriz: zasaditev zob v kaj
-ujeti: prijeti nekaj, kar se giblje
-ukrep: dejanje za rešitev težave
-ulica: cesta v naselju
-unija: zveza držav ali organizacij
-upati: želeti si in pričakovati dobro
-urban: mesten
-urnik: razpored dejavnosti po urah
-usnje: ustrojena živalska koža
-usoda: kar naj bi bilo človeku namenjeno
-uspeh: dosežen cilj
-utrip: bitje srca
-vadba: ponavljanje za večjo spretnost
-vagon: vozilo na tirih brez lastnega pogona
-varen: brez nevarnosti
-važen: pomemben
-vdova: ženska, ki ji je umrl mož
-večen: tak, ki nikoli ne mine
-večer: del dneva pred nočjo
-vedro: posoda z ročajem za vodo
-velik: tak, ki presega običajno mero
-venec: spleteno cvetje v krogu
-veren: tak, ki verjame v boga; natančen
-vesel: poln veselja
-vešča: nočni metulj; čarovnica
-veter: gibanje zraka
-vezje: povezani električni elementi
-viden: tak, da ga je mogoče opaziti
-video: posnetek z gibljivo sliko
-videz: kakor je kaj videti
-vidik: način gledanja na stvar
-vihar: zelo močan veter
-vijak: žebelj z navojem
-vikar: namestnik župnika ali škofa
-vinar: pridelovalec vina
-vince: ljubkovalno za vino
-virus: drobec, ki povzroča bolezen; škodljiv program
-viski: žgana pijača iz žita
-višek: najvišja točka ali presežek
-vitek: sloke postave
-vitez: srednjeveški bojevnik na konju
-vizum: dovoljenje za vstop v državo
-vklop: začetek delovanja naprave
-vlaga: navzočnost vode v zraku ali snovi
-vleči: premikati za seboj
-vloga: igralčev lik ali naloga
-vodič: kdor vodi turiste; priročnik za popotnike
-vodik: najlažji kemijski element
-vodja: kdor vodi skupino
-vodka: ruska žgana pijača
-vogal: mesto, kjer se stikata steni hiše
-vogel: kot, rob
-vohun: kdor skrivaj zbira podatke
-vojak: pripadnik vojske
-vokal: samoglasnik
-volan: krmilo avtomobila
-volja: sposobnost odločanja
-volna: ovčja dlaka
-vosek: snov, ki jo izločajo čebele
-vozel: zavezano mesto na vrvi
-vpliv: učinek na koga ali kaj
-vrana: črna ali siva ptica, sorodna krokarju
-vrata: odprtina za vstop v prostor
-vreča: mehka posoda iz blaga ali papirja
-vreme: stanje ozračja
-vrsta: ljudje drug za drugim ali skupina sorodnih
-vrtec: ustanova za varstvo predšolskih otrok
-vrzel: prazno mesto
-vsota: rezultat seštevanja
-vstop: prihod v prostor
-vzeti: prijeti in obdržati
-vzgon: sila, ki telo potiska navzgor
-vzhod: stran neba, kjer se pokaže sonce
-vzlet: dvig letala s tal
-vzmet: prožna kovinska spirala
-vzpon: hoja ali pot navzgor
-vzrok: zaradi česar se kaj zgodi
-vzvod: drog za dviganje bremen
-zaboj: večja lesena škatla
-zadek: zadnji del telesa žuželke
-zagon: začetek delovanja ali vnema
-zahod: stran neba, kjer sonce zaide
-zajec: žival z dolgimi uhlji
-zajem: zbiranje, na primer podatkov
-zakon: predpis, ki ga sprejme parlament; zakonska zveza
-zakup: najem zemljišča ali pravice
-zamik: premik v prostoru ali času
-zanka: zavezana vrv s stiskajočo odprtino
-zapis: kar je zapisano
-zapor: ustanova za obsojence
-zasuk: obrat okrog osi
-zavod: ustanova
-zavoj: ovinek ali zavit predmet
-zdrav: brez bolezni
-zebra: črno-bela progasta žival; prehod za pešce
-zelen: barve trave
-zelje: glavnata zelenjava za kisanje
-zgaga: pekoč občutek v požiralniku
-zgled: vzor za posnemanje
-zidar: gradbeni delavec, ki zida
-zmaga: premoč nad nasprotnikom
-zmeda: popoln nered
-zmota: napačno prepričanje
-zobec: izrastek na zobatem kolesu
-zoprn: zelo neprijeten
-zrnje: semena žit
-zvest: tak, ki ne prevara
-zveza: povezava ali organizacija
-zvrst: vrsta umetnosti ali besedil
-žagar: kdor žaga les
-žarek: ozek snop svetlobe
-žejen: tak, ki potrebuje pijačo
-želja: kar si kdo želi
-želva: plazilec z oklepom
-ženin: moški na svoji poroki
-žetev: spravilo žita
-žeton: ploščica namesto denarja
-žival: čuteče bitje, ki ni rastlina ne človek
-živec: snop vlaken, ki prenaša dražljaje
-žleza: organ, ki izloča snovi
-žlica: pribor za juho
-žrelo: zadnji del ustne votline
-žrtev: kdor utrpi nesrečo ali nasilje
-župan: vodja občine
-žužek: majhna žuželka
+afera
+agent
+alarm
+album
+angel
+april
+arena
+arhiv
+astma
+atlas
+atlet
+atrij
+avtor
+baker
+balet
+balon
+banda
+banja
+banka
+barka
+baron
+barva
+bazar
+bazen
+bedak
+beton
+bezeg
+biser
+bitje
+bitka
+bivak
+blato
+blisk
+blišč
+boben
+bober
+bomba
+borba
+borec
+borka
+borza
+božič
+brada
+breme
+breza
+briga
+brlog
+bruto
+bučka
+bukev
+burja
+cesar
+cesta
+cikel
+cimet
+citat
+citre
+curek
+česen
+četrt
+čopič
+čreda
+črevo
+čudež
+čuvaj
+datum
+davek
+davka
+deblo
+deček
+dedek
+dedič
+dekan
+dekle
+delec
+delež
+delta
+denar
+derbi
+deska
+dieta
+dijak
+dirka
+dlaka
+dobit
+dokaz
+dolar
+donos
+dopis
+dotik
+dovoz
+draga
+drama
+drevo
+drhal
+ducat
+dušik
+efekt
+ekipa
+ekran
+elita
+enota
+etapa
+etika
+farma
+farsa
+firma
+fizik
+fižol
+flora
+fokus
+forma
+forum
+frank
+galeb
+garda
+genij
+genom
+geslo
+gesta
+glava
+glina
+glive
+gneča
+gobec
+godba
+godec
+golob
+govor
+gripa
+groza
+grupa
+gusar
+haiku
+heker
+heroj
+hiška
+hlače
+hmelj
+hokej
+horda
+hrana
+hrbet
+hrček
+hrošč
+humor
+ideal
+ideja
+idila
+idiot
+ikona
+iskra
+islam
+izbor
+izgon
+izhod
+izkop
+izlet
+izliv
+izpad
+izpis
+izpit
+izpuh
+izraz
+izrek
+izsek
+iztok
+izvir
+izvod
+izvor
+izvoz
+izziv
+jadro
+jajce
+jakna
+janež
+jarek
+jašek
+javor
+jedro
+jeklo
+jelen
+jelka
+jereb
+jesen
+jetra
+jezik
+ježek
+jopič
+julij
+junak
+junij
+jutro
+kabel
+kakav
+kalij
+kalup
+kamen
+kamin
+kanal
+kelih
+kemik
+kipar
+kipec
+kisik
+klica
+klima
+ključ
+kljun
+klovn
+kobra
+kocka
+koder
+kokoš
+kolač
+kolar
+komad
+komar
+kombi
+komet
+komik
+konec
+kopel
+koper
+kopje
+korak
+koran
+koren
+kosec
+kotel
+kovač
+kozel
+kožuh
+kralj
+krava
+krema
+krilo
+kriza
+krmar
+krona
+krsta
+krzno
+kuhar
+kupec
+kupon
+kurir
+kužek
+labod
+ladja
+laser
+letak
+lijak
+liker
+limit
+liter
+litij
+lonec
+losos
+lovec
+lubje
+lučka
+lumen
+lutka
+maček
+mačka
+malik
+marec
+marka
+maska
+maslo
+mavec
+medij
+megla
+mehur
+menih
+mesar
+mesec
+mesto
+meter
+metro
+milja
+milje
+minus
+misel
+mizar
+mleko
+model
+modul
+morje
+moški
+motiv
+motor
+mozeg
+mreža
+mucek
+mucka
+mulec
+muzej
+naboj
+nabor
+način
+načrt
+nadev
+nafta
+nagib
+nagon
+nahod
+najem
+nakit
+nakup
+namaz
+namen
+namig
+nanos
+napad
+napis
+napor
+narod
+nasad
+nasip
+nateg
+natis
+naval
+navor
+naziv
+nazor
+nečak
+nemir
+nemoč
+nered
+ničla
+njiva
+norec
+norma
+notar
+obala
+občan
+obhod
+obisk
+objem
+oblak
+obliž
+obrat
+obraz
+obred
+obris
+obroč
+obrok
+obseg
+obtok
+obzir
+ocean
+ocena
+očala
+odboj
+odbor
+odcep
+oddih
+odeja
+odhod
+odkup
+odlok
+odmev
+odmik
+odmor
+odnos
+odpad
+odpor
+odred
+odsek
+odsev
+odtis
+odtok
+odziv
+ogenj
+oglas
+ogled
+oglej
+oglje
+oklep
+okraj
+okras
+oksid
+oktet
+okvir
+oliva
+oltar
+omaka
+omara
+opeka
+opera
+opica
+opora
+organ
+osama
+oseba
+otrok
+ovčar
+ovira
+padec
+pajek
+paket
+palec
+palma
+pamet
+panel
+papež
+papir
+parka
+pasma
+pasta
+pečat
+pedal
+pekel
+pepel
+perje
+pesek
+pesem
+petek
+petje
+pevec
+pevka
+pilot
+pinot
+pirat
+pisar
+pisec
+pismo
+pitje
+pizza
+plast
+plašč
+plato
+plaža
+pleme
+pleza
+plima
+poduk
+pogoj
+pogon
+pogum
+pohod
+pojav
+pojem
+pokal
+pokoj
+polet
+polje
+polog
+pomen
+pomoč
+pomol
+ponev
+ponos
+popek
+poper
+popis
+poraz
+porod
+poseg
+posel
+pošta
+potek
+potok
+potop
+povod
+poziv
+požar
+požig
+prior
+proga
+proso
+proza
+pršut
+prvak
+ptica
+puder
+punca
+pušča
+puška
+račun
+radar
+radio
+razum
+rebro
+reklo
+revež
+režim
+ribič
+risba
+ritem
+robot
+ročaj
+rojak
+rokav
+roman
+romar
+ropar
+rotor
+rožič
+rubin
+rudar
+sadež
+sadje
+salon
+samec
+sanje
+scena
+sedež
+sedlo
+sejem
+selen
+senat
+serum
+sever
+sfera
+shema
+sidro
+sijaj
+sirup
+sivka
+skala
+skica
+sklad
+sklep
+sklic
+sklop
+skuša
+skuta
+slama
+slana
+slika
+slovo
+sluga
+smola
+smrad
+sodba
+sokol
+solza
+sonar
+sonce
+sonda
+sorta
+splet
+sreča
+sreda
+sršen
+starš
+start
+stava
+stena
+steza
+stisk
+stolp
+strah
+stran
+stres
+strip
+stroj
+strok
+strop
+stvar
+sunek
+sveča
+šakal
+šerif
+šifra
+šipek
+šiška
+škoda
+škrat
+škrob
+šofer
+šolar
+šopek
+šotor
+šport
+tabla
+tabor
+tajna
+taksi
+talec
+tarča
+tašča
+tečaj
+teden
+tekač
+tekma
+tekst
+tempo
+tenis
+teran
+teren
+tesar
+testo
+tiger
+tipka
+tiran
+titan
+tkivo
+tobak
+točka
+torba
+torek
+torta
+tovor
+tožba
+trakt
+trasa
+trata
+trava
+trend
+tujec
+tujek
+tulec
+tunel
+ugled
+ugriz
+ukrep
+ulica
+unija
+urnik
+usnje
+usoda
+uspeh
+utrip
+vadba
+vagon
+vdova
+večer
+vedro
+venec
+vešča
+veter
+vezje
+video
+videz
+vidik
+vihar
+vijak
+vikar
+vinar
+vince
+virus
+viski
+višek
+vitez
+vizum
+vklop
+vlaga
+vloga
+vodič
+vodik
+vodja
+vodka
+vogal
+vogel
+vohun
+vojak
+vokal
+volan
+volja
+volna
+vosek
+vozel
+vpliv
+vrana
+vrata
+vreča
+vreme
+vrsta
+vrtec
+vrzel
+vsota
+vstop
+vzgon
+vzhod
+vzlet
+vzmet
+vzpon
+vzrok
+vzvod
+zaboj
+zadek
+zagon
+zahod
+zajec
+zajem
+zakon
+zakup
+zamik
+zanka
+zapis
+zapor
+zasuk
+zavod
+zavoj
+zebra
+zelje
+zgaga
+zgled
+zidar
+zmaga
+zmeda
+zmota
+zobec
+zrnje
+zveza
+zvrst
+žagar
+žarek
+želja
+želva
+ženin
+žetev
+žeton
+žival
+živec
+žleza
+žlica
+žrelo
+žrtev
+župan
+žužek

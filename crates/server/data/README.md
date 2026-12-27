@@ -1,14 +1,11 @@
 # Slovar
 
 - `dovoljene-N.txt`: besede dolžine N, ki jih igralec sme ugibati, tudi sklonjene.
-- `resitve-N.txt`: vrstice `beseda: razlaga`, med katerimi strežnik izžreba besedo dneva.
+- `resitve-N.txt`: pogosti samostalniki v osnovni obliki, med katerimi strežnik izžreba
+  besedo dneva.
 
-Razlago popraviš neposredno v `resitve-N.txt`. Neprimerno rešitev tam izbriši in jo
-dodaj v `tools/slovar/izloceno.txt`. Da ima vsaka rešitev razlago in je med dovoljenimi,
-preveri `build.rs`.
-
-Razlage je za igro na novo napisal Claude in niso prepisane iz nobenega slovarja. Za
-uradni pomen aplikacija odpre portal [Fran](https://fran.si).
+Neprimerno rešitev izbriši iz `resitve-N.txt` in jo dodaj v `tools/slovar/izloceno.txt`.
+Vsaka rešitev mora biti tudi med dovoljenimi; to preveri `build.rs`.
 
 ## Viri in licence
 

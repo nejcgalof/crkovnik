@@ -1,5 +1,5 @@
 # Besede, ki ustrezajo merilom, a niso primerne za rešitev dneva
-# (pregibne oblike, funkcijske besede, znamke, krajevni pridevniki, neprimerno).
+# (besede, ki niso samostalniki, pregibne oblike, funkcijske besede, znamke, krajevni pridevniki, neprimerno).
 # Pri ugibanju ostanejo dovoljene.
 barje berač cigan bivši blago božji daleč dodan dodič domet doseg dosti edino encim favna glede grški
 helij himna irski istem izmed izpod izven izvid jeder jesti jutri kader kadet kajne kaliber karma kazen
@@ -35,3 +35,38 @@ večanje vgrajen videnje vojaški vpleten vrtanje vzgojen zapadel zadržan zapis
 volitev alkohol atentat granata holding invalid napasti napalm ugrabiti zloraba nasilen nasilje pištola posadka prevara
 viagra heroin romski iraški sončev petkov kajpak takle proteus dravski dozorel sočen papeški teror hlapčevski rabelj mrliški vražji slepec skuhati erotika
 albin belec bikov borov bruno bukve čajev češki delat iskan izdan kadar kamor kozji makro najin ovčji pasji peter rakov sivec slepi sredi težek tigra večji vržen zadet antene bogata fantič genski hišica igrica končan križan misleč najden novice odrski okence rimski skript stiški tvegan utrjen vlakec vložen zvišan ženski živila golobič iskrica materin naložen navadno odrezan ograjen okrašen porušen prekrit sklican speljan spoznan spuščen ukinjen ukraden zakopan
+# Niso samostalniki
+besen bogat bolan boleč brati buden čuden čvrst debel desni divji dober domač gotov hiter human imeti jezen
+kakor kisel krhek kriti krvav lačen lesen ličen mehek miren mirno močen moker moten možen mrzel najti napet
+nežen nizek noben nujen oditi oster pasti pisan pozen pravi priti prost rahel raven redek reden resen reven
+rumen sesti skrit spati stati stoti surov šibek širok tanek tekoč temen tesen težak topel trden učiti ujeti
+upati urban varen važen večen velik veren vesel viden vitek vleči vzeti zdrav zelen zoprn zvest žejen bežati
+bister bodoči boleti boriti ceniti cenjen čakati čutiti dajati delati deliti dihati dobiti dojeti dolžen
+doseči droben držati enoten gladek glasen globok gojiti grozen hladen hoditi igrati iskati iskren izdati
+izreči jemati jokati kaditi kamnit kazati kopati krasen kratek kuhati kupiti lasten leteti ležati ljubek
+ločiti lotiti loviti majcen majhen masten meriti mešati metati moliti motiti nabiti naiven najeti navzoč
+neumen neznan nositi nuditi obleči očiten oddati odkrit odreči ogreti oprati ostati padati paziti pihati
+pisati pobiti poceni početi pogost popiti popoln pošten prazen preiti priden realen rešiti risati roditi
+sedeti seliti skrben skupen sladek slaven sledeč smešen soditi sončen sporen srebrn srečen svetel širiti
+trajen trditi tretji trmast trpeti udoben ugoden umazan usoden uspeti uvesti vaditi vdreti vedeti vezati
+videti vlažen vnesti voditi voliti voziti vreden vrhnji vrniti vrteti vstati začeti zapeti zaupen zaviti
+zavzet zbrati zmeren zmožen znajti znaten žaljiv želeti živčen aktiven atomski bistven bližnji braniti brskati
+celoten celovit čaroben častiti čistiti čudaški čudovit dejaven delaven deležen dirkati dodaten določen
+dosežen družiti duhovit dvomiti enačiti gledati gorenji graditi hraniti hudoben idealen izbrati izčrpan
+izjemen izkušen izrazit izreden izurjen izviren izvleči izzvati jamčiti klicati ključen končati krepiti
+krožiti ljubiti logičen lokalni menjati misliti moderen mogočen nabrati napačen naporen naraven nastati
+naučiti navaden navesti nebeški negotov nejasen nemiren nemočen nemogoč nenaden neroden nevaren neviden
+obrniti obsežen obširen obuditi obvezen oceniti očiščen očitati odkriti odličen odmeven odnesti odobren
+odporen odpreti odsoten odvisen odvzeti odzvati ogorčen ogromen ogrožen okrogel okusiti omejiti omeniti
+opaziti opisati orjaški otresti ovirati ozirati oživiti pameten pazljiv peljati plačati plakati plavati
+plesati plezati počasen podoben podreti pogojen pogumen pojesti pokriti položen ponosen ponoven poražen
+poseben poslati postati povzeti poznati pozoren predati predrag prejeti premlad preseči pričeti prijeti
+priseči pristen prositi pustiti puščati rabljen ranljiv ravnati razbiti razumen sanjati sijajen silovit
+skakati skladen skočiti skrbeti skromen slasten slediti slednji slikati slišati slutiti služiti smejati
+snemati sodoben soočiti soroden splošen spočiti spontan srečati staviti stenski stopiti storiti strupen
+sumljiv suveren ščititi težaven tipičen tiskati trajati tropski truditi tvegati tvoriti ubežati uganiti
+ugibati ugleden ugoditi ukiniti ukrasti umikati umiriti umirjen uničiti upirati urediti urejati uspešen
+ustreči utišati utrditi uvajati užaljen uživati varovan veljati verjeti viteški vladati vložiti vpisati
+vpliven vračati zabaven začasen začuden zagnati zajeten zanesti zanimiv zaostal zapreti zasesti zaspati
+zatreti zaupati zaužiti zaveden zavreči zaznati zbežati zbirati zbuditi zdržati zgoditi zgrožen zlomiti
+zmagati znebiti znižati živahen moder regina

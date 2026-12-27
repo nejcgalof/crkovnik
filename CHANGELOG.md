@@ -1,5 +1,12 @@
 # Kaj je novega
 
+## 0.5.0
+
+- Pravila igre najdeš pod vprašajem na zaslonu z igro in v nastavitvah.
+- Iskana beseda je odslej vedno samostalnik. Ugibaš lahko še naprej z vsemi besedami.
+- Dolga okna z besedilom ne segajo več čez rob zaslona.
+- Pomen besede odpre gumb do portala Fran; kratkih razlag v aplikaciji ni več.
+
 ## 0.4.0
 
 - Ko končaš, izveš tudi, kaj današnja beseda pomeni. Gumb te popelje do uradnih

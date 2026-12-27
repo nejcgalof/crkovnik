@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """Zgradi seznam besed, ki jih igralec sme ugibati (dovoljene-N.txt).
 
-Rešitve imajo ročno napisane razlage, zato resitve-N.txt ne spreminja: izpiše le
-pogoste osnovne oblike, ki v njem še manjkajo.
+Rešitve so ročno pregledani samostalniki, zato resitve-N.txt ne spreminja: izpiše
+le pogoste osnovne oblike, ki v njem še manjkajo.
 
 Uporaba: zgradi.py HUNSPELL_MAPA TEZAVER.dat IZHODNA_MAPA
 Viri in licence: crates/server/data/README.md
@@ -50,7 +50,7 @@ def main(hunspell, tez, izhod):
     oblike = {b for b in razsiri(hunspell / "index.aff", hunspell / "index.dic") if set(b) <= crke}
     for n in DOLZINE:
         dovoljene = sorted((b for b in oblike if len(b) == n), key=kljuc)
-        imamo = {v.partition(":")[0] for v in open(izhod / f"resitve-{n}.txt", encoding="utf8")}
+        imamo = {v.strip() for v in open(izhod / f"resitve-{n}.txt", encoding="utf8")}
         kandidati = [
             b for b in dovoljene
             if b not in izloceno and b not in imamo and zipf_frequency(b, "sl") >= MIN_POGOSTOST and osnovna(b, vrste)

@@ -161,6 +161,9 @@ pub fn SettingsPage() -> impl IntoView {
                     <span class="hint">{move || app.update.get().map(|u| u.version)}</span>
                 </button>
             </Show>
+            <button class="card line" on:click=move |_| app.rules.set(true)>
+                "Pravila igre"
+            </button>
             <button class="card line" on:click=move |_| app.news.set(true)>
                 "Kaj je novega"
                 <span class="hint">"verzija " {VERSION}</span>

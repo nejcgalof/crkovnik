@@ -8,7 +8,7 @@ use crkovnik_core::{
 };
 use leptos::{ev::SubmitEvent, prelude::*, task::spawn_local};
 
-use crate::{api, explanation::Explanation, today, use_app, welcome::copy};
+use crate::{answer::Answer, api, today, use_app, welcome::copy};
 
 #[component]
 pub fn Groups() -> impl IntoView {
@@ -302,7 +302,7 @@ fn DayView(data: DayStandings) -> impl IntoView {
         <Winners winners=data.winners period="dan" />
         {data
             .answer
-            .map(|word| view! { <Explanation word explanation=data.explanation /> })}
+            .map(|word| view! { <Answer word /> })}
         <ol class="standings">
             {data
                 .entries
