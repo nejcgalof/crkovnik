@@ -1,0 +1,270 @@
+// Preizkus celotnega strežnika: pravi Workers runtime in prava baza D1, oba
+// lokalno. Teden igramo s premaknjeno uro (glava x-test-now).
+import assert from "node:assert/strict";
+import { execFileSync, spawn } from "node:child_process";
+import { mkdtempSync, readFileSync, readdirSync, rmSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
+import { DatabaseSync } from "node:sqlite";
+import { after, before, test } from "node:test";
+
+const PORT = 8799;
+const BASE = `http://127.0.0.1:${PORT}`;
+const root = join(import.meta.dirname, "..");
+const wrangler = join(root, "node_modules/wrangler/bin/wrangler.js");
+const state = mkdtempSync(join(tmpdir(), "crkovnik-"));
+const env = { ...process.env, CI: "1", WRANGLER_SEND_METRICS: "false" };
+let server;
+let log = "";
+
+before(async () => {
+  const persist = ["--persist-to", state];
+  execFileSync(
+    process.execPath,
+    [wrangler, "d1", "migrations", "apply", "crkovnik", "--local", ...persist],
+    { cwd: root, env },
+  );
+  server = spawn(
+    process.execPath,
+    [wrangler, "dev", "--port", PORT, "--var", "TEST_CLOCK:1", "--test-scheduled", ...persist],
+    { cwd: root, env, detached: true },
+  );
+  for (const stream of [server.stdout, server.stderr]) stream.on("data", (d) => (log += d));
+  for (let i = 0; i < 600; i++) {
+    if (await fetch(`${BASE}/v1/health`).then((r) => r.ok, () => false)) return;
+    if (server.exitCode !== null) break;
+    await new Promise((r) => setTimeout(r, 500));
+  }
+  throw new Error(`strežnik se ni zagnal:\n${log}`);
+});
+
+after(() => {
+  if (server?.exitCode === null) process.kill(-server.pid);
+  rmSync(state, { recursive: true, force: true });
+});
+
+const noon = (date) => `${date}T11:00:00Z`;
+
+async function call(method, path, { as, at, body } = {}) {
+  const response = await fetch(BASE + path, {
+    method,
+    headers: {
+      ...(body && { "content-type": "application/json" }),
+      ...(as && { authorization: `Bearer ${as.token}` }),
+      ...(at && { "x-test-now": at.includes("T") ? at : noon(at) }),
+    },
+    body: body && JSON.stringify(body),
+  });
+  const text = await response.text();
+  return { status: response.status, body: text ? JSON.parse(text) : null };
+}
+
+async function ok(...args) {
+  const r = await call(...args);
+  assert.ok(r.status < 300, `${args[0]} ${args[1]}: ${r.status} ${JSON.stringify(r.body)}\n${log}`);
+  return r.body;
+}
+
+async function fails(status, code, ...args) {
+  const r = await call(...args);
+  assert.deepEqual([r.status, r.body.code], [status, code], JSON.stringify(r.body));
+  assert.ok(r.body.message.length > 5);
+}
+
+const register = async (nickname) => {
+  const c = await ok("POST", "/v1/players", { body: { nickname } });
+  return { ...c.player, token: c.token, recovery: c.recovery_code };
+};
+
+/** Rešitev prebere neposredno iz lokalne baze; prek API-ja je ni mogoče dobiti. */
+function answerOn(date) {
+  const dir = join(state, "v3/d1/miniflare-D1DatabaseObject");
+  for (const file of readdirSync(dir).filter((f) => f.endsWith(".sqlite"))) {
+    const db = new DatabaseSync(join(dir, file), { readOnly: true });
+    try {
+      return db.prepare("SELECT word FROM daily_words WHERE date = ?").get(date).word;
+    } catch {
+      // Baza z metapodatki nima te tabele.
+    } finally {
+      db.close();
+    }
+  }
+  throw new Error(`ni besede za ${date}`);
+}
+
+const words = (length) =>
+  readFileSync(join(root, `data/resitve-${length}.txt`), "utf8").trim().split("\n");
+
+/** Odigra dan; `attempts` = 7 pomeni, da igralec besede ne ugane. */
+async function play(as, date, attempts) {
+  const { length } = await ok("GET", "/v1/today", { as, at: date });
+  const answer = answerOn(date);
+  const misses = words(length).filter((w) => w !== answer).slice(0, Math.min(attempts - 1, 6));
+  let game;
+  for (const word of attempts <= 6 ? [...misses, answer] : misses) {
+    game = await ok("POST", "/v1/today/guesses", { as, at: date, body: { date, word } });
+  }
+  return game;
+}
+
+test("prijava, preimenovanje, obnovitev in izbris računa", async () => {
+  await fails(422, "invalid_name", "POST", "/v1/players", { body: { nickname: " a " } });
+  await fails(401, "unauthorized", "GET", "/v1/me");
+  await fails(401, "unauthorized", "GET", "/v1/me", { as: { token: "neveljaven" } });
+
+  const p = await register("  Žiga   Č ");
+  assert.equal(p.nickname, "Žiga Č");
+  await ok("PATCH", "/v1/me", { as: p, body: { nickname: "Špela" } });
+  assert.equal((await ok("GET", "/v1/me", { as: p })).nickname, "Špela");
+
+  await fails(422, "wrong_code", "POST", "/v1/players/recover", {
+    body: { recovery_code: "AAAA-AAAA-AAAA-AAAA" },
+  });
+  const restored = await ok("POST", "/v1/players/recover", {
+    body: { recovery_code: p.recovery.toLowerCase().replaceAll("-", " ") },
+  });
+  assert.equal(restored.player.id, p.id);
+  await fails(401, "unauthorized", "GET", "/v1/me", { as: p });
+
+  await ok("DELETE", "/v1/me", { as: restored });
+  await fails(401, "unauthorized", "GET", "/v1/me", { as: restored });
+});
+
+test("vsi dobijo isto besedo, napačni vnosi ne porabijo poskusa", async () => {
+  const date = "2026-11-02"; // ponedeljek, 5 črk
+  const [a, b] = [await register("Ana"), await register("Bor")];
+  const start = await ok("GET", "/v1/today", { as: a, at: date });
+  assert.deepEqual(start, {
+    date, length: 5, max_attempts: 6, status: "waiting", guesses: [], points: null, answer: null,
+  });
+  const answer = answerOn(date);
+  const [miss] = words(5).filter((w) => w !== answer);
+
+  const guess = (word, extra = {}) =>
+    ["POST", "/v1/today/guesses", { as: a, at: date, body: { date, word, ...extra } }];
+  await fails(422, "invalid_word", ...guess("taxi5"));
+  await fails(422, "wrong_length", ...guess("zvezda"));
+  await fails(422, "unknown_word", ...guess("žžžžž"));
+  await fails(409, "day_changed", ...guess(miss, { date: "2026-11-01" }));
+
+  const first = await ok(...guess(miss.toUpperCase()));
+  assert.equal(first.status, "playing");
+  assert.equal(first.answer, null);
+  assert.equal(first.guesses.length, 1);
+  await fails(422, "already_guessed", ...guess(miss));
+
+  const done = await ok(...guess(answer));
+  assert.equal(done.status, "solved");
+  assert.equal(done.points, 5);
+  assert.equal(done.answer, answer);
+  assert.deepEqual(done.guesses[1].marks, Array(5).fill("correct"));
+  await fails(409, "already_finished", ...guess(miss));
+  assert.deepEqual(await ok("GET", "/v1/today", { as: a, at: date }), done);
+
+  assert.equal((await play(b, date, 1)).points, 6);
+  const c = await play(await register("Cene"), date, 7);
+  assert.deepEqual([c.status, c.points, c.answer], ["failed", 0, answer]);
+});
+
+test("nov dan se začne ob slovenski polnoči", async () => {
+  const p = await register("Polona");
+  const before = await ok("GET", "/v1/today", { as: p, at: "2026-11-07T22:59:00Z" });
+  const after = await ok("GET", "/v1/today", { as: p, at: "2026-11-07T23:01:00Z" });
+  assert.deepEqual([before.date, before.length], ["2026-11-07", 6]);
+  assert.deepEqual([after.date, after.length], ["2026-11-08", 7]);
+});
+
+test("sočasna poskusa ne pokvarita igre", async () => {
+  const date = "2026-11-03";
+  const p = await register("Hitri");
+  await ok("GET", "/v1/today", { as: p, at: date });
+  const answer = answerOn(date);
+  const misses = words(6).filter((w) => w !== answer).slice(0, 4);
+  const replies = await Promise.all(
+    misses.map((word) =>
+      call("POST", "/v1/today/guesses", { as: p, at: date, body: { date, word } })),
+  );
+  assert.ok(replies.every((r) => r.status === 200 || r.body.code === "guess_in_progress"));
+  const game = await ok("GET", "/v1/today", { as: p, at: date });
+  assert.equal(game.guesses.length, replies.filter((r) => r.status === 200).length);
+});
+
+test("skupina: dnevni in tedenski zmagovalci", async () => {
+  const [ana, bor, cene] = [await register("Ana"), await register("Bor"), await register("Cene")];
+  const outsider = await register("Tujec");
+  const monday = "2026-11-09";
+  const tuesday = "2026-11-10";
+  const sunday = "2026-11-15";
+
+  const group = await ok("POST", "/v1/groups", { as: ana, at: monday, body: { name: "Druščina" } });
+  assert.match(group.invite_code, /^[A-Z2-9]{6}$/);
+  const join = { body: { invite_code: group.invite_code.toLowerCase() } };
+  assert.equal((await ok("POST", "/v1/groups/join", { as: bor, at: monday, ...join })).members, 2);
+  assert.equal((await ok("POST", "/v1/groups/join", { as: bor, at: tuesday, ...join })).members, 2);
+  await fails(422, "wrong_invite", "POST", "/v1/groups/join", {
+    as: outsider, body: { invite_code: "ZZZZZZ" },
+  });
+  await fails(404, "not_found", "GET", `/v1/groups/${group.id}/days/${monday}`, {
+    as: outsider, at: monday,
+  });
+
+  const day = (date, at, as = ana) => ok("GET", `/v1/groups/${group.id}/days/${date}`, { as, at });
+  const week = (date, at) => ok("GET", `/v1/groups/${group.id}/weeks/${date}`, { as: ana, at });
+  const names = (players) => players.map((p) => p.nickname);
+
+  // Ponedeljek: Ana in Bor izenačena s 4 točkami. Cene igra, a še ni v skupini.
+  await play(ana, monday, 3);
+  await play(cene, monday, 1);
+  let d = await day(monday, monday);
+  assert.equal(d.is_final, false);
+  assert.deepEqual(d.winners, []);
+  assert.deepEqual(d.entries.map((e) => [e.player.nickname, e.status, e.rank]), [
+    ["Ana", "solved", 1], ["Bor", "waiting", null],
+  ]);
+  assert.equal((await day(monday, monday, bor)).answer, null, "Bor še ne sme videti rešitve");
+  await play(bor, monday, 3);
+  d = await day(monday, tuesday);
+  assert.equal(d.is_final, true);
+  assert.deepEqual(names(d.winners), ["Ana", "Bor"]);
+  assert.deepEqual(d.entries.map((e) => e.rank), [1, 1]);
+  await fails(422, "future_date", "GET", `/v1/groups/${group.id}/days/${sunday}`, {
+    as: ana, at: tuesday,
+  });
+
+  // Torek: pridruži se Cene, ponedeljkove točke mu ne štejejo.
+  await ok("POST", "/v1/groups/join", { as: cene, at: tuesday, ...join });
+  await play(ana, tuesday, 7);
+  await play(bor, tuesday, 5);
+  await play(cene, tuesday, 2);
+  let w = await week(tuesday, tuesday);
+  assert.deepEqual([w.week_start, w.is_final, w.winners.length], [monday, false, 0]);
+  assert.deepEqual(w.entries.map((e) => [e.player.nickname, e.points, e.rank]), [
+    ["Bor", 6, 1], ["Cene", 5, 2], ["Ana", 4, 3],
+  ]);
+  assert.deepEqual(w.entries[2].days, [4, 0, null, null, null, null, null]);
+
+  // Nedelja odloči: Cene 5 + 1 = 6, enako kot Bor. V ponedeljek je teden znan.
+  await play(cene, sunday, 6);
+  const next = "2026-11-16";
+  w = await week(sunday, next);
+  assert.equal(w.is_final, true);
+  assert.deepEqual(names(w.winners), ["Bor", "Cene"]);
+  w = await week(next, next);
+  assert.deepEqual(
+    Object.fromEntries(w.entries.map((e) => [e.player.nickname, e.weeks_won])),
+    { Ana: 0, Bor: 1, Cene: 1 },
+    "večkraten ogled ne sme podvojiti zmage",
+  );
+  // Dan, ko ni igral nihče, nima zmagovalca.
+  assert.deepEqual((await day("2026-11-11", next)).winners, []);
+
+  await ok("DELETE", `/v1/groups/${group.id}/membership`, { as: cene });
+  assert.deepEqual(await ok("GET", "/v1/groups", { as: cene }), []);
+  assert.equal((await ok("GET", "/v1/groups", { as: ana }))[0].members, 2);
+});
+
+test("nočno opravilo se izvede", async () => {
+  const r = await fetch(`${BASE}/__scheduled?cron=5+23+*+*+*`);
+  assert.equal(r.status, 200);
+  assert.doesNotMatch(log, /ni uspela|napaka strežnika/);
+});

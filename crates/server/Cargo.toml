@@ -1,0 +1,27 @@
+[package]
+name = "crkovnik-server"
+description = "Strežnik igre Črkovnik na Cloudflare Workers"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+publish.workspace = true
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+[dependencies]
+axum = { version = "0.8", default-features = false, features = ["json"] }
+chrono.workspace = true
+crkovnik-core.workspace = true
+getrandom = { version = "0.2", features = ["js"] }
+serde.workspace = true
+sha2 = "0.10"
+tower-http = { version = "0.6", features = ["cors"] }
+tower-service = "0.3"
+worker = { version = "0.10", features = ["http", "axum", "d1"] }
+
+[build-dependencies]
+crkovnik-core.workspace = true
+
+[lints]
+workspace = true

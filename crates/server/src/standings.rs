@@ -1,0 +1,262 @@
+use std::cmp::Reverse;
+
+use axum::{
+    Json,
+    extract::{Path, State},
+};
+use chrono::{Days, NaiveDate};
+use crkovnik_core::{
+    api::{DayEntry, DayStandings, GameStatus, Player, WeekEntry, WeekStandings},
+    calendar,
+    game::ranks,
+};
+use serde::Deserialize;
+use worker::{D1Database, wasm_bindgen::JsValue};
+
+use crate::{
+    AppState,
+    auth::Auth,
+    clock::Today,
+    error::{ApiError, ApiResult},
+    games::stored_answer,
+    groups::require_member,
+};
+
+/// Zapiše zmagovalce končanih dni in tednov, ki še niso zapisani. Klic sme
+/// ponoviti kdorkoli in kadarkoli: že zapisan izid se ne spremeni več.
+///
+/// Pogleda dva tedna nazaj, zato nadomesti tudi izpuščeno nočno opravilo.
+pub async fn record_winners(
+    db: &D1Database,
+    today: NaiveDate,
+    group: Option<&str>,
+) -> ApiResult<()> {
+    let this_week = calendar::week_start(today);
+    let since = this_week - Days::new(14);
+    let group = group.map_or(JsValue::NULL, JsValue::from);
+    let statement = |period: &str, start: &str, until: NaiveDate| {
+        db.prepare(format!(
+            "INSERT OR IGNORE INTO winners (group_id, period, start_date, player_id, points)
+             SELECT group_id, '{period}', start_date, player_id, points FROM (
+                 SELECT m.group_id, {start} AS start_date, m.player_id, sum(r.points) AS points,
+                        rank() OVER (PARTITION BY m.group_id, {start}
+                                     ORDER BY sum(r.points) DESC) AS place
+                 FROM memberships m
+                 JOIN results r ON r.player_id = m.player_id AND r.date >= m.joined_on
+                 WHERE r.date >= ?1 AND r.date < ?2 AND (?3 IS NULL OR m.group_id = ?3)
+                 GROUP BY m.group_id, start_date, m.player_id
+             ) t
+             WHERE place = 1 AND points > 0 AND NOT EXISTS (
+                 SELECT 1 FROM winners w
+                 WHERE w.group_id = t.group_id AND w.period = '{period}'
+                   AND w.start_date = t.start_date)"
+        ))
+        .bind(&[
+            since.to_string().into(),
+            until.to_string().into(),
+            group.clone(),
+        ])
+    };
+    db.batch(vec![
+        statement("day", "r.date", today)?,
+        // Naslednja nedelja (ali isti dan) minus šest dni je ponedeljek.
+        statement("week", "date(r.date, 'weekday 0', '-6 days')", this_week)?,
+    ])
+    .await?;
+    Ok(())
+}
+
+async fn winners(
+    db: &D1Database,
+    group: &str,
+    period: &str,
+    start: NaiveDate,
+) -> ApiResult<Vec<Player>> {
+    Ok(db
+        .prepare(
+            "SELECT p.id, p.nickname FROM winners w JOIN players p ON p.id = w.player_id
+             WHERE w.group_id = ?1 AND w.period = ?2 AND w.start_date = ?3 ORDER BY p.nickname",
+        )
+        .bind(&[group.into(), period.into(), start.to_string().into()])?
+        .all()
+        .await?
+        .results()?)
+}
+
+fn reject_future(date: NaiveDate, today: NaiveDate) -> ApiResult<()> {
+    if date > today {
+        return Err(ApiError::invalid("future_date", "Ta dan še ni prišel."));
+    }
+    Ok(())
+}
+
+#[derive(Deserialize)]
+struct DayRow {
+    id: String,
+    nickname: String,
+    started: u8,
+    solved: Option<u8>,
+    points: Option<u8>,
+}
+
+#[worker::send]
+pub async fn day(
+    State(state): State<AppState>,
+    Auth(player): Auth,
+    Today(today): Today,
+    Path((group, date)): Path<(String, NaiveDate)>,
+) -> ApiResult<Json<DayStandings>> {
+    let db = state.db()?;
+    require_member(&db, &group, &player.id).await?;
+    reject_future(date, today)?;
+    let is_final = date < today;
+    if is_final {
+        record_winners(&db, today, Some(&group)).await?;
+    }
+    let mut rows: Vec<DayRow> = db
+        .prepare(
+            "SELECT p.id, p.nickname, r.solved, r.points,
+                    (SELECT count(*) FROM guesses g
+                     WHERE g.player_id = p.id AND g.date = ?2) AS started
+             FROM memberships m
+             JOIN players p ON p.id = m.player_id
+             LEFT JOIN results r ON r.player_id = p.id AND r.date = ?2
+             WHERE m.group_id = ?1 AND m.joined_on <= ?2",
+        )
+        .bind(&[group.as_str().into(), date.to_string().into()])?
+        .all()
+        .await?
+        .results()?;
+    rows.sort_by_cached_key(|r| (Reverse(r.points), r.nickname.to_lowercase()));
+    let finished: Vec<u32> = rows
+        .iter()
+        .filter_map(|r| r.points)
+        .map(u32::from)
+        .collect();
+    let ranks = ranks(&finished);
+
+    let i_finished = rows.iter().any(|r| r.id == player.id && r.points.is_some());
+    let answer = if is_final || i_finished {
+        stored_answer(&db, date).await?.map(|w| w.to_string())
+    } else {
+        None
+    };
+    let entries = rows
+        .into_iter()
+        .enumerate()
+        .map(|(i, r)| DayEntry {
+            player: Player {
+                id: r.id,
+                nickname: r.nickname,
+            },
+            status: match (r.solved, r.started) {
+                (Some(0), _) => GameStatus::Failed,
+                (Some(_), _) => GameStatus::Solved,
+                (None, 0) => GameStatus::Waiting,
+                (None, _) => GameStatus::Playing,
+            },
+            attempts: r.started,
+            points: r.points,
+            // Nedokončani so zaradi urejenosti vedno za končanimi.
+            rank: ranks.get(i).copied(),
+        })
+        .collect();
+    Ok(Json(DayStandings {
+        date,
+        is_final,
+        answer,
+        entries,
+        winners: winners(&db, &group, "day", date).await?,
+    }))
+}
+
+#[derive(Deserialize)]
+struct MemberRow {
+    id: String,
+    nickname: String,
+    weeks_won: u32,
+}
+
+#[derive(Deserialize)]
+struct PointsRow {
+    player_id: String,
+    date: NaiveDate,
+    points: u8,
+}
+
+#[worker::send]
+pub async fn week(
+    State(state): State<AppState>,
+    Auth(player): Auth,
+    Today(today): Today,
+    Path((group, date)): Path<(String, NaiveDate)>,
+) -> ApiResult<Json<WeekStandings>> {
+    let db = state.db()?;
+    require_member(&db, &group, &player.id).await?;
+    let days = calendar::week_days(date);
+    let (start, end) = (days[0], days[6]);
+    reject_future(start, today)?;
+    record_winners(&db, today, Some(&group)).await?;
+
+    let members: Vec<MemberRow> = db
+        .prepare(
+            "SELECT p.id, p.nickname,
+                    (SELECT count(*) FROM winners w
+                     WHERE w.group_id = m.group_id AND w.period = 'week'
+                       AND w.player_id = p.id) AS weeks_won
+             FROM memberships m JOIN players p ON p.id = m.player_id
+             WHERE m.group_id = ?1 AND m.joined_on <= ?2",
+        )
+        .bind(&[group.as_str().into(), end.to_string().into()])?
+        .all()
+        .await?
+        .results()?;
+    let results: Vec<PointsRow> = db
+        .prepare(
+            "SELECT r.player_id, r.date, r.points
+             FROM memberships m
+             JOIN results r ON r.player_id = m.player_id AND r.date >= m.joined_on
+             WHERE m.group_id = ?1 AND r.date BETWEEN ?2 AND ?3",
+        )
+        .bind(&[
+            group.as_str().into(),
+            start.to_string().into(),
+            end.to_string().into(),
+        ])?
+        .all()
+        .await?
+        .results()?;
+
+    let mut entries: Vec<WeekEntry> = members
+        .into_iter()
+        .map(|m| {
+            let days = days.map(|d| {
+                results
+                    .iter()
+                    .find(|r| r.player_id == m.id && r.date == d)
+                    .map(|r| r.points)
+            });
+            WeekEntry {
+                points: days.iter().flatten().copied().map(u32::from).sum(),
+                player: Player {
+                    id: m.id,
+                    nickname: m.nickname,
+                },
+                rank: 0,
+                days,
+                weeks_won: m.weeks_won,
+            }
+        })
+        .collect();
+    entries.sort_by_cached_key(|e| (Reverse(e.points), e.player.nickname.to_lowercase()));
+    let points: Vec<u32> = entries.iter().map(|e| e.points).collect();
+    for (entry, rank) in entries.iter_mut().zip(ranks(&points)) {
+        entry.rank = rank;
+    }
+    Ok(Json(WeekStandings {
+        week_start: start,
+        is_final: end < today,
+        entries,
+        winners: winners(&db, &group, "week", start).await?,
+    }))
+}

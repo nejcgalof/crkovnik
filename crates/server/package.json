@@ -1,0 +1,15 @@
+{
+  "name": "crkovnik-server",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "wrangler d1 migrations apply crkovnik --local && wrangler dev",
+    "test": "node --test \"e2e/*.test.js\""
+  },
+  "devDependencies": {
+    "wrangler": "^4.100.0"
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}

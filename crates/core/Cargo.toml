@@ -1,0 +1,15 @@
+[package]
+name = "crkovnik-core"
+description = "Pravila igre Črkovnik, neodvisna od strežnika in vmesnika"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+publish.workspace = true
+
+[dependencies]
+chrono.workspace = true
+chrono-tz = { version = "0.10", default-features = false }
+serde.workspace = true
+
+[lints]
+workspace = true
