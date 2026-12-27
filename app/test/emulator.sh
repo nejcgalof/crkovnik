@@ -2,6 +2,7 @@
 # Namesti APK v emulator in preklika aplikacijo ob lokalnem strežniku: prijava,
 # nova verzija, obvestilo o zmagovalcih in izbris računa. Zaslon bere kot besedilo.
 set -euo pipefail
+PS4='+ $(date +%T) '
 apk=$1
 code=$2
 app=si.nejcgalof.crkovnik
@@ -71,6 +72,7 @@ expect() {
 adb shell settings put global hide_error_dialogs 1
 sleep 30
 adb shell am broadcast -a android.intent.action.CLOSE_SYSTEM_DIALOGS > /dev/null
+set -x
 adb reverse tcp:8787 tcp:8787
 adb install -r "$apk"
 adb shell pm grant $app android.permission.POST_NOTIFICATIONS
