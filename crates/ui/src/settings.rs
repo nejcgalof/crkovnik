@@ -1,0 +1,147 @@
+use crkovnik_core::api::{NicknameRequest, Player};
+use leptos::{ev::SubmitEvent, prelude::*, task::spawn_local};
+
+use crate::{VERSION, api, store, use_app, welcome::copy};
+
+#[component]
+pub fn SettingsPage() -> impl IntoView {
+    let app = use_app();
+    let nickname = RwSignal::new(
+        app.session
+            .get_untracked()
+            .map(|s| s.nickname)
+            .unwrap_or_default(),
+    );
+    let code_shown = RwSignal::new(false);
+
+    let rename = move |event: SubmitEvent| {
+        event.prevent_default();
+        let request = NicknameRequest {
+            nickname: nickname.get_untracked(),
+        };
+        spawn_local(async move {
+            match api::patch::<Player>("/me", &request).await {
+                Ok(player) => {
+                    nickname.set(player.nickname.clone());
+                    app.session.update(|session| {
+                        if let Some(session) = session {
+                            session.nickname = player.nickname;
+                        }
+                    });
+                    store::set_session(app.session.get_untracked().as_ref());
+                    app.say("Vzdevek je spremenjen.");
+                }
+                Err(e) => app.fail(e),
+            }
+        });
+    };
+    let change = move |update: fn(&mut store::Settings, u32), value: u32| {
+        app.settings.update(|s| update(s, value));
+        store::set_settings(app.settings.get_untracked());
+    };
+    let remove = move |_| {
+        let sure = window()
+            .confirm_with_message(
+                "Izbrišem račun z vsemi rezultati in članstvi? Tega ni mogoče razveljaviti.",
+            )
+            .unwrap_or(false);
+        if sure {
+            spawn_local(async move {
+                match api::delete("/me").await {
+                    Ok(()) => {
+                        let off = store::Settings {
+                            reminder: false,
+                            ..store::Settings::default()
+                        };
+                        crate::reminder::schedule(crate::now(), None, off).await;
+                        store::clear();
+                        app.settings.set(store::Settings::default());
+                        app.game.set(None);
+                        app.session.set(None);
+                        app.say("Račun je izbrisan.");
+                    }
+                    Err(e) => app.fail(e),
+                }
+            });
+        }
+    };
+
+    view! {
+        <section class="page">
+            <header>
+                <h1>"Nastavitve"</h1>
+            </header>
+            <form class="card" on:submit=rename>
+                <label>
+                    "Vzdevek" <input bind:value=nickname maxlength="20" autocomplete="off" />
+                </label>
+                <button>"Shrani vzdevek"</button>
+            </form>
+            <div class="card">
+                <label class="line">
+                    "Opomnik za neodigrano igro"
+                    <input
+                        type="checkbox"
+                        role="switch"
+                        prop:checked=move || app.settings.get().reminder
+                        on:change:target=move |e| {
+                            change(|s, v| s.reminder = v == 1, u32::from(e.target().checked()));
+                        }
+                    />
+                </label>
+                <Show when=move || app.settings.get().reminder>
+                    <label class="line">
+                        "Ob uri"
+                        <select on:change:target=move |e| {
+                            if let Ok(hour) = e.target().value().parse() {
+                                change(|s, v| s.reminder_hour = v, hour);
+                            }
+                        }>
+                            {(8..=23)
+                                .map(|hour| {
+                                    view! {
+                                        <option
+                                            value=hour
+                                            selected=app.settings.get_untracked().reminder_hour == hour
+                                        >
+                                            {hour}
+                                            ".00"
+                                        </option>
+                                    }
+                                })
+                                .collect_view()}
+                        </select>
+                    </label>
+                </Show>
+            </div>
+            <div class="card">
+                <p>"S kodo za obnovitev preneseš račun na nov telefon. Ne deli je z drugimi."</p>
+                <Show
+                    when=move || code_shown.get()
+                    fallback=move || {
+                        view! {
+                            <button on:click=move |_| code_shown.set(true)>"Pokaži kodo"</button>
+                        }
+                    }
+                >
+                    <p class="code">{store::recovery_code()}</p>
+                    <button on:click=move |_| copy(
+                        app,
+                        store::recovery_code().unwrap_or_default(),
+                        "Koda je kopirana.",
+                    )>"Kopiraj"</button>
+                </Show>
+            </div>
+            <button class="card line" on:click=move |_| app.news.set(true)>
+                "Kaj je novega"
+                <span class="hint">"verzija " {VERSION}</span>
+            </button>
+            <button class="link danger" on:click=remove>
+                "Izbriši račun"
+            </button>
+            <p class="hint small">
+                "Besede izhajajo iz prostega slovenskega slovarja za črkovanje (Amebis, T. Erjavec, A. Košir, P. Peterlin, R. Ludvik), izbrane s pomočjo podatkov wordfreq. Pisava: Bricolage Grotesque."
+            </p>
+        </section>
+    }
+}

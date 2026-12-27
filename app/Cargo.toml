@@ -1,0 +1,29 @@
+[package]
+name = "crkovnik-app"
+description = "Črkovnik za telefon"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.91"
+publish = false
+
+[lib]
+name = "crkovnik_app_lib"
+crate-type = ["staticlib", "cdylib", "rlib"]
+
+[build-dependencies]
+tauri-build = "2"
+
+[dependencies]
+serde = { version = "1", features = ["derive"] }
+tauri = "2"
+tauri-plugin-notification = "2"
+time = { version = "0.3", features = ["parsing"] }
+
+[lints.rust]
+unsafe_code = "deny"
+
+[profile.release]
+opt-level = "s"
+lto = true
+codegen-units = 1
+strip = true

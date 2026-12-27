@@ -31,3 +31,52 @@ jobs:
       - run: command -v worker-build || cargo install --locked worker-build@0.10.0
       - run: npm ci && npm test
         working-directory: crates/server
+
+  deploy:
+    needs: test
+    if: github.event_name == 'push'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    concurrency: objava-streznika
+    env:
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+      WRANGLER_SEND_METRICS: "false"
+    defaults:
+      run:
+        working-directory: crates/server
+    steps:
+      - id: check
+        working-directory: .
+        run: |
+          if [ -n "$CLOUDFLARE_API_TOKEN" ] && [ -n "$CLOUDFLARE_ACCOUNT_ID" ]; then
+            echo "ready=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "::warning::Skrivnosti za Cloudflare nista nastavljeni; strežnik ni objavljen."
+          fi
+      - if: steps.check.outputs.ready
+        uses: actions/checkout@v5
+      - if: steps.check.outputs.ready
+        uses: actions/setup-node@v5
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: crates/server/package-lock.json
+      - if: steps.check.outputs.ready
+        run: rustup toolchain install stable --profile minimal --target wasm32-unknown-unknown && rustup default stable
+      - if: steps.check.outputs.ready
+        uses: Swatinem/rust-cache@v2
+      - if: steps.check.outputs.ready
+        run: |
+          command -v worker-build || cargo install --locked worker-build@0.10.0
+          npm ci
+      - name: Baza in strežnik
+        if: steps.check.outputs.ready
+        run: |
+          id() { npx wrangler d1 list --json | jq -r '.[] | select(.name == "crkovnik") | .uuid'; }
+          [ -n "$(id)" ] || npx wrangler d1 create crkovnik --location eeur
+          database=$(id)
+          [ -n "$database" ]
+          sed -i "s/^database_id = .*/database_id = \"$database\"/" wrangler.toml
+          npx wrangler d1 migrations apply crkovnik --remote
+          npx wrangler deploy

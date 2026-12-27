@@ -20,9 +20,9 @@ besedo, točke pa se seštevajo v tedensko lestvico.
 | `crates/core` | pravila igre in sporočila API; ne pozna strežnika ne zaslona |
 | `crates/server` | strežnik (Axum) za Cloudflare Workers z bazo D1 |
 | `crates/server/data` | slovar; viri in licence so v tamkajšnjem `README.md` |
+| `crates/ui` | zasloni (Leptos) |
+| `app` | ovoj Tauri 2 za Android; `app/android` se prekopira čez ustvarjeni projekt |
 | `tools/slovar` | skripta, ki zgradi slovar |
-
-Mobilna aplikacija (Tauri 2 in Leptos) pride v naslednjem koraku.
 
 Besedo dneva izžreba strežnik ob prvem zahtevku v dnevu in jo shrani v bazo. V kodi
 ni seznama po dnevih, zato je ne pozna niti tisti, ki vidi repozitorij.
@@ -33,7 +33,7 @@ Potrebuješ Rust (najmanj 1.91), Node 22 in enkratno pripravo:
 
 ```sh
 rustup target add wasm32-unknown-unknown
-cargo install --locked worker-build@0.10.0
+cargo install --locked worker-build@0.10.0 trunk@0.22.3
 cd crates/server && npm install
 ```
 
@@ -41,9 +41,22 @@ cd crates/server && npm install
 |---|---|
 | testi pravil in slovarja | `cargo test --workspace` |
 | strežnik lokalno (`http://localhost:8787`) | `npm run dev` v `crates/server` |
+| zasloni v brskalniku (`http://localhost:1420`), ob zagnanem strežniku | `trunk serve` v `crates/ui` |
 | preizkus celotnega strežnika | `npm test` v `crates/server` |
 
 Za lokalni razvoj račun pri Cloudflaru ni potreben.
+
+## Izdaja
+
+Potisk na `main` po uspešnih testih objavi strežnik (`ci.yml`) in zgradi APK
+(`apk.yml`), ki je med artefakti zagona. Pred novo verzijo povišaj `version` v
+`Cargo.toml` in `app/Cargo.toml` ter dodaj razdelek v `CHANGELOG.md`.
+
+| Nastavitev na GitHubu | Vrsta | Vsebina |
+|---|---|---|
+| `CLOUDFLARE_API_TOKEN`, `CLOUDFLARE_ACCOUNT_ID` | skrivnost | objava strežnika |
+| `ANDROID_KEYSTORE_BASE64`, `ANDROID_KEYSTORE_PASSWORD` | skrivnost | podpis APK-ja |
+| `CRKOVNIK_API_URL` | spremenljivka | naslov strežnika za aplikacijo |
 
 ## API
 

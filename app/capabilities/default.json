@@ -1,0 +1,7 @@
+{
+  "$schema": "../gen/schemas/mobile-schema.json",
+  "identifier": "default",
+  "description": "Vmesnik sme klicati samo ukaze te aplikacije.",
+  "windows": ["main"],
+  "permissions": ["core:default"]
+}

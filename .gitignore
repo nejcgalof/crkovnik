@@ -5,3 +5,6 @@ build/
 .dev.vars*
 *.jks
 *.keystore
+crates/ui/dist/
+app/target/
+app/gen/

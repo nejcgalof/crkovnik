@@ -1,13 +1,20 @@
 //! Igralni dan in teden se menjata ob polnoči po slovenskem času.
 
-use chrono::{DateTime, Datelike, Days, NaiveDate, Utc};
+use chrono::{DateTime, Datelike, Days, NaiveDate, NaiveTime, TimeZone, Utc};
+use chrono_tz::Europe::Ljubljana;
 
 /// Dolžina besede od ponedeljka do nedelje.
 pub const WEEKLY_LENGTHS: [usize; 7] = [5, 6, 5, 6, 5, 6, 7];
 
 pub fn game_date(now: DateTime<Utc>) -> NaiveDate {
-    now.with_timezone(&chrono_tz::Europe::Ljubljana)
-        .date_naive()
+    now.with_timezone(&Ljubljana).date_naive()
+}
+
+/// Trenutek, ko je na dan `date` v Sloveniji ura `hour`.
+pub fn at_hour(date: NaiveDate, hour: u32) -> Option<DateTime<Utc>> {
+    let local = date.and_time(NaiveTime::from_hms_opt(hour, 0, 0)?);
+    let moment = Ljubljana.from_local_datetime(&local).earliest()?;
+    Some(moment.with_timezone(&Utc))
 }
 
 pub fn word_length(date: NaiveDate) -> usize {
@@ -43,6 +50,14 @@ mod tests {
         assert_eq!(at("2026-12-27T23:00:00Z"), day("2026-12-28"));
         assert_eq!(at("2026-07-01T21:59:59Z"), day("2026-07-01"));
         assert_eq!(at("2026-07-01T22:00:00Z"), day("2026-07-02"));
+    }
+
+    #[test]
+    fn hours_follow_daylight_saving_time() {
+        let utc = |date| at_hour(day(date), 19).unwrap().to_rfc3339();
+        assert_eq!(utc("2026-12-27"), "2026-12-27T18:00:00+00:00");
+        assert_eq!(utc("2026-07-01"), "2026-07-01T17:00:00+00:00");
+        assert_eq!(at_hour(day("2026-07-01"), 24), None);
     }
 
     #[test]

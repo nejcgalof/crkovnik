@@ -149,13 +149,13 @@ pub async fn guess(
     if view(date, &answer, &guesses).answer.is_some() {
         return Err(ApiError::conflict(
             "already_finished",
-            "Današnjo besedo si že odigral.",
+            "Današnja beseda je že odigrana.",
         ));
     }
     if guesses.contains(&word) {
         return Err(ApiError::invalid(
             "already_guessed",
-            "To besedo si danes že poskusil. Poskus ne šteje.",
+            "Ta beseda je že med tvojimi poskusi.",
         ));
     }
 
