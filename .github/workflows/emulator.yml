@@ -30,6 +30,7 @@ jobs:
           workspaces: |
             .
             app
+          cache-on-failure: true
       - uses: taiki-e/install-action@v2
         with:
           tool: trunk@0.22.3

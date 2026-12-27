@@ -28,7 +28,11 @@ for n in ET.fromstring(sys.stdin.read()).iter("node"):
 sys.exit(1)' "$1"
 }
 tap() {
-  for _ in $(seq 20); do
+  for _ in $(seq 30); do
+    if at=$(center "Wait"); then
+      # shellcheck disable=SC2086
+      adb shell input tap $at
+    fi
     if at=$(center "$1"); then
       # shellcheck disable=SC2086
       adb shell input tap $at
@@ -44,6 +48,10 @@ tap() {
   exit 1
 }
 
+# Svež emulator je počasen in rad pokaže, da se sistemski zaganjalnik ne odziva.
+adb shell settings put global hide_error_dialogs 1
+sleep 30
+adb shell am broadcast -a android.intent.action.CLOSE_SYSTEM_DIALOGS > /dev/null
 adb install -r "$apk"
 adb shell pm grant $app android.permission.POST_NOTIFICATIONS
 adb logcat -c
