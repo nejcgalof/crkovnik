@@ -103,13 +103,20 @@ jobs:
           path: crkovnik.apk
           retention-days: 14
 
+  emulator:
+    needs: test
+    if: github.event_name == 'push' && needs.test.outputs.release
+    uses: ./.github/workflows/emulator.yml
+
   deploy:
-    needs: [test, apk]
-    # APK sme biti izpuščen, ne sme pa spodleteti.
-    if: github.event_name == 'push' && !cancelled() && needs.test.result == 'success' && needs.apk.result != 'failure'
+    needs: [test, apk, emulator]
+    # Brez nove verzije sta APK in emulator izpuščena, spodleteti pa ne smeta.
+    if: github.event_name == 'push' && !cancelled() && needs.test.result == 'success' && needs.apk.result != 'failure' && needs.emulator.result != 'failure'
     runs-on: ubuntu-latest
     timeout-minutes: 30
     concurrency: objava
+    permissions:
+      contents: write
     env:
       CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
       CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
@@ -136,7 +143,7 @@ jobs:
           path: crates/server/public
       - name: Stran za prenos
         run: |
-          cp ../../CHANGELOG.md public/
+          cp ../../CHANGELOG.md ../../app/icon.svg public/
           if [ -n "$VERSION" ]; then
             jq -n --arg version "$VERSION" '{$version}' > public/latest.json
           else
@@ -160,3 +167,25 @@ jobs:
           curl -fsS "$SERVER/latest.json"
           curl -fsSI "$SERVER/crkovnik.apk" | grep -iE '^(content-type|content-length)'
           curl -fsSI "$SERVER/latest.json" | grep -i '^access-control-allow-origin'
+      # Vsaka verzija iz CHANGELOG.md dobi izdajo na GitHubu, nova tudi APK.
+      # Starejše dobijo svojo, če zanje obstaja oznaka.
+      - name: Izdaja na GitHubu
+        if: env.VERSION
+        working-directory: .
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          publish() {
+            gh release view "v$1" > /dev/null 2>&1 && return
+            awk -v title="## $1" '/^## /{on = ($0 == title); next} on' CHANGELOG.md > notes.md
+            gh release create "v$1" --title "Črkovnik $1" --notes-file notes.md "${@:2}"
+          }
+          for version in $(sed -n 's/^## //p' CHANGELOG.md | tac); do
+            if [ "$version" != "$VERSION" ] && gh api "repos/$GH_REPO/git/ref/tags/v$version" > /dev/null 2>&1; then
+              publish "$version" --latest=false
+            fi
+          done
+          cp crates/server/public/crkovnik.apk "crkovnik-$VERSION.apk"
+          publish "$VERSION" "crkovnik-$VERSION.apk" --target "$GITHUB_SHA" --latest
+          gh release list

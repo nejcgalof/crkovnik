@@ -3,6 +3,11 @@
 Zapiski so namenjeni igralcem. Aplikacija jih pokaže po posodobitvi, zato mora biti
 na vrhu vedno razdelek z verzijo iz `Cargo.toml`.
 
+## 0.3.0
+
+- Nova ikona aplikacije.
+- Podatek o avtorju na dnu nastavitev.
+
 ## 0.2.0
 
 - Vsako jutro ob 8.00 izveš, kdo je osvojil prejšnji dan, ob ponedeljkih pa tudi

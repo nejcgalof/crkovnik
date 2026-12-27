@@ -152,6 +152,7 @@ pub fn SettingsPage() -> impl IntoView {
             <button class="link danger" on:click=remove>
                 "Izbriši račun"
             </button>
+            <p class="hint small">"Avtor igre: Nejc Galof"</p>
             <p class="hint small">
                 "Besede izhajajo iz prostega slovenskega slovarja za črkovanje (Amebis, T. Erjavec, A. Košir, P. Peterlin, R. Ludvik), izbrane s pomočjo podatkov wordfreq. Pisava: Bricolage Grotesque."
             </p>

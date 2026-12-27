@@ -1,9 +1,8 @@
 name: Preizkus v emulatorju
 
-# Porabi precej minut, zato se ne zažene ob vsaki spremembi.
+# Zažene se pred vsako izdajo (ci.yml) ali ročno.
 on:
-  push:
-    branches: [preizkus]
+  workflow_call:
   workflow_dispatch:
 
 permissions:
@@ -76,3 +75,8 @@ jobs:
           path: shots
           retention-days: 7
           if-no-files-found: ignore
+      # Sporočilo zapisa z oznako [zasloni] slike izpiše še v dnevnik.
+      - if: always() && contains(github.event.head_commit.message, '[zasloni]')
+        run: |
+          command -v convert > /dev/null || sudo apt-get install -y imagemagick > /dev/null
+          for f in shots/*.png; do echo "IMG $f"; convert "$f" -resize 360x -quality 60 jpg:- | base64 -w 3000 | sed 's/^/B64 /'; done

@@ -3,6 +3,10 @@
 Slovenska dnevna besedna igra za skupine prijateljev. Vsi isti dan ugibajo isto
 besedo, točke pa se seštevajo v tedensko lestvico.
 
+[Prenos za Android](https://crkovnik.crkovnik.workers.dev) ·
+[Izdaje](https://github.com/nejcgalof/crkovnik/releases) ·
+[Kaj je novega](CHANGELOG.md)
+
 ## Pravila
 
 - Vsak dan ena beseda, 6 poskusov. Dan se zamenja ob polnoči po slovenskem času.
@@ -64,8 +68,10 @@ izklopiti, ker aplikacije iz trgovine posodablja samo trgovina.
 | `CLOUDFLARE_API_TOKEN`, `CLOUDFLARE_ACCOUNT_ID` | objava strežnika |
 | `ANDROID_KEYSTORE_BASE64`, `ANDROID_KEYSTORE_PASSWORD` | podpis APK-ja |
 
-Naslov strežnika za aplikacijo je v `ci.yml`. Potisk na vejo `preizkus` aplikacijo
-namesti v emulator in jo preklika (`emulator.yml`).
+Naslov strežnika za aplikacijo je v `ci.yml`. Novo verzijo pred objavo preveri še
+emulator (`emulator.yml`): namesti aplikacijo, jo preklika in počaka na obvestilo. Ob
+objavi nastane tudi [izdaja na GitHubu](https://github.com/nejcgalof/crkovnik/releases) z
+zapiski iz `CHANGELOG.md` in APK-jem.
 
 ## Obvestila
 
@@ -92,3 +98,7 @@ sporočil so v `crates/core/src/api.rs`. Napaka ima vedno obliko
 | `GET /v1/groups/{id}/days/{datum}` | dnevni rezultat in zmagovalec |
 | `GET /v1/winners` | besedilo jutranjega obvestila |
 | `GET /v1/groups/{id}/weeks/{datum}` | tedenska lestvica, zmagovalec in število osvojenih tednov |
+
+## Avtor
+
+Nejc Galof

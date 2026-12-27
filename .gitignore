@@ -12,3 +12,4 @@ app/gen/
 crates/server/public/crkovnik.apk
 crates/server/public/latest.json
 crates/server/public/CHANGELOG.md
+crates/server/public/icon.svg

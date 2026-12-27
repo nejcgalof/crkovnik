@@ -87,6 +87,9 @@ tap "Pozneje"
 shot 2-igra
 tap "Nastavitve"
 shot 3-nastavitve
+adb shell input keyevent KEYCODE_HOME
+sleep 2
+shot 3a-ikona
 adb shell am force-stop $app
 adb shell am start -W -n $app/.MainActivity
 sleep 5

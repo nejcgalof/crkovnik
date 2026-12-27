@@ -1,7 +1,8 @@
 [package]
 name = "crkovnik-app"
 description = "Črkovnik za telefon"
-version = "0.2.0"
+version = "0.3.0"
+authors = ["Nejc Galof"]
 edition = "2024"
 rust-version = "1.91"
 publish = false
