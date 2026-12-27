@@ -52,8 +52,12 @@ jobs:
           npm run tauri -- android init --ci --skip-targets-install
           npm run tauri -- icon icon.svg
           cp -r android/. gen/android/
+          # Brez verzije v nastavitvah bi Tauri vsak APK označil z 1.0.
+          version=$(cargo metadata --format-version 1 --no-deps | jq -r '.packages[0].version')
+          screens=$(cargo metadata --format-version 1 --no-deps --manifest-path ../crates/ui/Cargo.toml | jq -r '.packages[0].version')
+          [ "$version" = "$screens" ] || { echo "::error::Verziji v Cargo.toml ($screens) in app/Cargo.toml ($version) se razlikujeta."; exit 1; }
           npm run tauri -- android build --ci --apk --target aarch64 \
-            --config '{"bundle":{"android":{"versionCode":${{ github.run_number }}}}}'
+            --config "{\"version\":\"$version\",\"bundle\":{\"android\":{\"versionCode\":${{ github.run_number }}}}}"
 
       # Android dovoli posodobitev samo, če je nova verzija podpisana z istim ključem.
       - name: Podpis

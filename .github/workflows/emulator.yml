@@ -1,0 +1,67 @@
+name: Preizkus v emulatorju
+
+# Porabi precej minut, zato se ne zažene ob vsaki spremembi.
+on:
+  push:
+    branches: [preizkus]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  emulator:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: app/package-lock.json
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: 21
+      - run: rustup toolchain install stable --profile minimal --target wasm32-unknown-unknown --target x86_64-linux-android && rustup default stable
+      - uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: |
+            .
+            app
+      - uses: taiki-e/install-action@v2
+        with:
+          tool: trunk@0.22.3
+      - name: APK za emulator
+        env:
+          CRKOVNIK_API_URL: https://crkovnik.crkovnik.workers.dev
+        run: |
+          (cd crates/ui && trunk build --release --locked)
+          export NDK_HOME="${ANDROID_NDK_LATEST_HOME:-$ANDROID_NDK_HOME}"
+          cd app
+          npm ci
+          npm run tauri -- android init --ci --skip-targets-install
+          npm run tauri -- icon icon.svg
+          cp -r android/. gen/android/
+          npm run tauri -- android build --ci --apk --target x86_64
+          tools=$(ls -d "$ANDROID_HOME"/build-tools/* | sort -V | tail -1)
+          keytool -genkeypair -keystore k.jks -storepass zacasno -alias k -keyalg RSA -validity 30 -dname CN=preizkus
+          "$tools/zipalign" -f -P 16 4 "$(find gen/android -name '*release*.apk' | head -1)" aligned.apk
+          "$tools/apksigner" sign --ks k.jks --ks-pass pass:zacasno --out "$GITHUB_WORKSPACE/preizkus.apk" aligned.apk
+      - run: echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules && sudo udevadm control --reload-rules && sudo udevadm trigger --name-match=kvm
+      - uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 35
+          target: google_apis
+          arch: x86_64
+          profile: pixel_7
+          disable-animations: true
+          script: app/test/emulator.sh preizkus.apk
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: zasloni
+          path: shots
+          retention-days: 7
+          if-no-files-found: ignore

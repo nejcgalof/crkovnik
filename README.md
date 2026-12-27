@@ -57,7 +57,8 @@ Potisk na `main` po uspešnih testih objavi strežnik (`ci.yml`) in zgradi APK
 | `CLOUDFLARE_API_TOKEN`, `CLOUDFLARE_ACCOUNT_ID` | objava strežnika |
 | `ANDROID_KEYSTORE_BASE64`, `ANDROID_KEYSTORE_PASSWORD` | podpis APK-ja |
 
-Naslov strežnika za aplikacijo je v `apk.yml`.
+Naslov strežnika za aplikacijo je v `apk.yml`. Potisk na vejo `preizkus` aplikacijo
+namesti v emulator in jo preklika (`emulator.yml`).
 
 ## API
 
