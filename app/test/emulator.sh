@@ -137,7 +137,8 @@ if notified "Znani so zmagovalci"; then echo "Obvestilo je prišlo prezgodaj"; e
 # Zjutraj, ko mine okno prvega alarma.
 adb shell "date $(date -u -d tomorrow +%m%d)0711$(date -u -d tomorrow +%Y)"
 expect notified "Znani so zmagovalci"
-expect notified "Ana osvoji dan"
+# Ob ponedeljkih je v prvi vrstici teden, sicer dan.
+expect notified "Ana osvoji"
 adb shell cmd statusbar expand-notifications
 sleep 2
 shot 4-obvestilo
