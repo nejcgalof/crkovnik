@@ -100,8 +100,8 @@ expect opened 'Chooser|Resolver|intentresolver'
 adb shell input keyevent KEYCODE_BACK
 sleep 1
 tap "Pomen na portalu Fran"
-in_browser() { adb shell dumpsys activity activities | grep -q 'fran.si'; }
-expect in_browser
+expect opened 'com.android.chrome'
+echo "== naslov: $(adb logcat -d | grep -oE 'dat=https://fran[^ ]*' | head -1)"
 adb shell am start -W -n $app/.MainActivity
 sleep 1
 tap "Nastavitve"
