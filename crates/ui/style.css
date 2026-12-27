@@ -244,7 +244,7 @@ nav svg {
 .play header {
   display: flex;
   align-items: center;
-  gap: 0.75rem;
+  gap: 0.5rem;
   padding: 0 0.5rem;
 }
 .help {
@@ -253,6 +253,15 @@ nav svg {
   height: 2.25rem;
   padding: 0;
   border-radius: 50%;
+}
+.help svg {
+  display: block;
+  width: 1.2rem;
+  margin: auto;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 3;
+  stroke-linecap: round;
 }
 .play header p {
   margin-left: auto;
@@ -359,6 +368,14 @@ nav svg {
 .answer button {
   min-height: 2.5rem;
   font-weight: 500;
+}
+.actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.5rem;
+}
+.actions button {
+  padding: 0 0.5rem;
 }
 .outcome .big {
   font-size: 1.9rem;
@@ -549,6 +566,47 @@ nav svg {
 .example .tile {
   flex: none;
   width: var(--tile);
+}
+.numbers {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0.5rem;
+  color: var(--muted);
+  font-size: 0.8rem;
+  line-height: 1.25;
+  text-align: center;
+}
+.numbers strong {
+  display: block;
+  color: var(--ink);
+  font-size: 1.7rem;
+  font-weight: 750;
+  white-space: nowrap;
+}
+.bars {
+  display: grid;
+  gap: 0.3rem;
+  margin-bottom: 0.75rem;
+  padding: 0;
+  list-style: none;
+  font-variant-numeric: tabular-nums;
+}
+.bars li {
+  display: grid;
+  grid-template-columns: 1rem 1fr;
+  gap: 0.5rem;
+}
+.bar {
+  width: max(var(--part), 1.8rem);
+  padding: 0 0.6rem;
+  border-radius: 0.35rem;
+  background: var(--key);
+  font-weight: 700;
+  text-align: right;
+}
+.bar.today {
+  background: var(--accent);
+  color: var(--on-accent);
 }
 .sheet table {
   width: 100%;

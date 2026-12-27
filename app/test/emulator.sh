@@ -87,6 +87,23 @@ sleep 3
 shot 1-nova-verzija
 tap "Pozneje"
 shot 2-igra
+tap "Statistika"
+expect_text() { screen | grep -q "$1"; }
+expect expect_text "trenutni niz"
+shot 2a-statistika
+tap "Zapri"
+tap "Deli rezultat"
+sleep 2
+shot 2b-deljenje
+opened() { adb shell dumpsys activity activities | grep -E 'ResumedActivity' | grep -qE "$1"; }
+expect opened 'Chooser|Resolver|intentresolver'
+adb shell input keyevent KEYCODE_BACK
+sleep 1
+tap "Pomen na portalu Fran"
+in_browser() { adb shell dumpsys activity activities | grep -q 'fran.si'; }
+expect in_browser
+adb shell am start -W -n $app/.MainActivity
+sleep 1
 tap "Nastavitve"
 shot 3-nastavitve
 adb shell input keyevent KEYCODE_HOME

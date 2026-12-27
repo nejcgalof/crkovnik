@@ -3,7 +3,7 @@
 use chrono::NaiveDate;
 use serde::{Deserialize, Serialize};
 
-use crate::game::Mark;
+use crate::game::{MAX_ATTEMPTS, Mark};
 
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
 pub struct ErrorBody {
@@ -64,6 +64,17 @@ pub struct Game {
     pub points: Option<u8>,
     /// Znana šele, ko igralec konča.
     pub answer: Option<String>,
+}
+
+#[derive(Clone, Debug, Default, PartialEq, Serialize, Deserialize)]
+pub struct Stats {
+    pub played: u32,
+    pub solved: u32,
+    /// Zaporedni dnevi z uganjeno besedo do danes.
+    pub streak: u32,
+    pub best_streak: u32,
+    /// Koliko besed je igralec uganil v prvem, drugem … poskusu.
+    pub by_attempt: [u32; MAX_ATTEMPTS as usize],
 }
 
 #[derive(Clone, Debug, Serialize, Deserialize)]

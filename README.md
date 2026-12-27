@@ -92,6 +92,7 @@ sporočil so v `crates/core/src/api.rs`. Napaka ima vedno obliko
 | `POST /v1/players` | nov igralec; vrne žeton in kodo za obnovitev |
 | `POST /v1/players/recover` | prenos računa na nov telefon |
 | `GET`, `PATCH`, `DELETE /v1/me` | igralec, novo ime, izbris računa |
+| `GET /v1/me/stats` | statistika igralca |
 | `GET /v1/today` | današnja igra |
 | `POST /v1/today/guesses` | poskus |
 | `GET`, `POST /v1/groups` | moje skupine, nova skupina |

@@ -2,6 +2,7 @@
 //! ne zna.
 
 mod notifications;
+mod share;
 mod winners;
 
 use tauri::AppHandle;
@@ -44,10 +45,12 @@ pub fn run() {
         .plugin(tauri_plugin_notification::init())
         .plugin(tauri_plugin_opener::init())
         .plugin(winners::init())
+        .plugin(share::init())
         .invoke_handler(tauri::generate_handler![
             notifications::set_notifications,
             open_download,
-            open_dictionary
+            open_dictionary,
+            share::share_text
         ])
         .run(tauri::generate_context!())
         .expect("aplikacije ni mogoče zagnati");

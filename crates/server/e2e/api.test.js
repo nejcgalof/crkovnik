@@ -166,6 +166,20 @@ test("vsi dobijo isto besedo, napačni vnosi ne porabijo poskusa", async () => {
   assert.deepEqual([c.status, c.points, c.answer], ["failed", 0, answer]);
 });
 
+test("statistika sešteje igre in niz", async () => {
+  const p = await register("Statistik");
+  const stats = (at) => ok("GET", "/v1/me/stats", { as: p, at });
+  const empty = { played: 0, solved: 0, streak: 0, best_streak: 0, by_attempt: [0, 0, 0, 0, 0, 0] };
+  assert.deepEqual(await stats("2026-10-05"), empty);
+  await play(p, "2026-10-05", 3);
+  await play(p, "2026-10-06", 1);
+  await play(p, "2026-10-07", 7);
+  await play(p, "2026-10-08", 3);
+  const expected = { played: 4, solved: 3, streak: 1, best_streak: 2, by_attempt: [1, 0, 2, 0, 0, 0] };
+  assert.deepEqual(await stats("2026-10-09"), expected);
+  assert.deepEqual(await stats("2026-10-10"), { ...expected, streak: 0 });
+});
+
 test("nov dan se začne ob slovenski polnoči", async () => {
   const p = await register("Polona");
   const before = await ok("GET", "/v1/today", { as: p, at: "2026-11-07T22:59:00Z" });

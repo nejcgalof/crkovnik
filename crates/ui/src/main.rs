@@ -10,6 +10,8 @@ mod notifications;
 mod play;
 mod rules;
 mod settings;
+mod share;
+mod stats;
 mod store;
 mod update;
 mod welcome;
@@ -54,6 +56,7 @@ pub struct App {
     pub tab: RwSignal<Tab>,
     pub news: RwSignal<bool>,
     pub rules: RwSignal<bool>,
+    pub stats: RwSignal<bool>,
     pub update: RwSignal<Option<update::Update>>,
     pub update_shown: RwSignal<bool>,
     /// Koda, ki jo je treba pokazati takoj po prijavi.
@@ -72,6 +75,7 @@ impl App {
             update: RwSignal::new(None),
             update_shown: RwSignal::new(false),
             rules: RwSignal::new(false),
+            stats: RwSignal::new(false),
             game: RwSignal::new(None),
             tab: RwSignal::new(Tab::Play),
             new_code: RwSignal::new(None),
@@ -203,6 +207,9 @@ fn Root() -> impl IntoView {
             </Show>
             <Show when=move || app.rules.get()>
                 <rules::Rules />
+            </Show>
+            <Show when=move || app.stats.get()>
+                <stats::StatsSheet />
             </Show>
             <update::UpdateSheet />
             <welcome::RecoveryCode />

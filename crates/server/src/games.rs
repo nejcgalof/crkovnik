@@ -1,9 +1,10 @@
 use axum::{Json, extract::State};
 use chrono::NaiveDate;
 use crkovnik_core::{
-    api::{Game, GameStatus, Guess, GuessRequest},
+    api::{Game, GameStatus, Guess, GuessRequest, Stats},
     calendar,
     game::{MAX_ATTEMPTS, mark_guess, points},
+    stats::{self, Played},
     word::Word,
 };
 use serde::Deserialize;
@@ -111,6 +112,36 @@ pub async fn today(
     let answer = daily_answer(&db, date).await?;
     let guesses = guessed_words(&db, &player.id, date).await?;
     Ok(Json(view(date, &answer, &guesses)))
+}
+
+#[derive(Deserialize)]
+struct ResultRow {
+    date: NaiveDate,
+    solved: u8,
+    attempts: u8,
+}
+
+#[worker::send]
+pub async fn stats(
+    State(state): State<AppState>,
+    Auth(player): Auth,
+    Today(today): Today,
+) -> ApiResult<Json<Stats>> {
+    let games: Vec<Played> = state
+        .db()?
+        .prepare("SELECT date, solved, attempts FROM results WHERE player_id = ?1 ORDER BY date")
+        .bind(&[player.id.into()])?
+        .all()
+        .await?
+        .results::<ResultRow>()?
+        .into_iter()
+        .map(|r| Played {
+            date: r.date,
+            solved: r.solved == 1,
+            attempts: r.attempts,
+        })
+        .collect();
+    Ok(Json(stats::stats(&games, today)))
 }
 
 #[worker::send]

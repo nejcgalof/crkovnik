@@ -1,5 +1,12 @@
 # Kaj je novega
 
+## 0.6.0
+
+- Ko končaš, lahko rezultat deliš s prijatelji. Pošljejo se samo barvni kvadratki,
+  zato besede ne izdaš.
+- Statistika: število iger, delež uganjenih, niz zaporednih dni in razporeditev po
+  poskusih. Najdeš jo ob vprašaju na zaslonu z igro in v nastavitvah.
+
 ## 0.5.0
 
 - Pravila igre najdeš pod vprašajem na zaslonu z igro in v nastavitvah.

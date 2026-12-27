@@ -8,7 +8,7 @@ use crkovnik_core::{
 };
 use leptos::{ev, prelude::*, task::spawn_local};
 
-use crate::{Tab, answer::Answer, api, is_finished, use_app};
+use crate::{Tab, answer::Answer, api, is_finished, share, use_app};
 
 const KEYS: [&str; 3] = ["ertzuiopš", "asdfghjklčž", "cvbnm"];
 
@@ -118,6 +118,7 @@ pub fn Play() -> impl IntoView {
     let overlay_open = move || {
         app.news.get_untracked()
             || app.rules.get_untracked()
+            || app.stats.get_untracked()
             || app.update_shown.get_untracked()
             || app.new_code.with_untracked(Option::is_some)
     };
@@ -235,6 +236,15 @@ pub fn Play() -> impl IntoView {
                                     <p>{text::date(game.date)} " · " {game.length} " črk"</p>
                                     <button
                                         class="help"
+                                        aria-label="Statistika"
+                                        on:click=move |_| app.stats.set(true)
+                                    >
+                                        <svg viewBox="0 0 24 24" aria-hidden="true">
+                                            <path d="M6 19v-6M12 19V5M18 19v-9" />
+                                        </svg>
+                                    </button>
+                                    <button
+                                        class="help"
                                         aria-label="Pravila igre"
                                         on:click=move |_| app.rules.set(true)
                                     >
@@ -286,6 +296,7 @@ pub fn Play() -> impl IntoView {
 fn Outcome(game: Game) -> impl IntoView {
     let app = use_app();
     let points = u32::from(game.points.unwrap_or_default());
+    let message = share::message(&game);
     let title = match (game.status, points) {
         (GameStatus::Solved, 6) => "V prvo!",
         (GameStatus::Solved, 5) => "Odlično!",
@@ -300,9 +311,12 @@ fn Outcome(game: Game) -> impl IntoView {
             {game
                 .answer
                 .map(|word| view! { <Answer word /> })}
-            <button class="primary" on:click=move |_| app.tab.set(Tab::Groups)>
-                "Poglej lestvico"
-            </button>
+            <div class="actions">
+                <button class="primary" on:click=move |_| share::share(app, &message)>
+                    "Deli rezultat"
+                </button>
+                <button on:click=move |_| app.tab.set(Tab::Groups)>"Lestvica"</button>
+            </div>
             <p class="hint">"Nova beseda pride opolnoči."</p>
         </div>
     }

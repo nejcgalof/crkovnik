@@ -53,6 +53,7 @@ fn router(env: Env) -> Router {
                 .patch(players::rename)
                 .delete(players::remove),
         )
+        .route("/v1/me/stats", get(games::stats))
         .route("/v1/today", get(games::today))
         .route("/v1/today/guesses", post(games::guess))
         .route("/v1/groups", get(groups::list).post(groups::create))
