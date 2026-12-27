@@ -41,10 +41,8 @@ jobs:
       - name: Zasloni
         working-directory: crates/ui
         env:
-          CRKOVNIK_API_URL: ${{ vars.CRKOVNIK_API_URL }}
-        run: |
-          [ -n "$CRKOVNIK_API_URL" ] || echo "::warning::Spremenljivka CRKOVNIK_API_URL ni nastavljena; ta APK ne bo našel strežnika."
-          trunk build --release --locked
+          CRKOVNIK_API_URL: https://crkovnik.crkovnik.workers.dev
+        run: trunk build --release --locked
 
       - name: APK
         working-directory: app

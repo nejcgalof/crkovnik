@@ -52,11 +52,12 @@ Potisk na `main` po uspešnih testih objavi strežnik (`ci.yml`) in zgradi APK
 (`apk.yml`), ki je med artefakti zagona. Pred novo verzijo povišaj `version` v
 `Cargo.toml` in `app/Cargo.toml` ter dodaj razdelek v `CHANGELOG.md`.
 
-| Nastavitev na GitHubu | Vrsta | Vsebina |
-|---|---|---|
-| `CLOUDFLARE_API_TOKEN`, `CLOUDFLARE_ACCOUNT_ID` | skrivnost | objava strežnika |
-| `ANDROID_KEYSTORE_BASE64`, `ANDROID_KEYSTORE_PASSWORD` | skrivnost | podpis APK-ja |
-| `CRKOVNIK_API_URL` | spremenljivka | naslov strežnika za aplikacijo |
+| Skrivnost na GitHubu | Namen |
+|---|---|
+| `CLOUDFLARE_API_TOKEN`, `CLOUDFLARE_ACCOUNT_ID` | objava strežnika |
+| `ANDROID_KEYSTORE_BASE64`, `ANDROID_KEYSTORE_PASSWORD` | podpis APK-ja |
+
+Naslov strežnika za aplikacijo je v `apk.yml`.
 
 ## API
 
