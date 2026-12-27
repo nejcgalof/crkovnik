@@ -254,15 +254,6 @@ nav svg {
   padding: 0;
   border-radius: 50%;
 }
-.help svg {
-  display: block;
-  width: 1.2rem;
-  margin: auto;
-  fill: none;
-  stroke: currentColor;
-  stroke-width: 3;
-  stroke-linecap: round;
-}
 .play header p {
   margin-left: auto;
   color: var(--muted);

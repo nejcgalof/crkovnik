@@ -1,19 +1,33 @@
-//! Rezultat v obliki, ki rešitve ne izda.
+//! Besedila, ki jih igralec pošlje drugim. Rešitve nikoli ne izdajo.
 
 use crkovnik_core::{
-    api::{Game, GameStatus},
+    api::{Game, GameStatus, Stats},
     game::Mark,
     text,
 };
-use leptos::task::spawn_local;
+use leptos::{prelude::*, task::spawn_local};
 
 use crate::{App, api, native, welcome::copy};
 
-pub fn message(game: &Game) -> String {
-    let attempts = match game.status {
-        GameStatus::Solved => game.guesses.len().to_string(),
-        _ => "X".to_owned(),
+/// Osebno sporočilo o današnji igri. Stavki se izogibajo oblikam, ki bi
+/// razkrile ali zgrešile spol igralca.
+fn message(game: &Game, nickname: &str, streak: u32) -> String {
+    let outcome = match (game.status, game.guesses.len()) {
+        (GameStatus::Solved, 1) => "uganjeno v prvem poskusu! 🤯",
+        (GameStatus::Solved, 2) => "uganjeno že v drugem poskusu! 🔥",
+        (GameStatus::Solved, 3) => "uganjeno v tretjem poskusu! 💪",
+        (GameStatus::Solved, 4) => "uganjeno v četrtem poskusu 👏",
+        (GameStatus::Solved, 5) => "uganjeno v petem poskusu 😅",
+        (GameStatus::Solved, _) => "uganjeno v zadnjem poskusu! 😮",
+        _ => "tokrat je zmagala beseda 🙈",
     };
+    let mut details = vec![
+        text::date(game.date),
+        text::points(game.points.unwrap_or_default().into()),
+    ];
+    if streak > 1 {
+        details.push(format!("niz: {}", text::days(streak)));
+    }
     let rows: Vec<String> = game
         .guesses
         .iter()
@@ -30,25 +44,43 @@ pub fn message(game: &Game) -> String {
         })
         .collect();
     format!(
-        "Črkovnik {} · {attempts}/{}\n\n{}\n\n{}",
-        text::date(game.date),
-        game.max_attempts,
+        "{nickname} in beseda dneva: {outcome}\n{}\n\n{}\n\nPoskusi še ti v Črkovniku: {}",
+        details.join(" · "),
         rows.join("\n"),
         api::BASE
     )
 }
 
-pub fn share(app: App, message: &str) {
-    let message = message.to_owned();
-    if !native::is_app() {
-        copy(app, message, "Rezultat je kopiran.");
-        return;
-    }
+pub fn share_result(app: App, game: &Game) {
+    let game = game.clone();
+    let nickname = app
+        .session
+        .with_untracked(|s| s.as_ref().map(|s| s.nickname.clone()))
+        .unwrap_or_default();
     spawn_local(async move {
-        if native::share_text(&message).await.is_err() {
-            app.say("Rezultata ni mogoče deliti.");
-        }
+        // Brez povezave gre sporočilo naprej pač brez niza.
+        let streak = api::get::<Stats>("/me/stats")
+            .await
+            .map_or(0, |stats| stats.streak);
+        send(app, message(&game, &nickname, streak)).await;
     });
+}
+
+pub fn share_app(app: App) {
+    let invitation = format!(
+        "Igram Črkovnik, slovensko besedno igro. Vsak dan nas čaka ena beseda, ista za vse, \
+         točke pa štejejo za tedensko zmago v skupini. Pridruži se: {}",
+        api::BASE
+    );
+    spawn_local(send(app, invitation));
+}
+
+async fn send(app: App, message: String) {
+    if !native::is_app() {
+        copy(app, message, "Besedilo je kopirano.");
+    } else if native::share_text(&message).await.is_err() {
+        app.say("Deljenje ni uspelo.");
+    }
 }
 
 #[cfg(test)]
@@ -76,14 +108,22 @@ mod tests {
     }
 
     #[test]
-    fn shows_squares_without_letters() {
-        let text = message(&game(GameStatus::Solved));
-        assert!(text.starts_with("Črkovnik 28. 12. · 2/6\n\n⬜🟨🟩\n🟩🟩🟩\n\nhttp"));
-        assert!(!text.contains("bac") && !text.contains("abc"));
+    fn describes_the_game_without_revealing_the_word() {
+        assert_eq!(
+            message(&game(GameStatus::Solved), "Ana", 5),
+            format!(
+                "Ana in beseda dneva: uganjeno že v drugem poskusu! 🔥\n\
+                 28. 12. · 5 točk · niz: 5 dni\n\n⬜🟨🟩\n🟩🟩🟩\n\n\
+                 Poskusi še ti v Črkovniku: {}",
+                api::BASE
+            )
+        );
     }
 
     #[test]
-    fn failed_game_is_marked_with_x() {
-        assert!(message(&game(GameStatus::Failed)).contains("· X/6"));
+    fn failure_and_short_streak() {
+        let text = message(&game(GameStatus::Failed), "Bor", 1);
+        assert!(text.starts_with("Bor in beseda dneva: tokrat je zmagala beseda"));
+        assert!(!text.contains("niz") && !text.contains("bac"));
     }
 }

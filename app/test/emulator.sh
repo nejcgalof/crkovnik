@@ -87,11 +87,6 @@ sleep 3
 shot 1-nova-verzija
 tap "Pozneje"
 shot 2-igra
-tap "Statistika"
-expect_text() { screen | grep -q "$1"; }
-expect expect_text "trenutni niz"
-shot 2a-statistika
-tap "Zapri"
 tap "Deli rezultat"
 sleep 2
 shot 2b-deljenje
@@ -106,6 +101,11 @@ adb shell am start -W -n $app/.MainActivity
 sleep 1
 tap "Nastavitve"
 shot 3-nastavitve
+tap "Statistika"
+expect_text() { screen | grep -q "$1"; }
+expect expect_text "trenutni niz"
+shot 3b-statistika
+tap "Zapri"
 adb shell input keyevent KEYCODE_HOME
 sleep 2
 shot 3a-ikona

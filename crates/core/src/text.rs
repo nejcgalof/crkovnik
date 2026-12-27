@@ -28,6 +28,10 @@ pub fn points(n: u32) -> String {
     plural(n, ["točka", "točki", "točke", "točk"])
 }
 
+pub fn days(n: u32) -> String {
+    plural(n, ["dan", "dneva", "dnevi", "dni"])
+}
+
 pub fn weeks_won(n: u32) -> String {
     plural(
         n,

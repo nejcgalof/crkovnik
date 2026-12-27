@@ -1,5 +1,12 @@
 # Kaj je novega
 
+## 0.7.0
+
+- Deljeni rezultat je bolj oseben: pove, kdo in kako je opravil z besedo, koliko točk
+  je prinesla in kako dolg je niz.
+- V nastavitvah je povezava, s katero v igro povabiš prijatelje.
+- Nastavitve so na novo razporejene, statistika pa je zdaj pri profilu.
+
 ## 0.6.0
 
 - Ko končaš, lahko rezultat deliš s prijatelji. Pošljejo se samo barvni kvadratki,

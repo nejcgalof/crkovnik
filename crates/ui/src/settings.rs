@@ -1,7 +1,7 @@
 use crkovnik_core::api::{NicknameRequest, Player};
 use leptos::{ev::SubmitEvent, prelude::*, task::spawn_local};
 
-use crate::{VERSION, api, store, use_app, welcome::copy};
+use crate::{VERSION, api, share::share_app, store, use_app, welcome::copy};
 
 #[component]
 pub fn SettingsPage() -> impl IntoView {
@@ -74,24 +74,9 @@ pub fn SettingsPage() -> impl IntoView {
                 </label>
                 <button>"Shrani vzdevek"</button>
             </form>
-            <div class="card">
-                <p>"S kodo za obnovitev preneseš račun na nov telefon. Ne deli je z drugimi."</p>
-                <Show
-                    when=move || code_shown.get()
-                    fallback=move || {
-                        view! {
-                            <button on:click=move |_| code_shown.set(true)>"Pokaži kodo"</button>
-                        }
-                    }
-                >
-                    <p class="code">{store::recovery_code()}</p>
-                    <button on:click=move |_| copy(
-                        app,
-                        store::recovery_code().unwrap_or_default(),
-                        "Koda je kopirana.",
-                    )>"Kopiraj"</button>
-                </Show>
-            </div>
+            <button class="card line" on:click=move |_| app.stats.set(true)>
+                "Statistika"
+            </button>
 
             <h2>"Obvestila"</h2>
             <div class="card">
@@ -161,9 +146,6 @@ pub fn SettingsPage() -> impl IntoView {
                     <span class="hint">{move || app.update.get().map(|u| u.version)}</span>
                 </button>
             </Show>
-            <button class="card line" on:click=move |_| app.stats.set(true)>
-                "Statistika"
-            </button>
             <button class="card line" on:click=move |_| app.rules.set(true)>
                 "Pravila igre"
             </button>
@@ -171,13 +153,37 @@ pub fn SettingsPage() -> impl IntoView {
                 "Kaj je novega"
                 <span class="hint">"verzija " {VERSION}</span>
             </button>
-            <button class="link danger" on:click=remove>
-                "Izbriši račun"
+            <button class="card line" on:click=move |_| share_app(app)>
+                "Povabi prijatelje"
+                <span class="hint">"deli povezavo"</span>
             </button>
             <p class="hint small">"Avtor igre: Nejc Galof"</p>
             <p class="hint small">
                 "Besede izhajajo iz prostega slovenskega slovarja za črkovanje (Amebis, T. Erjavec, A. Košir, P. Peterlin, R. Ludvik), izbrane s pomočjo podatkov wordfreq. Pisava: Bricolage Grotesque."
             </p>
+
+            <h2>"Račun"</h2>
+            <div class="card">
+                <p>"S kodo za obnovitev preneseš račun na nov telefon. Ne deli je z drugimi."</p>
+                <Show
+                    when=move || code_shown.get()
+                    fallback=move || {
+                        view! {
+                            <button on:click=move |_| code_shown.set(true)>"Pokaži kodo"</button>
+                        }
+                    }
+                >
+                    <p class="code">{store::recovery_code()}</p>
+                    <button on:click=move |_| copy(
+                        app,
+                        store::recovery_code().unwrap_or_default(),
+                        "Koda je kopirana.",
+                    )>"Kopiraj"</button>
+                </Show>
+            </div>
+            <button class="link danger" on:click=remove>
+                "Izbriši račun"
+            </button>
         </section>
     }
 }
