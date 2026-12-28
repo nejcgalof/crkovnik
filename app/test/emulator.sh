@@ -135,19 +135,16 @@ tap "Zapri"
 adb shell input keyevent KEYCODE_HOME
 sleep 2
 shot 3a-ikona
+# Po 8.00 zamujeni izid pokaže že odprtje, pred 8.00 pa ga še ne sme.
+hour=$(TZ=Europe/Ljubljana date +%-H)
+if [ "$hour" -ge 8 ]; then expect notified "Znani so zmagovalci"; fi
 adb shell am force-stop $app
 # Ista povezava še ob hladnem zagonu.
 open_link
 expect expect_text "V tej skupini že igraš"
 tap "Zapri"
 sleep 5
-# Po 8.00 zamujeni izid pokaže že odprtje, pred 8.00 pa ga še ne sme.
-hour=$(TZ=Europe/Ljubljana date +%-H)
-if [ "$hour" -ge 8 ]; then expect notified "Znani so zmagovalci"; fi
-# Ustavitev pobriše obvestilo, ponovno odprtje pa ga ne sme ponoviti.
-adb shell am force-stop $app
-adb shell am start -W -n $app/.MainActivity
-sleep 10
+# Ustavitev je obvestilo pobrisala, ponovno odprtje pa ga ne sme ponoviti.
 if notified "Znani so zmagovalci"; then echo "Obvestilo se je ponovilo"; exit 1; fi
 echo "== razporejeni opomniki: $(adb shell dumpsys alarm | grep -c "$app/app.tauri.notification.TimedNotificationPublisher" || true)"
 
