@@ -13,7 +13,8 @@ mkdir -p "$shots"
 shot() { adb exec-out screencap -p > "$shots/$1.png"; }
 screen() {
   for _ in 1 2 3 4 5; do
-    adb shell uiautomator dump /sdcard/ui.xml > /dev/null 2>&1 && adb shell cat /sdcard/ui.xml && return
+    # Ukaz neuspeh včasih zamolči, zato star izpis najprej odstranimo.
+    adb shell "rm -f /sdcard/ui.xml; uiautomator dump /sdcard/ui.xml > /dev/null 2>&1; cat /sdcard/ui.xml" && return
     sleep 1
   done
 }
@@ -63,6 +64,8 @@ expect() {
   done
   echo "Ni uspelo: $*"
   shot napaka
+  adb shell uiautomator dump /sdcard/ui.xml || true
+  screen | grep -oE '(text|content-desc)="[^"]+"|checked="true"' || true
   adb shell dumpsys notification --noredact | grep -A3 crkovnik | head -40 || true
   jobs_of_app || true
   adb logcat -d | grep -iE 'WM-|crkovnik|AndroidRuntime' | tail -80
@@ -130,8 +133,9 @@ tap "Nazaj"
 tap "Ana${nickname#Preizkus}: 1. poskus, 6 točk. Pokaži poteze."
 sleep 2
 tap "Bravo"
-# Emojija v izpisu zaslona ni mogoče zanesljivo najti, izbran gumb pa je.
-expect expect_text '"Bravo"[^>]*checked="true"'
+# Poleg gumba je zdaj na zaslonu še vrstica s tem, kdo se je tako odzval.
+reacted() { [ "$(screen | grep -o '"Bravo"' | wc -l)" -ge 2 ]; }
+expect reacted
 shot 3d-poteze
 tap "Zapri"
 tap "Zgodovina"

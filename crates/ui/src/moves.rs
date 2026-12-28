@@ -8,6 +8,15 @@ use leptos::{prelude::*, task::spawn_local};
 
 use crate::{api, play::marked_tile, use_app};
 
+/// Emoji, ki ga bralnik zaslona prebere z besedo.
+fn icon(kind: ReactionKind) -> impl IntoView {
+    view! {
+        <span role="img" aria-label=kind.name()>
+            {kind.emoji()}
+        </span>
+    }
+}
+
 /// Odzivi v vrstici lestvice: 👏 2 😂 1.
 #[component]
 pub fn ReactionCounts(reactions: Vec<Reaction>) -> impl IntoView {
@@ -15,7 +24,7 @@ pub fn ReactionCounts(reactions: Vec<Reaction>) -> impl IntoView {
         .into_iter()
         .filter_map(|kind| {
             let count = reactions.iter().filter(|r| r.kind == kind).count();
-            (count > 0).then(|| view! { <i class="reaction">{kind.emoji()} " " {count}</i> })
+            (count > 0).then(|| view! { <i class="reaction">{icon(kind)} " " {count}</i> })
         })
         .collect_view()
 }
@@ -79,7 +88,7 @@ pub fn MovesSheet(
                 .filter(|r| r.kind == kind)
                 .map(|r| r.player.nickname.clone())
                 .collect();
-            (!names.is_empty()).then(|| view! { <p>{kind.emoji()} " " {text::list(&names)}</p> })
+            (!names.is_empty()).then(|| view! { <p>{icon(kind)} " " {text::list(&names)}</p> })
         })
     };
 
