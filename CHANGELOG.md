@@ -2,8 +2,8 @@
 
 ## 0.9.1
 
-- Jutranje obvestilo o zmagovalcih se po posodobitvi aplikacije ali ponovnem zagonu
-  telefona ne izgubi več. Če ga zjutraj ni bilo, pride, ko odpreš igro.
+- Jutranje obvestilo o zmagovalcih je zanesljivejše: če ob 8.00 ne pride, ga telefon
+  nadoknadi, najpozneje ko odpreš igro.
 
 ## 0.9.0
 

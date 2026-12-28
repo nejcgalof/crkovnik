@@ -36,8 +36,7 @@ import java.util.concurrent.TimeUnit
  * polnoči. Telefon ga prevzame ob prvem urnem preverjanju, ob 8.00 pa ga le še
  * pokaže.
  *
- * Alarm lahko izgine ob posodobitvi ali ponovnem zagonu, prevzem pa ponoči
- * zamudi. Zato vsak stik z aplikacijo (urno preverjanje, odprtje, zagon
+ * Alarm ob ponovnem zagonu telefona izgine, prevzem pa ponoči lahko zamudi. Zato vsak stik z aplikacijo (urno preverjanje, odprtje, zagon
  * telefona, posodobitev) nadoknadi, kar manjka.
  */
 

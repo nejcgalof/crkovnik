@@ -193,6 +193,8 @@ adb shell cmd statusbar collapse
 adb shell input keyevent KEYCODE_HOME
 
 adb shell am start -W -n $app/.MainActivity
+# Včeraj odložena posodobitev se nov dan ponudi znova, vabilo pride za njo.
+tap "Pozneje"
 expect expect_text "Kolesarji"
 shot 4b-vabilo
 if notified "te vabi v skupino"; then echo "Obvestilo o vabilu je ostalo"; exit 1; fi
