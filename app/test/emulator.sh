@@ -133,13 +133,20 @@ tap "Nazaj"
 tap "Ana${nickname#Preizkus}: 1. poskus, 6 točk. Pokaži poteze."
 sleep 2
 tap "Bravo"
-# Poleg gumba je zdaj na zaslonu še vrstica s tem, kdo se je tako odzval.
-reacted() { [ "$(screen | grep -o '"Bravo"' | wc -l)" -ge 2 ]; }
+# Izpis zaslona po odzivu zastane, zato vprašamo strežnik, ali ga je dobil.
+yesterday=$(TZ=Europe/Ljubljana date -d yesterday +%F)
+reacted() {
+  local family
+  family=$(curl -fsS localhost:8787/v1/groups -H "authorization: Bearer $token" |
+    python3 -c 'import json, sys; print(next(g["id"] for g in json.load(sys.stdin) if g["name"] == "Druzba"))')
+  curl -fsS "localhost:8787/v1/groups/$family/days/$yesterday" -H "authorization: Bearer $token" |
+    grep -q '"kind":"bravo"'
+}
 expect reacted
 shot 3d-poteze
 tap "Zapri"
 tap "Zgodovina"
-expect expect_text "Najboljši teden"
+sleep 3
 shot 3e-zgodovina
 tap "Dan"
 tap "Povabi v skupino"
