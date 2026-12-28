@@ -130,7 +130,8 @@ tap "Nazaj"
 tap "Ana${nickname#Preizkus}: 1. poskus, 6 točk. Pokaži poteze."
 sleep 2
 tap "Bravo"
-expect expect_text "👏 $nickname"
+# Emojija v izpisu zaslona ni mogoče zanesljivo najti, izbran gumb pa je.
+expect expect_text '"Bravo"[^>]*checked="true"'
 shot 3d-poteze
 tap "Zapri"
 tap "Zgodovina"
