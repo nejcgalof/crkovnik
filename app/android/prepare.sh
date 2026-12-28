@@ -7,7 +7,8 @@ npm ci
 npm run tauri -- android init --ci --skip-targets-install
 npm run tauri -- icon icon.svg
 cp -r android/project/. gen/android/
-sed -i 's#^\( *\)</application>#\1    <receiver android:name=".WinnersReceiver" android:exported="false" />\n&#' \
+# Dovoljenje za zagon telefona doda WorkManager.
+sed -i 's#^\( *\)</application>#\1    <receiver android:name=".WinnersReceiver" android:exported="false">\n\1        <intent-filter>\n\1            <action android:name="android.intent.action.BOOT_COMPLETED" />\n\1            <action android:name="android.intent.action.MY_PACKAGE_REPLACED" />\n\1        </intent-filter>\n\1    </receiver>\n&#' \
   gen/android/app/src/main/AndroidManifest.xml
 grep -q WinnersReceiver gen/android/app/src/main/AndroidManifest.xml
 # Povezave iz vabil odpre aplikacija; dovoljenje za to daje strežnik v assetlinks.json.

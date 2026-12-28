@@ -1,5 +1,10 @@
 # Kaj je novega
 
+## 0.9.1
+
+- Jutranje obvestilo o zmagovalcih se po posodobitvi aplikacije ali ponovnem zagonu
+  telefona ne izgubi več. Če ga zjutraj ni bilo, pride, ko odpreš igro.
+
 ## 0.9.0
 
 - V skupino povabiš kar po vzdevku: igralec dobi vabilo in ga sprejme ali zavrne.

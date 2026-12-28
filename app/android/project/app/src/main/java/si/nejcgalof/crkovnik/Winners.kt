@@ -11,9 +11,11 @@ import android.content.Intent
 import android.content.SharedPreferences
 import androidx.core.app.NotificationCompat
 import androidx.work.Constraints
+import androidx.work.ExistingPeriodicWorkPolicy
 import androidx.work.ExistingWorkPolicy
 import androidx.work.NetworkType
 import androidx.work.OneTimeWorkRequest
+import androidx.work.PeriodicWorkRequest
 import androidx.work.WorkManager
 import androidx.work.Worker
 import androidx.work.WorkerParameters
@@ -31,17 +33,19 @@ import java.util.concurrent.TimeUnit
 
 /*
  * Jutranje obvestilo o zmagovalcih brez potisnih sporočil. Izid je znan ob
- * polnoči, zato ga telefon prevzame ponoči, ko mu ustreza, ob 8.00 pa ga le še
- * pokaže. Če mu ponoči ne uspe, ga pokaže takoj, ko ga dobi.
+ * polnoči. Telefon ga prevzame ob prvem urnem preverjanju, ob 8.00 pa ga le še
+ * pokaže.
+ *
+ * Alarm lahko izgine ob posodobitvi ali ponovnem zagonu, prevzem pa ponoči
+ * zamudi. Zato vsak stik z aplikacijo (urno preverjanje, odprtje, zagon
+ * telefona, posodobitev) nadoknadi, kar manjka.
  */
 
 private val ZONE: ZoneId = ZoneId.of("Europe/Ljubljana")
-private val FETCH_AT: LocalTime = LocalTime.of(0, 10)
 private val SHOW_AT: LocalTime = LocalTime.of(8, 0)
 private const val TAG = "winners"
 private const val CHANNEL = "zmagovalci"
 private const val NOTIFICATION_ID = 2000
-private const val MAX_ATTEMPTS = 8
 
 private fun preferences(context: Context): SharedPreferences =
   context.getSharedPreferences(TAG, Context.MODE_PRIVATE)
@@ -65,87 +69,104 @@ class WinnersPlugin(private val activity: Activity) : Plugin(activity) {
     if (args.token == null) {
       WorkManager.getInstance(activity).cancelAllWorkByTag(TAG)
     } else {
-      planFetch(activity)
+      val hourly = PeriodicWorkRequest.Builder(WinnersWorker::class.java, 1, TimeUnit.HOURS)
+        .addTag(TAG)
+        .setConstraints(online())
+        .build()
+      WorkManager.getInstance(activity)
+        .enqueueUniquePeriodicWork(TAG, ExistingPeriodicWorkPolicy.KEEP, hourly)
+      checkNow(activity)
     }
     invoke.resolve()
   }
 }
 
-/** Vsaka noč ima svoje ime, zato ponovni klic že načrtovanega ne podvoji. */
-private fun planFetch(context: Context) {
-  val now = ZonedDateTime.now(ZONE)
-  val next = now.toLocalDate().plusDays(1).atTime(FETCH_AT).atZone(ZONE)
+private fun online(): Constraints =
+  Constraints.Builder().setRequiredNetworkType(NetworkType.CONNECTED).build()
+
+private fun checkNow(context: Context) {
   val request = OneTimeWorkRequest.Builder(WinnersWorker::class.java)
     .addTag(TAG)
-    .setInitialDelay(Duration.between(now, next).toMillis(), TimeUnit.MILLISECONDS)
-    .setConstraints(Constraints.Builder().setRequiredNetworkType(NetworkType.CONNECTED).build())
+    .setConstraints(online())
     .build()
   WorkManager.getInstance(context)
-    .enqueueUniqueWork("$TAG-${next.toLocalDate()}", ExistingWorkPolicy.KEEP, request)
+    .enqueueUniqueWork("$TAG-now", ExistingWorkPolicy.REPLACE, request)
 }
+
+private fun today(): String = ZonedDateTime.now(ZONE).toLocalDate().toString()
 
 class WinnersWorker(context: Context, parameters: WorkerParameters) : Worker(context, parameters) {
   override fun doWork(): Result {
     val saved = preferences(applicationContext)
     val token = saved.getString("token", null) ?: return Result.success()
-    planFetch(applicationContext)
-    val announcement = try {
-      fetchJson(saved.getString("url", "") + "/v1/winners", token) {
-        saved.edit().remove("token").apply()
-      }
-    } catch (e: IOException) {
-      return if (runAttemptCount < MAX_ATTEMPTS) Result.retry() else Result.failure()
-    } ?: return Result.success()
-
-    val date = announcement.getString("date")
-    val lines = announcement.getJSONArray("lines")
-    if (saved.getString("announced", null) == date || lines.length() == 0) return Result.success()
-    val text = (0 until lines.length()).joinToString("\n") { lines.getString(it) }
-    saved.edit()
-      .putString("announced", date)
-      .putString("title", announcement.getString("title"))
-      .putString("text", text)
-      .apply()
-
-    val now = ZonedDateTime.now(ZONE)
-    val morning = now.with(SHOW_AT)
-    if (now.isBefore(morning)) showAt(morning) else show(applicationContext)
+    // Alarm mora biti nastavljen tudi, če prevzem zdaj ne uspe.
+    setAlarms(applicationContext)
+    val today = today()
+    if (saved.getString("checked", null) != today) {
+      val announcement = try {
+        fetchJson(saved.getString("url", "") + "/v1/winners", token) {
+          saved.edit().remove("token").apply()
+        }
+      } catch (e: IOException) {
+        return Result.retry()
+      } ?: return Result.success()
+      val lines = announcement.getJSONArray("lines")
+      saved.edit()
+        .putString("checked", today)
+        .putString("title", announcement.getString("title"))
+        .putString("text", (0 until lines.length()).joinToString("\n") { lines.getString(it) })
+        .apply()
+    }
+    if (!LocalTime.now(ZONE).isBefore(SHOW_AT)) show(applicationContext)
     return Result.success()
   }
-
-  /**
-   * Točnega časa Android brez posebnega dovoljenja ne obljubi. Prvi alarm pride
-   * v desetih minutah, a ne, če telefon globoko spi; drugi pride tudi takrat,
-   * vendar lahko zamudi do ene ure. Kateri je prvi, tisti obvesti.
-   */
-  private fun showAt(time: ZonedDateTime) {
-    val alarms = applicationContext.getSystemService(AlarmManager::class.java)
-    val at = time.toInstant().toEpochMilli()
-    val window = Duration.ofMinutes(10).toMillis()
-    alarms.setWindow(AlarmManager.RTC_WAKEUP, at, window, alarmIntent(1))
-    alarms.setAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, at, alarmIntent(2))
-  }
-
-  private fun alarmIntent(code: Int): PendingIntent = PendingIntent.getBroadcast(
-    applicationContext,
-    code,
-    Intent(applicationContext, WinnersReceiver::class.java),
-    PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE,
-  )
 }
 
+/**
+ * Naslednji 8.00. Točnega časa Android brez posebnega dovoljenja ne obljubi.
+ * Prvi alarm pride v desetih minutah, a ne, če telefon globoko spi; drugi pride
+ * tudi takrat, vendar lahko zamudi do ene ure. Kateri je prvi, tisti obvesti.
+ */
+private fun setAlarms(context: Context) {
+  val now = ZonedDateTime.now(ZONE)
+  val morning = now.with(SHOW_AT)
+  val at = (if (now.isBefore(morning)) morning else morning.plusDays(1)).toInstant().toEpochMilli()
+  val alarms = context.getSystemService(AlarmManager::class.java)
+  val window = Duration.ofMinutes(10).toMillis()
+  alarms.setWindow(AlarmManager.RTC_WAKEUP, at, window, alarmIntent(context, 1))
+  alarms.setAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, at, alarmIntent(context, 2))
+}
+
+private fun alarmIntent(context: Context, code: Int): PendingIntent = PendingIntent.getBroadcast(
+  context,
+  code,
+  Intent(context, WinnersReceiver::class.java),
+  PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE,
+)
+
+/** Prejme jutranji alarm, zagon telefona in posodobitev aplikacije. */
 class WinnersReceiver : BroadcastReceiver() {
-  override fun onReceive(context: Context, intent: Intent) = show(context)
+  override fun onReceive(context: Context, intent: Intent) {
+    val saved = preferences(context)
+    if (saved.getString("token", null) == null) return
+    setAlarms(context)
+    if (saved.getString("checked", null) != today()) {
+      checkNow(context)
+    } else if (!LocalTime.now(ZONE).isBefore(SHOW_AT)) {
+      show(context)
+    }
+  }
 }
 
+/** Današnji izid pokaže samo enkrat. */
 private fun show(context: Context) {
   val saved = preferences(context)
   // Igralec je obvestila lahko izklopil, ko je bilo to že pripravljeno.
   if (saved.getString("token", null) == null) return
-  val text = saved.getString("text", null) ?: return
-  val date = saved.getString("announced", null)
-  if (saved.getString("shown", null) == date) return
-  saved.edit().putString("shown", date).apply()
+  val text = saved.getString("text", null).orEmpty()
+  val today = today()
+  if (text.isEmpty() || saved.getString("shown", null) == today) return
+  saved.edit().putString("shown", today).apply()
   val manager = context.getSystemService(NotificationManager::class.java)
   manager.createNotificationChannel(
     NotificationChannel(CHANNEL, "Zmagovalci dneva in tedna", NotificationManager.IMPORTANCE_DEFAULT)

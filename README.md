@@ -78,8 +78,9 @@ zapiski iz `CHANGELOG.md` in APK-jem.
 ## Obvestila
 
 Brez storitev za potisna sporočila. Opomnik telefon razporedi sam. Po zmagovalce gre
-ponoči na strežnik (WorkManager) in jih pokaže ob 8.00; če ponoči ni povezave, takoj ko
-jo dobi. Android sme oboje zamakniti, navadno za nekaj minut, največ za kako uro. Na iOS nočni prevzem ni zanesljiv.
+na strežnik ob prvem urnem preverjanju po polnoči (WorkManager) in jih pokaže ob 8.00; če
+prej ni povezave, takoj ko jo dobi. Zamujeno nadoknadi tudi ob odprtju aplikacije,
+posodobitvi in zagonu telefona. Android sme oboje zamakniti, navadno za nekaj minut, največ za kako uro. Na iOS nočni prevzem ni zanesljiv.
 Nova vabila preveri približno enkrat na uro in ob vsakem odprtju aplikacije.
 
 ## Vabila
