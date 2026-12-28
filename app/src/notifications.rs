@@ -14,6 +14,8 @@ const MAX_REMINDERS: usize = 14;
 pub struct Notifications {
     reminders: Vec<String>,
     winners_token: Option<String>,
+    /// Vabila ureja `invites.rs`, tu štejejo samo za dovoljenje.
+    invites: bool,
 }
 
 /// Zamenja vsa prej nastavljena obvestila. Za dovoljenje vpraša samo, če je
@@ -26,7 +28,7 @@ pub fn set_notifications(app: AppHandle, schedule: Notifications) -> Result<(), 
         .take(MAX_REMINDERS)
         .map(|t| OffsetDateTime::parse(t, &Rfc3339).map_err(|e| e.to_string()))
         .collect::<Result<Vec<_>, _>>()?;
-    let any = !times.is_empty() || schedule.winners_token.is_some();
+    let any = !times.is_empty() || schedule.winners_token.is_some() || schedule.invites;
     winners::watch(&app, schedule.winners_token)?;
     replace_reminders(&app, times, any).map_err(|e| e.to_string())
 }

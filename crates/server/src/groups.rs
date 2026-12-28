@@ -12,11 +12,12 @@ use crate::{
     auth::{Auth, hex, normalize_code, random_bytes, random_code},
     clock::{Today, utc_now},
     error::{ApiError, ApiResult},
+    invites::delete_accepted,
     players::clean_name,
 };
 
 const MAX_GROUPS: u32 = 10;
-const MAX_MEMBERS: u32 = 50;
+pub const MAX_MEMBERS: u32 = 50;
 
 const SELECT_GROUPS: &str = "SELECT g.id, g.name, g.invite_code,
         (SELECT count(*) FROM memberships c WHERE c.group_id = g.id) AS members
@@ -52,7 +53,7 @@ pub async fn groups_of(db: &D1Database, player: &str) -> ApiResult<Vec<Group>> {
         .results()?)
 }
 
-fn check_group_limit(groups: &[Group]) -> ApiResult<()> {
+pub fn check_group_limit(groups: &[Group]) -> ApiResult<()> {
     if groups.len() as u32 >= MAX_GROUPS {
         return Err(ApiError::conflict(
             "too_many_groups",
@@ -122,19 +123,21 @@ pub async fn join(
     check_group_limit(&mine)?;
 
     // Pogoj je del vnosa, zato meje članov ne preseže niti sočasna pridružitev.
-    db.prepare(
-        "INSERT INTO memberships (group_id, player_id, joined_on)
-         SELECT g.id, ?2, ?3 FROM groups g
-         WHERE g.invite_code = ?1
-           AND (SELECT count(*) FROM memberships c WHERE c.group_id = g.id) < ?4",
-    )
-    .bind(&[
-        code.as_str().into(),
-        player.id.as_str().into(),
-        today.to_string().into(),
-        MAX_MEMBERS.into(),
-    ])?
-    .run()
+    db.batch(vec![
+        db.prepare(
+            "INSERT INTO memberships (group_id, player_id, joined_on)
+             SELECT g.id, ?2, ?3 FROM groups g
+             WHERE g.invite_code = ?1
+               AND (SELECT count(*) FROM memberships c WHERE c.group_id = g.id) < ?4",
+        )
+        .bind(&[
+            code.as_str().into(),
+            player.id.as_str().into(),
+            today.to_string().into(),
+            MAX_MEMBERS.into(),
+        ])?,
+        delete_accepted(&db, &player.id)?,
+    ])
     .await?;
     let joined = groups_of(&db, &player.id)
         .await?

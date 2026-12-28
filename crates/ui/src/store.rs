@@ -23,6 +23,7 @@ pub struct Settings {
     pub reminder: bool,
     pub reminder_hour: u32,
     pub winners: bool,
+    pub invites: bool,
 }
 
 impl Default for Settings {
@@ -31,6 +32,7 @@ impl Default for Settings {
             reminder: true,
             reminder_hour: 19,
             winners: true,
+            invites: true,
         }
     }
 }

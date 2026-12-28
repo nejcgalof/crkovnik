@@ -132,7 +132,7 @@ test("prijava, preimenovanje, obnovitev in izbris računa", async () => {
 
 test("vsi dobijo isto besedo, napačni vnosi ne porabijo poskusa", async () => {
   const date = "2026-11-02"; // ponedeljek, 5 črk
-  const [a, b] = [await register("Ana"), await register("Bor")];
+  const [a, b] = [await register("Andreja"), await register("Borut")];
   const start = await ok("GET", "/v1/today", { as: a, at: date });
   assert.deepEqual(start, {
     date, length: 5, max_attempts: 6, status: "waiting", guesses: [], points: null, answer: null,
@@ -162,7 +162,7 @@ test("vsi dobijo isto besedo, napačni vnosi ne porabijo poskusa", async () => {
   assert.deepEqual(await ok("GET", "/v1/today", { as: a, at: date }), done);
 
   assert.equal((await play(b, date, 1)).points, 6);
-  const c = await play(await register("Cene"), date, 7);
+  const c = await play(await register("Ciril"), date, 7);
   assert.deepEqual([c.status, c.points, c.answer], ["failed", 0, answer]);
 });
 
@@ -285,6 +285,67 @@ test("skupina: dnevni in tedenski zmagovalci", async () => {
   await ok("DELETE", `/v1/groups/${group.id}/membership`, { as: cene });
   assert.deepEqual(await ok("GET", "/v1/groups", { as: cene }), []);
   assert.equal((await ok("GET", "/v1/groups", { as: ana }))[0].members, 2);
+});
+
+test("vzdevek ima lahko samo en igralec", async () => {
+  const zan = await register("Žan Č");
+  for (const nickname of ["Žan Č", "zan c", " ŽAN  č "]) {
+    await fails(409, "name_taken", "POST", "/v1/players", { body: { nickname } });
+  }
+  await fails(422, "invalid_name", "POST", "/v1/players", { body: { nickname: "Žan🙂" } });
+  const other = await register("Žan 2");
+  await fails(409, "name_taken", "PATCH", "/v1/me", { as: other, body: { nickname: "Zan C" } });
+  // Lastnik sme spremeniti zapis svojega vzdevka, sproščeno ime pa dobi drug.
+  await ok("PATCH", "/v1/me", { as: zan, body: { nickname: "ZAN Č" } });
+  await ok("PATCH", "/v1/me", { as: zan, body: { nickname: "Žanko" } });
+  await ok("PATCH", "/v1/me", { as: other, body: { nickname: "Žan Č" } });
+  assert.deepEqual(await ok("GET", "/v1/inbox", { as: zan }), { name_taken: false, invites: [] });
+});
+
+test("vabilo po vzdevku: pošlji, zavrni, sprejmi", async () => {
+  const [host, guest, outsider] = [
+    await register("Gostitelj"), await register("Gost Š"), await register("Neznanec"),
+  ];
+  const group = await ok("POST", "/v1/groups", { as: host, body: { name: "Vabljeni" } });
+  const invite = (as, nickname) => ["POST", `/v1/groups/${group.id}/invites`, { as, body: { nickname } }];
+  const inbox = () => ok("GET", "/v1/inbox", { as: guest });
+  const waiting = { group_id: group.id, group_name: "Vabljeni", invited_by: "Gostitelj" };
+
+  await fails(404, "not_found", ...invite(outsider, "Gost Š"));
+  await fails(422, "unknown_player", ...invite(host, "Nihče"));
+  await fails(409, "already_member", ...invite(host, "gostitelj"));
+  await fails(422, "invite_gone", "POST", `/v1/invites/${group.id}/accept`, { as: outsider });
+
+  await ok(...invite(host, "gost s"));
+  await ok(...invite(host, "Gost Š"));
+  assert.deepEqual((await inbox()).invites, [waiting], "ponovljeno vabilo se ne podvoji");
+  await ok("DELETE", `/v1/invites/${group.id}`, { as: guest });
+  assert.deepEqual((await inbox()).invites, []);
+
+  await ok(...invite(host, "Gost Š"));
+  assert.equal((await ok("POST", `/v1/invites/${group.id}/accept`, { as: guest })).members, 2);
+  assert.deepEqual((await inbox()).invites, []);
+  await fails(409, "already_member", ...invite(host, "Gost Š"));
+
+  // Kdor se po vabilu pridruži s kodo, vabila nima več.
+  await ok(...invite(guest, "Neznanec"));
+  await ok("POST", "/v1/groups/join", { as: outsider, body: { invite_code: group.invite_code } });
+  assert.deepEqual((await ok("GET", "/v1/inbox", { as: outsider })).invites, []);
+});
+
+test("povezava v vabilu", async () => {
+  const [host, guest] = [await register("Povezovalec"), await register("Klikač")];
+  const group = await ok("POST", "/v1/groups", { as: host, body: { name: "Povezani" } });
+  const preview = (as) => ok("GET", `/v1/invite-codes/${group.invite_code.toLowerCase()}`, { as });
+  assert.deepEqual(await preview(guest), { name: "Povezani", members: 1, joined: false });
+  assert.equal((await preview(host)).joined, true);
+  await fails(422, "wrong_invite", "GET", "/v1/invite-codes/ZZZZZZ", { as: guest });
+
+  const landing = await fetch(`${BASE}/s/${group.invite_code}`, { redirect: "manual" });
+  assert.equal(landing.headers.get("location"), `/?skupina=${group.invite_code}`);
+  const links = await fetch(`${BASE}/.well-known/assetlinks.json`);
+  assert.match(links.headers.get("content-type"), /application\/json/);
+  assert.equal((await links.json())[0].target.package_name, "si.nejcgalof.crkovnik");
 });
 
 test("stran za prenos", async () => {

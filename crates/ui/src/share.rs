@@ -78,8 +78,7 @@ pub fn share_app(app: App) {
 fn group_invitation(name: &str, code: &str) -> String {
     format!(
         "Pridruži se skupini »{name}« v Črkovniku, slovenski besedni igri!\n\n\
-         1. Prenesi igro: {}\n\
-         2. Odpri zavihek Skupine in vpiši kodo {code}",
+         {}/s/{code}",
         api::BASE
     )
 }

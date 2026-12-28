@@ -10,4 +10,8 @@ cp -r android/project/. gen/android/
 sed -i 's#^\( *\)</application>#\1    <receiver android:name=".WinnersReceiver" android:exported="false" />\n&#' \
   gen/android/app/src/main/AndroidManifest.xml
 grep -q WinnersReceiver gen/android/app/src/main/AndroidManifest.xml
+# Povezave iz vabil odpre aplikacija; dovoljenje za to daje strežnik v assetlinks.json.
+sed -i 's#^\( *\)</activity>#\1    <intent-filter android:autoVerify="true">\n\1        <action android:name="android.intent.action.VIEW" />\n\1        <category android:name="android.intent.category.DEFAULT" />\n\1        <category android:name="android.intent.category.BROWSABLE" />\n\1        <data android:scheme="https" android:host="crkovnik.crkovnik.workers.dev" android:pathPrefix="/s/" />\n\1    </intent-filter>\n&#' \
+  gen/android/app/src/main/AndroidManifest.xml
+grep -q autoVerify gen/android/app/src/main/AndroidManifest.xml
 cat android/dependencies.gradle.kts >> gen/android/app/build.gradle.kts

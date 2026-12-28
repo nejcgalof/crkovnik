@@ -7,6 +7,7 @@ mod dictionary;
 mod error;
 mod games;
 mod groups;
+mod invites;
 mod players;
 mod standings;
 
@@ -61,6 +62,13 @@ fn router(env: Env) -> Router {
         .route("/v1/groups/{id}/membership", delete(groups::leave))
         .route("/v1/groups/{id}/days/{date}", get(standings::day))
         .route("/v1/groups/{id}/weeks/{date}", get(standings::week))
+        .route("/v1/groups/{id}/invites", post(invites::invite))
+        .route("/v1/inbox", get(invites::inbox))
+        .route("/v1/invites/{group}/accept", post(invites::accept))
+        .route("/v1/invites/{group}", delete(invites::decline))
+        .route("/v1/invite-codes/{code}", get(invites::preview))
+        .route("/s/{code}", get(invites::landing))
+        .route("/.well-known/assetlinks.json", get(invites::asset_links))
         .route("/v1/winners", get(standings::announcement))
         .fallback(|| async { ApiError::NotFound })
         .layer(cors)

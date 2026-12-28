@@ -1,6 +1,9 @@
 // Pripravi igralca, ki je bil včeraj v skupini z zmagovalko in je danes že
-// odigral, ter izpiše njegovo
-// kodo za obnovitev. Strežnik mora teči s TEST_CLOCK=1.
+// odigral, čaka pa ga vabilo v drugo skupino. Izpiše njegovo kodo za
+// obnovitev, kodo tretje skupine za povezavo ter žeton zmagovalke in njeno
+// četrto skupino za vabilo med preizkusom. Vzdevki so enolični, zato ponovni
+// poskus poda pripono. Strežnik mora teči s TEST_CLOCK=1.
+const suffix = process.argv[2] ?? "";
 const base = "http://localhost:8787/v1";
 const date = (daysAgo) =>
   new Date(Date.now() - daysAgo * 86400000).toLocaleDateString("sv-SE", { timeZone: "Europe/Ljubljana" });
@@ -16,10 +19,10 @@ async function call(method, path, body, token, at = yesterday) {
     body: body && JSON.stringify(body),
   });
   if (!r.ok) throw new Error(`${method} ${path}: ${r.status} ${await r.text()}`);
-  return r.json();
+  return r.status === 204 ? null : r.json();
 }
-const ana = await call("POST", "/players", { nickname: "Ana" });
-const me = await call("POST", "/players", { nickname: "Preizkus" });
+const ana = await call("POST", "/players", { nickname: `Ana${suffix}` });
+const me = await call("POST", "/players", { nickname: `Preizkus${suffix}` });
 const group = await call("POST", "/groups", { name: "Druzba" }, ana.token);
 await call("POST", "/groups/join", { invite_code: group.invite_code }, me.token);
 const { execFileSync } = await import("node:child_process");
@@ -34,4 +37,8 @@ async function solve(player, day) {
 }
 await solve(ana, yesterday);
 await solve(me, date(0)); // da je v aplikaciji na voljo deljenje rezultata
-console.log(me.recovery_code);
+const [waiting, linked, later] = await Promise.all(
+  ["Sodelavci", "Plezalci", "Kolesarji"].map((name) => call("POST", "/groups", { name }, ana.token)),
+);
+await call("POST", `/groups/${waiting.id}/invites`, { nickname: me.player.nickname }, ana.token);
+console.log(me.recovery_code, linked.invite_code, ana.token, later.id, me.player.nickname);

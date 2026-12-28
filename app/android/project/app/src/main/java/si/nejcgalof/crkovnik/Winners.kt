@@ -23,14 +23,11 @@ import app.tauri.annotation.TauriPlugin
 import app.tauri.plugin.Invoke
 import app.tauri.plugin.Plugin
 import java.io.IOException
-import java.net.HttpURLConnection
-import java.net.URL
 import java.time.Duration
 import java.time.LocalTime
 import java.time.ZoneId
 import java.time.ZonedDateTime
 import java.util.concurrent.TimeUnit
-import org.json.JSONObject
 
 /*
  * Jutranje obvestilo o zmagovalcih brez potisnih sporočil. Izid je znan ob
@@ -93,7 +90,9 @@ class WinnersWorker(context: Context, parameters: WorkerParameters) : Worker(con
     val token = saved.getString("token", null) ?: return Result.success()
     planFetch(applicationContext)
     val announcement = try {
-      fetch(saved.getString("url", "") + "/v1/winners", token)
+      fetchJson(saved.getString("url", "") + "/v1/winners", token) {
+        saved.edit().remove("token").apply()
+      }
     } catch (e: IOException) {
       return if (runAttemptCount < MAX_ATTEMPTS) Result.retry() else Result.failure()
     } ?: return Result.success()
@@ -112,28 +111,6 @@ class WinnersWorker(context: Context, parameters: WorkerParameters) : Worker(con
     val morning = now.with(SHOW_AT)
     if (now.isBefore(morning)) showAt(morning) else show(applicationContext)
     return Result.success()
-  }
-
-  /** `null` pomeni, da prijava ne velja več ali da odgovora nima smisla čakati. */
-  private fun fetch(url: String, token: String): JSONObject? {
-    val connection = URL(url).openConnection() as HttpURLConnection
-    try {
-      connection.connectTimeout = 15_000
-      connection.readTimeout = 15_000
-      connection.setRequestProperty("Authorization", "Bearer $token")
-      return when (val status = connection.responseCode) {
-        200 -> JSONObject(connection.inputStream.bufferedReader().use { it.readText() })
-        401 -> {
-          // Račun je izbrisan ali prenesen na drug telefon.
-          preferences(applicationContext).edit().remove("token").apply()
-          null
-        }
-        in 500..599 -> throw IOException("strežnik: $status")
-        else -> null
-      }
-    } finally {
-      connection.disconnect()
-    }
   }
 
   /**

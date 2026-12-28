@@ -1,5 +1,8 @@
 use axum::{Json, extract::State, http::StatusCode};
-use crkovnik_core::api::{Credentials, NicknameRequest, Player, RecoverRequest};
+use crkovnik_core::{
+    api::{Credentials, NicknameRequest, Player, RecoverRequest},
+    name,
+};
 
 use crate::{
     AppState,
@@ -21,6 +24,31 @@ pub fn clean_name(name: &str, max: usize) -> ApiResult<String> {
     Ok(name)
 }
 
+/// Vzdevek igralca: poleg dolžine preveri še znake.
+fn clean_nickname(nickname: &str) -> ApiResult<String> {
+    let nickname = clean_name(nickname, 20)?;
+    if !name::is_allowed(&nickname) {
+        return Err(ApiError::invalid(
+            "invalid_name",
+            "V vzdevku so dovoljene črke, številke, presledek, pika, vezaj in podčrtaj.",
+        ));
+    }
+    Ok(nickname)
+}
+
+/// Edini podvojeni ključ pri vpisu imena je lahko ime samo.
+fn name_conflict(e: worker::Error) -> ApiError {
+    let e = ApiError::from(e);
+    if e.is_duplicate() {
+        ApiError::conflict(
+            "name_taken",
+            "Ta vzdevek že ima nekdo drug. Izberi drugega.",
+        )
+    } else {
+        e
+    }
+}
+
 fn new_token() -> ApiResult<String> {
     Ok(hex(&random_bytes::<32>()?))
 }
@@ -32,15 +60,16 @@ pub async fn register(
 ) -> ApiResult<(StatusCode, Json<Credentials>)> {
     let player = Player {
         id: hex(&random_bytes::<16>()?),
-        nickname: clean_name(&body.nickname, 20)?,
+        nickname: clean_nickname(&body.nickname)?,
     };
     let token = new_token()?;
     let code = random_code(16)?;
     state
         .db()?
         .prepare(
-            "INSERT INTO players (id, nickname, token_hash, recovery_hash, created_at)
-             VALUES (?1, ?2, ?3, ?4, ?5)",
+            "INSERT INTO players (id, nickname, token_hash, recovery_hash, created_at,
+                                  name_key)
+             VALUES (?1, ?2, ?3, ?4, ?5, ?6)",
         )
         .bind(&[
             player.id.as_str().into(),
@@ -48,9 +77,11 @@ pub async fn register(
             hash(&token).into(),
             hash(&code).into(),
             utc_now().to_rfc3339().into(),
+            name::key(&player.nickname).into(),
         ])?
         .run()
-        .await?;
+        .await
+        .map_err(name_conflict)?;
     let recovery_code = [&code[..4], &code[4..8], &code[8..12], &code[12..]].join("-");
     Ok((
         StatusCode::CREATED,
@@ -97,13 +128,18 @@ pub async fn rename(
     Auth(player): Auth,
     Json(body): Json<NicknameRequest>,
 ) -> ApiResult<Json<Player>> {
-    let nickname = clean_name(&body.nickname, 20)?;
+    let nickname = clean_nickname(&body.nickname)?;
     state
         .db()?
-        .prepare("UPDATE players SET nickname = ?1 WHERE id = ?2")
-        .bind(&[nickname.as_str().into(), player.id.as_str().into()])?
+        .prepare("UPDATE players SET nickname = ?1, name_key = ?2 WHERE id = ?3")
+        .bind(&[
+            nickname.as_str().into(),
+            name::key(&nickname).into(),
+            player.id.as_str().into(),
+        ])?
         .run()
-        .await?;
+        .await
+        .map_err(name_conflict)?;
     Ok(Json(Player { nickname, ..player }))
 }
 

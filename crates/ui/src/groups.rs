@@ -8,7 +8,12 @@ use crkovnik_core::{
 };
 use leptos::{ev::SubmitEvent, prelude::*, task::spawn_local};
 
-use crate::{answer::Answer, api, share::share_group, today, use_app};
+use crate::{
+    answer::Answer,
+    api,
+    invites::{InviteActions, InviteSheet},
+    today, use_app,
+};
 
 #[component]
 pub fn Groups() -> impl IntoView {
@@ -21,7 +26,8 @@ pub fn Groups() -> impl IntoView {
         spawn_local(async move {
             match api::get::<Vec<Group>>("/groups").await {
                 Ok(list) => {
-                    selected.set(select.or_else(|| list.first().map(|g| g.id.clone())));
+                    let known = select.filter(|id| list.iter().any(|g| g.id == *id));
+                    selected.set(known.or_else(|| list.first().map(|g| g.id.clone())));
                     adding.set(false);
                     groups.set(Some(list));
                 }
@@ -29,7 +35,8 @@ pub fn Groups() -> impl IntoView {
             }
         });
     };
-    load(None);
+    // Tudi po sprejetem vabilu ali povezavi, ko je ta zaslon lahko že odprt.
+    Effect::new(move |_| load(app.group.get()));
 
     let current = Memo::new(move |_| {
         let id = selected.get()?;
@@ -42,6 +49,15 @@ pub fn Groups() -> impl IntoView {
             <header>
                 <h1>"Skupine"</h1>
             </header>
+            <For
+                each=move || app.inbox.get().unwrap_or_default().invites
+                key=|i| i.group_id.clone()
+                let:invite
+            >
+                <div class="card">
+                    <InviteActions invite />
+                </div>
+            </For>
             <Show
                 when=move || groups.with(Option::is_some)
                 fallback=|| view! { <p class="hint">"Nalagam …"</p> }
@@ -154,6 +170,8 @@ fn GroupView(group: Group, on_leave: Callback<()>) -> impl IntoView {
     let week_data = RwSignal::new(None::<WeekStandings>);
     let id = StoredValue::new(group.id.clone());
     let last_member = group.members == 1;
+    let inviting = RwSignal::new(false);
+    let invited_group = StoredValue::new(group.clone());
 
     Effect::new(move |_| {
         let (weekly, date) = (weekly.get(), date.get());
@@ -247,8 +265,14 @@ fn GroupView(group: Group, on_leave: Callback<()>) -> impl IntoView {
         <div class="card invite">
             <p>"Koda skupine (" {text::members(group.members)} ")"</p>
             <p class="code">{group.invite_code.clone()}</p>
-            <button on:click=move |_| share_group(app, &group)>"Povabi v skupino"</button>
+            <button class="primary" on:click=move |_| inviting.set(true)>"Povabi v skupino"</button>
         </div>
+        <Show when=move || inviting.get()>
+            <InviteSheet
+                group=invited_group.get_value()
+                on_close=Callback::new(move |()| inviting.set(false))
+            />
+        </Show>
         <button class="link" on:click=leave>
             "Zapusti skupino"
         </button>

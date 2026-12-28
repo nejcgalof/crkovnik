@@ -80,6 +80,13 @@ zapiski iz `CHANGELOG.md` in APK-jem.
 Brez storitev za potisna sporočila. Opomnik telefon razporedi sam. Po zmagovalce gre
 ponoči na strežnik (WorkManager) in jih pokaže ob 8.00; če ponoči ni povezave, takoj ko
 jo dobi. Android sme oboje zamakniti, navadno za nekaj minut, največ za kako uro. Na iOS nočni prevzem ni zanesljiv.
+Nova vabila preveri približno enkrat na uro in ob vsakem odprtju aplikacije.
+
+## Vabila
+
+Vzdevek je enoličen ne glede na velike črke in strešice (`crates/core/src/name.rs`).
+Povezavo `/s/{koda}` odpre aplikacija, če Android potrdi `/.well-known/assetlinks.json`;
+v njem je odtis ključa, s katerim je podpisan APK. Brez aplikacije se odpre stran za prenos.
 
 ## API
 
@@ -98,6 +105,10 @@ sporočil so v `crates/core/src/api.rs`. Napaka ima vedno obliko
 | `GET`, `POST /v1/groups` | moje skupine, nova skupina |
 | `POST /v1/groups/join` | pridružitev s kodo |
 | `DELETE /v1/groups/{id}/membership` | izstop |
+| `POST /v1/groups/{id}/invites` | vabilo igralcu po vzdevku |
+| `GET /v1/inbox` | prejeta vabila in ali je treba izbrati nov vzdevek |
+| `POST /v1/invites/{skupina}/accept`, `DELETE /v1/invites/{skupina}` | sprejem, zavrnitev |
+| `GET /v1/invite-codes/{koda}` | ime skupine iz povezave |
 | `GET /v1/groups/{id}/days/{datum}` | dnevni rezultat in zmagovalec |
 | `GET /v1/winners` | besedilo jutranjega obvestila |
 | `GET /v1/groups/{id}/weeks/{datum}` | tedenska lestvica, zmagovalec in število osvojenih tednov |

@@ -4,6 +4,7 @@
 mod answer;
 mod api;
 mod groups;
+mod invites;
 mod native;
 mod news;
 mod notifications;
@@ -18,7 +19,7 @@ mod welcome;
 
 use chrono::{DateTime, NaiveDate, Utc};
 use crkovnik_core::{
-    api::{Credentials, ErrorBody, Game, GameStatus},
+    api::{Credentials, ErrorBody, Game, GameStatus, Inbox, Player},
     calendar,
 };
 use leptos::{ev, prelude::*, task::spawn_local};
@@ -61,6 +62,13 @@ pub struct App {
     pub update_shown: RwSignal<bool>,
     /// Koda, ki jo je treba pokazati takoj po prijavi.
     pub new_code: RwSignal<Option<String>>,
+    pub inbox: RwSignal<Option<Inbox>>,
+    /// Vabila, ki jih je igralec do naslednjega zagona odložil.
+    pub postponed: RwSignal<Vec<String>>,
+    /// Koda skupine iz povezave, s katero je igralec odprl aplikacijo.
+    pub link: RwSignal<Option<String>>,
+    /// Skupina, ki naj bo na zaslonu s skupinami izbrana.
+    pub group: RwSignal<Option<String>>,
     toast: RwSignal<Option<(u32, String)>>,
 }
 
@@ -79,6 +87,10 @@ impl App {
             game: RwSignal::new(None),
             tab: RwSignal::new(Tab::Play),
             new_code: RwSignal::new(None),
+            inbox: RwSignal::new(None),
+            postponed: RwSignal::new(Vec::new()),
+            link: RwSignal::new(None),
+            group: RwSignal::new(None),
             toast: RwSignal::new(None),
         }
     }
@@ -100,6 +112,7 @@ impl App {
             store::set_session(None);
             self.session.set(None);
             self.game.set(None);
+            self.inbox.set(None);
         }
         self.say(error.message);
     }
@@ -114,6 +127,43 @@ impl App {
         self.game.set(None);
         self.tab.set(Tab::Play);
         self.session.set(Some(session));
+    }
+
+    pub fn renamed(self, player: Player) {
+        self.session.update(|session| {
+            if let Some(session) = session {
+                session.nickname = player.nickname;
+            }
+        });
+        store::set_session(self.session.get_untracked().as_ref());
+        self.inbox.update(|inbox| {
+            if let Some(inbox) = inbox {
+                inbox.name_taken = false;
+            }
+        });
+        self.say("Vzdevek je spremenjen.");
+    }
+
+    pub fn show_group(self, id: String) {
+        self.group.set(Some(id));
+        self.tab.set(Tab::Groups);
+    }
+
+    /// Ali je odprto okno, ki ima prednost pred vabili.
+    pub fn is_covered(self) -> bool {
+        self.news.get()
+            || self.rules.get()
+            || self.stats.get()
+            || self.update_shown.get()
+            || self.new_code.with(Option::is_some)
+    }
+
+    /// Vse, kar je lahko novo ob odprtju aplikacije in ob vrnitvi vanjo.
+    fn refresh(self) {
+        spawn_local(self.load_game());
+        spawn_local(update::check(self));
+        spawn_local(invites::load(self));
+        spawn_local(invites::take_link(self));
     }
 
     pub async fn load_game(self) {
@@ -140,16 +190,14 @@ fn Root() -> impl IntoView {
     let signed_in = Memo::new(move |_| app.session.with(Option::is_some));
     Effect::new(move |_| {
         if signed_in.get() {
-            spawn_local(app.load_game());
-            spawn_local(update::check(app));
+            app.refresh();
         }
     });
     // Ob vrnitvi v aplikacijo je lahko že nov dan ali pa je igralec igral drugje.
     let handle = window_event_listener(ev::visibilitychange, move |_| {
         let visible = document().visibility_state() == web_sys::VisibilityState::Visible;
         if visible && signed_in.get_untracked() {
-            spawn_local(app.load_game());
-            spawn_local(update::check(app));
+            app.refresh();
         }
     });
     on_cleanup(move || handle.remove());
@@ -172,9 +220,28 @@ fn Root() -> impl IntoView {
         }
     });
 
+    Effect::new(move |_| {
+        let enabled = app.settings.with(|s| s.invites);
+        let token = app
+            .session
+            .with(|s| s.as_ref().map(|s| s.token.clone()))
+            .filter(|_| enabled);
+        if let Some(inbox) = app.inbox.get() {
+            let seen: Vec<String> = inbox.invites.into_iter().map(|i| i.group_id).collect();
+            spawn_local(async move {
+                notifications::watch_invites(token.as_deref(), &seen).await;
+            });
+        }
+    });
+
+    let invited = move || {
+        app.inbox
+            .with(|i| i.as_ref().is_some_and(|i| !i.invites.is_empty()))
+    };
     let tab_button = move |tab: Tab, icon: &'static str, label: &'static str| {
         view! {
             <button
+                class:dot=move || tab == Tab::Groups && invited()
                 aria-current=move || (app.tab.get() == tab).then_some("page")
                 on:click=move |_| app.tab.set(tab)
             >
@@ -211,6 +278,7 @@ fn Root() -> impl IntoView {
             <Show when=move || app.stats.get()>
                 <stats::StatsSheet />
             </Show>
+            <invites::InviteSheets />
             <update::UpdateSheet />
             <welcome::RecoveryCode />
         </Show>

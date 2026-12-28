@@ -33,6 +33,7 @@ struct Schedule {
     reminders: Vec<String>,
     /// S tem žetonom telefon vpraša po zmagovalcih; `None` obvestila izklopi.
     winners_token: Option<String>,
+    invites: bool,
 }
 
 #[derive(Serialize)]
@@ -54,6 +55,7 @@ pub async fn schedule(
     send(Schedule {
         reminders,
         winners_token: settings.winners.then(|| token.to_owned()),
+        invites: settings.invites,
     })
     .await;
 }
@@ -62,8 +64,17 @@ pub async fn cancel_all() {
     send(Schedule {
         reminders: Vec::new(),
         winners_token: None,
+        invites: false,
     })
     .await;
+    watch_invites(None, &[]).await;
+}
+
+/// `seen` so vabila, ki jih aplikacija že kaže in zanje obvestilo ni potrebno.
+pub async fn watch_invites(token: Option<&str>, seen: &[String]) {
+    if let Err(e) = native::watch_invites(token, seen).await {
+        leptos::logging::warn!("vabil ni mogoče spremljati: {e:?}");
+    }
 }
 
 async fn send(schedule: Schedule) {
@@ -80,6 +91,7 @@ mod tests {
         reminder: true,
         reminder_hour: 19,
         winners: true,
+        invites: true,
     };
 
     fn plan(now: &str, finished: Option<&str>, settings: Settings) -> Vec<String> {

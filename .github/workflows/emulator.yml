@@ -76,7 +76,7 @@ jobs:
         run: |
           pkill -9 -f qemu-system || true
           adb kill-server || true
-          echo "CODE=$(cd crates/server && node ../../app/test/seed.js)" >> "$GITHUB_ENV"
+          echo "CODE=$(cd crates/server && node ../../app/test/seed.js 2)" >> "$GITHUB_ENV"
       - uses: reactivecircus/android-emulator-runner@v2
         if: steps.first.outcome == 'failure'
         timeout-minutes: 12

@@ -58,7 +58,7 @@ pub fn Welcome() -> impl IntoView {
                                     bind:value=nickname
                                     maxlength="20"
                                     autocomplete="off"
-                                    placeholder="Kako naj te vidijo drugi?"
+                                    placeholder="Po njem te najdejo prijatelji"
                                 />
                             </label>
                         }

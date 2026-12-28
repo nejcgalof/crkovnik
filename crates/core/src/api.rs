@@ -103,6 +103,33 @@ pub struct Group {
     pub members: u32,
 }
 
+#[derive(Clone, Debug, Serialize, Deserialize)]
+pub struct InviteRequest {
+    pub nickname: String,
+}
+
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
+pub struct Invite {
+    pub group_id: String,
+    pub group_name: String,
+    pub invited_by: String,
+}
+
+#[derive(Clone, Debug, Default, PartialEq, Serialize, Deserialize)]
+pub struct Inbox {
+    /// Vzdevek ima že starejši račun, zato si mora igralec izbrati drugega.
+    pub name_taken: bool,
+    pub invites: Vec<Invite>,
+}
+
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
+pub struct GroupPreview {
+    pub name: String,
+    pub members: u32,
+    /// Igralec je že član.
+    pub joined: bool,
+}
+
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
 pub struct DayEntry {
     pub player: Player,

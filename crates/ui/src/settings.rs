@@ -23,13 +23,7 @@ pub fn SettingsPage() -> impl IntoView {
             match api::patch::<Player>("/me", &request).await {
                 Ok(player) => {
                     nickname.set(player.nickname.clone());
-                    app.session.update(|session| {
-                        if let Some(session) = session {
-                            session.nickname = player.nickname;
-                        }
-                    });
-                    store::set_session(app.session.get_untracked().as_ref());
-                    app.say("Vzdevek je spremenjen.");
+                    app.renamed(player);
                 }
                 Err(e) => app.fail(e),
             }
@@ -53,6 +47,7 @@ pub fn SettingsPage() -> impl IntoView {
                         store::clear();
                         app.settings.set(store::Settings::default());
                         app.game.set(None);
+                        app.inbox.set(None);
                         app.session.set(None);
                         app.say("Račun je izbrisan.");
                     }
@@ -130,6 +125,21 @@ pub fn SettingsPage() -> impl IntoView {
                         prop:checked=move || app.settings.get().winners
                         on:change:target=move |e| {
                             change(|s, v| s.winners = v == 1, u32::from(e.target().checked()));
+                        }
+                    />
+                </label>
+                <hr />
+                <label class="line">
+                    <span>
+                        "Vabila v skupine"
+                        <small>"Telefon jih preveri približno enkrat na uro"</small>
+                    </span>
+                    <input
+                        type="checkbox"
+                        role="switch"
+                        prop:checked=move || app.settings.get().invites
+                        on:change:target=move |e| {
+                            change(|s, v| s.invites = v == 1, u32::from(e.target().checked()));
                         }
                     />
                 </label>

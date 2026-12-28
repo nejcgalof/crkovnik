@@ -1,6 +1,7 @@
 //! Ovoj Tauri: zaslone izriše `crates/ui`, tu je samo to, česar spletni pogled
 //! ne zna.
 
+mod invites;
 mod notifications;
 mod share;
 mod winners;
@@ -46,11 +47,14 @@ pub fn run() {
         .plugin(tauri_plugin_opener::init())
         .plugin(winners::init())
         .plugin(share::init())
+        .plugin(invites::init())
         .invoke_handler(tauri::generate_handler![
             notifications::set_notifications,
             open_download,
             open_dictionary,
-            share::share_text
+            share::share_text,
+            invites::watch_invites,
+            invites::take_link
         ])
         .run(tauri::generate_context!())
         .expect("aplikacije ni mogoče zagnati");

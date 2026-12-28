@@ -56,6 +56,11 @@ pub async fn post<T: DeserializeOwned>(path: &str, body: &impl Serialize) -> Api
     response.json().await.map_err(offline)
 }
 
+/// Zahtevek, na katerega strežnik ne odgovori s podatki.
+pub async fn post_only(path: &str, body: &impl Serialize) -> ApiResult<()> {
+    send(Method::POST, path, Some(body)).await.map(|_| ())
+}
+
 pub async fn patch<T: DeserializeOwned>(path: &str, body: &impl Serialize) -> ApiResult<T> {
     let response = send(Method::PATCH, path, Some(body)).await?;
     response.json().await.map_err(offline)

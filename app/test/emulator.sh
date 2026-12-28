@@ -1,10 +1,11 @@
 #!/usr/bin/env bash
 # Namesti APK v emulator in preklika aplikacijo ob lokalnem strežniku: prijava,
-# nova verzija, obvestilo o zmagovalcih in izbris računa. Zaslon bere kot besedilo.
+# nova verzija, vabila, obvestili iz ozadja in izbris računa. Zaslon bere kot besedilo.
 set -euo pipefail
 PS4='+ $(date +%T) '
 apk=$1
-code=$2
+# Kar izpiše seed.js.
+read -r code link token group nickname <<< "$2"
 app=si.nejcgalof.crkovnik
 shots=${SHOTS:-shots}
 mkdir -p "$shots"
@@ -86,6 +87,20 @@ tap "Obnovi račun"
 sleep 3
 shot 1-nova-verzija
 tap "Pozneje"
+shot 2-vabilo
+tap "Sprejmi"
+sleep 2
+shot 2-skupina
+# Povezava iz sporočila, ko aplikacija že teče.
+open_link() {
+  adb shell am start -W -a android.intent.action.VIEW -c android.intent.category.BROWSABLE \
+    -d "https://crkovnik.crkovnik.workers.dev/s/$link" -p $app
+}
+open_link
+tap "Pridruži se"
+sleep 2
+shot 2-povezava
+tap "Igra"
 shot 2-igra
 tap "Deli rezultat"
 sleep 2
@@ -103,11 +118,14 @@ tap "Nastavitve"
 shot 3-nastavitve
 tap "Skupine"
 tap "Povabi v skupino"
+shot 3c-povabi
+tap "Deli povezavo"
 sleep 2
 shot 3c-vabilo
 expect opened 'Chooser|Resolver|intentresolver'
 adb shell input keyevent KEYCODE_BACK
 sleep 1
+tap "Zapri"
 tap "Nastavitve"
 tap "Statistika"
 expect_text() { screen | grep -q "$1"; }
@@ -118,9 +136,16 @@ adb shell input keyevent KEYCODE_HOME
 sleep 2
 shot 3a-ikona
 adb shell am force-stop $app
-adb shell am start -W -n $app/.MainActivity
+# Ista povezava še ob hladnem zagonu.
+open_link
+expect expect_text "V tej skupini že igraš"
+tap "Zapri"
 sleep 5
 echo "== razporejeni opomniki: $(adb shell dumpsys alarm | grep -c "$app/app.tauri.notification.TimedNotificationPublisher" || true)"
+
+# Medtem prispe vabilo, ki ga mora telefon opaziti sam.
+curl -fsS "localhost:8787/v1/groups/$group/invites" -H "authorization: Bearer $token" \
+  -H 'content-type: application/json' -d "{\"nickname\":\"$nickname\"}"
 
 # Ponoči: ura je 5.00, telefon prevzame zmagovalce, a jih še ne pokaže.
 adb root > /dev/null
@@ -131,14 +156,17 @@ adb shell settings put global auto_time 0
 adb shell "date $(date -u -d tomorrow +%m%d)0400$(date -u -d tomorrow +%Y)"
 adb shell input keyevent KEYCODE_HOME
 jobs_of_app
-line=$(jobs_of_app | head -1)
-[ -n "$line" ] || { adb shell dumpsys jobscheduler | grep -i crkovnik | head -20; exit 1; }
-id=$(sed -E 's#.*u0a[0-9]+/([0-9]+).*#\1#' <<< "$line")
-space=
-case "$line" in *androidx.work.systemjobscheduler*u0a*) space=androidx.work.systemjobscheduler ;; esac
-echo "opravilo $id v prostoru ${space:--}"
-# shellcheck disable=SC2086
-adb shell cmd jobscheduler run -f ${space:+-n $space} $app "$id"
+mapfile -t jobs < <(jobs_of_app)
+[ "${#jobs[@]}" -ge 2 ] || { adb shell dumpsys jobscheduler | grep -i crkovnik | head -20; exit 1; }
+for line in "${jobs[@]}"; do
+  id=$(sed -E 's#.*u0a[0-9]+/([0-9]+).*#\1#' <<< "$line")
+  space=
+  case "$line" in *androidx.work.systemjobscheduler*u0a*) space=androidx.work.systemjobscheduler ;; esac
+  echo "opravilo $id v prostoru ${space:--}"
+  # shellcheck disable=SC2086
+  adb shell cmd jobscheduler run -f ${space:+-n $space} $app "$id" < /dev/null || true
+done
+expect notified "te vabi v skupino »Kolesarji«"
 alarm_set() { adb shell dumpsys alarm | grep -q "$app/.WinnersReceiver"; }
 expect alarm_set
 if notified "Znani so zmagovalci"; then echo "Obvestilo je prišlo prezgodaj"; exit 1; fi
@@ -146,7 +174,7 @@ if notified "Znani so zmagovalci"; then echo "Obvestilo je prišlo prezgodaj"; e
 adb shell "date $(date -u -d tomorrow +%m%d)0711$(date -u -d tomorrow +%Y)"
 expect notified "Znani so zmagovalci"
 # Ob ponedeljkih je v prvi vrstici teden, sicer dan.
-expect notified "Ana osvoji"
+expect notified "Ana2\? osvoji"
 adb shell cmd statusbar expand-notifications
 sleep 2
 shot 4-obvestilo
@@ -154,6 +182,10 @@ adb shell cmd statusbar collapse
 adb shell input keyevent KEYCODE_HOME
 
 adb shell am start -W -n $app/.MainActivity
+expect expect_text "Kolesarji"
+shot 4b-vabilo
+if notified "te vabi v skupino"; then echo "Obvestilo o vabilu je ostalo"; exit 1; fi
+tap "Pozneje"
 tap "Nastavitve"
 for _ in 1 2 3; do adb shell input swipe 500 1700 500 300; sleep 1; done
 shot 4a-nastavitve

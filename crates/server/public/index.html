@@ -34,6 +34,9 @@
       ol, ul { padding-left: 1.25rem; }
       li { margin-top: 0.4rem; }
       p { color: var(--muted); }
+      section a { color: inherit; font-weight: 700; }
+      section p { margin-top: 0.6rem; }
+      strong { color: var(--ink); }
     </style>
   </head>
   <body>
@@ -42,6 +45,14 @@
     </h1>
     <p>Ena slovenska beseda na dan, za vso družbo ista. Za telefone Android.</p>
     <a class="button" href="crkovnik.apk" download>Prenesi<span id="version"></span></a>
+    <section id="invite" hidden>
+      <h2>Vabilo v skupino</h2>
+      <ol>
+        <li>Prenesi igro, jo namesti in si izberi vzdevek.</li>
+        <li>Vrni se sem in klikni <a>Odpri vabilo v igri</a>.</li>
+      </ol>
+      <p>Če se ne odpre, v zavihku Skupine vpiši kodo <strong></strong>.</p>
+    </section>
     <section>
       <h2>Namestitev</h2>
       <ol>
@@ -55,6 +66,15 @@
       <ul></ul>
     </section>
     <script>
+      const code = new URLSearchParams(location.search).get("skupina");
+      if (/^[0-9A-Z]{4,12}$/.test(code ?? "")) {
+        const invite = document.getElementById("invite");
+        invite.querySelector("strong").textContent = code;
+        invite.querySelector("a").href =
+          `intent://${location.host}/s/${code}#Intent;scheme=https;package=si.nejcgalof.crkovnik;` +
+          `S.browser_fallback_url=${encodeURIComponent(location.href)};end`;
+        invite.hidden = false;
+      }
       const get = (file) => fetch(file).then((r) => (r.ok ? r : Promise.reject(r.status)));
       get("latest.json")
         .then((r) => r.json())

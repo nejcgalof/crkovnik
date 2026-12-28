@@ -1,5 +1,14 @@
 # Kaj je novega
 
+## 0.9.0
+
+- V skupino povabiš kar po vzdevku: igralec dobi vabilo in ga sprejme ali zavrne.
+- Vsak vzdevek ima odslej samo en igralec. Če je tvojega izbral že kdo pred tabo, te
+  aplikacija prosi za novega. Rezultati in skupine ostanejo.
+- Povezava iz vabila odpre skupino naravnost v igri. Kdor igre še nima, jo na isti
+  strani prenese.
+- O novem vabilu te obvesti telefon, ki jih preveri približno enkrat na uro.
+
 ## 0.8.0
 
 - V skupino povabiš z enim gumbom: sporočilo vsebuje povezavo za prenos, kodo skupine
