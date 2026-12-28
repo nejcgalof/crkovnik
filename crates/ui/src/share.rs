@@ -1,7 +1,7 @@
 //! Besedila, ki jih igralec pošlje drugim. Rešitve nikoli ne izdajo.
 
 use crkovnik_core::{
-    api::{Game, GameStatus, Stats},
+    api::{Game, GameStatus, Group, Stats},
     game::Mark,
     text,
 };
@@ -75,6 +75,19 @@ pub fn share_app(app: App) {
     spawn_local(send(app, invitation));
 }
 
+fn group_invitation(name: &str, code: &str) -> String {
+    format!(
+        "Pridruži se skupini »{name}« v Črkovniku, slovenski besedni igri!\n\n\
+         1. Prenesi igro: {}\n\
+         2. Odpri zavihek Skupine in vpiši kodo {code}",
+        api::BASE
+    )
+}
+
+pub fn share_group(app: App, group: &Group) {
+    spawn_local(send(app, group_invitation(&group.name, &group.invite_code)));
+}
+
 async fn send(app: App, message: String) {
     if !native::is_app() {
         copy(app, message, "Besedilo je kopirano.");
@@ -118,6 +131,14 @@ mod tests {
                 api::BASE
             )
         );
+    }
+
+    #[test]
+    fn invitation_has_everything_needed_to_join() {
+        let text = group_invitation("Druščina", "PBA6E8");
+        for part in ["»Druščina«", "PBA6E8", api::BASE] {
+            assert!(text.contains(part), "{part}");
+        }
     }
 
     #[test]

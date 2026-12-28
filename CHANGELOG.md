@@ -1,5 +1,10 @@
 # Kaj je novega
 
+## 0.8.0
+
+- V skupino povabiš z enim gumbom: sporočilo vsebuje povezavo za prenos, kodo skupine
+  in navodilo, kam jo vpisati.
+
 ## 0.7.0
 
 - Deljeni rezultat je bolj oseben: pove, kdo in kako je opravil z besedo, koliko točk

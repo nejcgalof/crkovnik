@@ -8,7 +8,7 @@ use crkovnik_core::{
 };
 use leptos::{ev::SubmitEvent, prelude::*, task::spawn_local};
 
-use crate::{answer::Answer, api, today, use_app, welcome::copy};
+use crate::{answer::Answer, api, share::share_group, today, use_app};
 
 #[component]
 pub fn Groups() -> impl IntoView {
@@ -153,7 +153,6 @@ fn GroupView(group: Group, on_leave: Callback<()>) -> impl IntoView {
     let day_data = RwSignal::new(None::<DayStandings>);
     let week_data = RwSignal::new(None::<WeekStandings>);
     let id = StoredValue::new(group.id.clone());
-    let code = StoredValue::new(group.invite_code.clone());
     let last_member = group.members == 1;
 
     Effect::new(move |_| {
@@ -246,11 +245,9 @@ fn GroupView(group: Group, on_leave: Callback<()>) -> impl IntoView {
         {move || day_data.get().map(|data| view! { <DayView data /> })}
         {move || week_data.get().map(|data| view! { <WeekView data /> })}
         <div class="card invite">
-            <p>"Povabi v skupino (" {text::members(group.members)} ")"</p>
-            <p class="code">{group.invite_code}</p>
-            <button on:click=move |_| copy(app, code.get_value(), "Koda skupine je kopirana.")>
-                "Kopiraj kodo"
-            </button>
+            <p>"Koda skupine (" {text::members(group.members)} ")"</p>
+            <p class="code">{group.invite_code.clone()}</p>
+            <button on:click=move |_| share_group(app, &group)>"Povabi v skupino"</button>
         </div>
         <button class="link" on:click=leave>
             "Zapusti skupino"

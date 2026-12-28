@@ -101,6 +101,14 @@ adb shell am start -W -n $app/.MainActivity
 sleep 1
 tap "Nastavitve"
 shot 3-nastavitve
+tap "Skupine"
+tap "Povabi v skupino"
+sleep 2
+shot 3c-vabilo
+expect opened 'Chooser|Resolver|intentresolver'
+adb shell input keyevent KEYCODE_BACK
+sleep 1
+tap "Nastavitve"
 tap "Statistika"
 expect_text() { screen | grep -q "$1"; }
 expect expect_text "trenutni niz"
