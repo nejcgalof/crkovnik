@@ -119,6 +119,9 @@ sporočil so v `crates/core/src/api.rs`. Napaka ima vedno obliko
 | `POST /v1/invites/{skupina}/accept`, `DELETE /v1/invites/{skupina}` | sprejem, zavrnitev |
 | `GET /v1/invite-codes/{koda}` | ime skupine iz povezave |
 | `GET /v1/groups/{id}/days/{datum}` | dnevni rezultat in zmagovalec |
+| `GET /v1/groups/{id}/days/{datum}/players/{igralec}` | poteze igralca, ko je dan za oba končan |
+| `PUT /v1/groups/{id}/days/{datum}/players/{igralec}/reaction` | odziv na rezultat ali njegov preklic |
+| `GET /v1/groups/{id}/history` | zmage, nizi, najboljši teden in zmagovalci mesecev |
 | `GET /v1/winners` | besedilo jutranjega obvestila |
 | `GET /v1/groups/{id}/weeks/{datum}` | tedenska lestvica, zmagovalec in število osvojenih tednov |
 

@@ -123,7 +123,20 @@ adb shell am start -W -n $app/.MainActivity
 sleep 1
 tap "Nastavitve"
 shot 3-nastavitve
+# Včerajšnje poteze zmagovalke, odziv nanje in zgodovina skupine.
 tap "Skupine"
+tap "Druzba"
+tap "Nazaj"
+tap "Ana${nickname#Preizkus}: 1. poskus, 6 točk. Pokaži poteze."
+sleep 2
+tap "Bravo"
+expect expect_text "👏 $nickname"
+shot 3d-poteze
+tap "Zapri"
+tap "Zgodovina"
+expect expect_text "Najboljši teden"
+shot 3e-zgodovina
+tap "Dan"
 tap "Povabi v skupino"
 shot 3c-povabi
 tap "Deli povezavo"

@@ -13,6 +13,21 @@ const DAYS: [&str; 7] = [
     "nedelja",
 ];
 
+const MONTHS: [&str; 12] = [
+    "januar",
+    "februar",
+    "marec",
+    "april",
+    "maj",
+    "junij",
+    "julij",
+    "avgust",
+    "september",
+    "oktober",
+    "november",
+    "december",
+];
+
 /// Izbere obliko samostalnika: 1 točka, 2 točki, 3 točke, 5 točk, 101 točka.
 fn plural(n: u32, forms: [&str; 4]) -> String {
     let form = match n % 100 {
@@ -50,6 +65,11 @@ pub fn members(n: u32) -> String {
 
 pub fn date(date: NaiveDate) -> String {
     format!("{}. {}.", date.day(), date.month())
+}
+
+/// »december 2026«
+pub fn month(date: NaiveDate) -> String {
+    format!("{} {}", MONTHS[date.month0() as usize], date.year())
 }
 
 pub fn day(date_: NaiveDate, today: NaiveDate) -> String {
@@ -112,6 +132,7 @@ mod tests {
         assert_eq!(day(today, today), "danes");
         assert_eq!(day(d("2026-12-27"), today), "včeraj");
         assert_eq!(day(d("2026-12-24"), today), "četrtek, 24. 12.");
+        assert_eq!(month(today), "december 2026");
     }
 
     #[test]

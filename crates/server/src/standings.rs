@@ -6,7 +6,10 @@ use axum::{
 };
 use chrono::{Days, NaiveDate};
 use crkovnik_core::{
-    api::{Announcement, DayEntry, DayStandings, GameStatus, Player, WeekEntry, WeekStandings},
+    api::{
+        Announcement, DayEntry, DayStandings, GameStatus, Player, Reaction, ReactionKind,
+        WeekEntry, WeekStandings,
+    },
     calendar,
     game::ranks,
     text,
@@ -23,19 +26,21 @@ use crate::{
     groups::{groups_of, require_member},
 };
 
-/// Zapiše zmagovalce končanih dni in tednov, ki še niso zapisani. Klic sme
+/// Zapiše zmagovalce končanih dni, tednov in mesecev, ki še niso zapisani. Klic sme
 /// ponoviti kdorkoli in kadarkoli: že zapisan izid se ne spremeni več.
 ///
-/// Pogleda dva tedna nazaj, zato nadomesti tudi izpuščeno nočno opravilo.
+/// Pogleda dva tedna in en mesec nazaj, zato nadomesti tudi izpuščeno nočno opravilo.
 pub async fn record_winners(
     db: &D1Database,
     today: NaiveDate,
     group: Option<&str>,
 ) -> ApiResult<()> {
     let this_week = calendar::week_start(today);
-    let since = this_week - Days::new(14);
+    let two_weeks_ago = this_week - Days::new(14);
+    let this_month = calendar::month_start(today);
+    let last_month = calendar::month_start(this_month - Days::new(1));
     let group = group.map_or(JsValue::NULL, JsValue::from);
-    let statement = |period: &str, start: &str, until: NaiveDate| {
+    let statement = |period: &str, start: &str, since: NaiveDate, until: NaiveDate| {
         db.prepare(format!(
             "INSERT OR IGNORE INTO winners (group_id, period, start_date, player_id, points)
              SELECT group_id, '{period}', start_date, player_id, points FROM (
@@ -59,9 +64,20 @@ pub async fn record_winners(
         ])
     };
     db.batch(vec![
-        statement("day", "r.date", today)?,
+        statement("day", "r.date", two_weeks_ago, today)?,
         // Naslednja nedelja (ali isti dan) minus šest dni je ponedeljek.
-        statement("week", "date(r.date, 'weekday 0', '-6 days')", this_week)?,
+        statement(
+            "week",
+            "date(r.date, 'weekday 0', '-6 days')",
+            two_weeks_ago,
+            this_week,
+        )?,
+        statement(
+            "month",
+            "date(r.date, 'start of month')",
+            last_month,
+            this_month,
+        )?,
     ])
     .await?;
     Ok(())
@@ -84,7 +100,7 @@ async fn winners(
         .results()?)
 }
 
-fn reject_future(date: NaiveDate, today: NaiveDate) -> ApiResult<()> {
+pub fn reject_future(date: NaiveDate, today: NaiveDate) -> ApiResult<()> {
     if date > today {
         return Err(ApiError::invalid("future_date", "Ta dan še ni prišel."));
     }
@@ -98,6 +114,27 @@ struct DayRow {
     started: u8,
     solved: Option<u8>,
     points: Option<u8>,
+}
+
+#[derive(Deserialize)]
+struct ReactionRow {
+    target: String,
+    kind: ReactionKind,
+    id: String,
+    nickname: String,
+}
+
+async fn reactions(db: &D1Database, group: &str, date: NaiveDate) -> ApiResult<Vec<ReactionRow>> {
+    Ok(db
+        .prepare(
+            "SELECT r.player_id AS target, r.kind, p.id, p.nickname
+             FROM reactions r JOIN players p ON p.id = r.reactor_id
+             WHERE r.group_id = ?1 AND r.date = ?2 ORDER BY p.name_key",
+        )
+        .bind(&[group.into(), date.to_string().into()])?
+        .all()
+        .await?
+        .results()?)
 }
 
 #[worker::send]
@@ -137,15 +174,29 @@ pub async fn day(
     let ranks = ranks(&finished);
 
     let i_finished = rows.iter().any(|r| r.id == player.id && r.points.is_some());
-    let answer = if is_final || i_finished {
-        stored_answer(&db, date).await?.map(|w| w.to_string())
+    let (answer, reactions) = if is_final || i_finished {
+        (
+            stored_answer(&db, date).await?.map(|w| w.to_string()),
+            reactions(&db, &group, date).await?,
+        )
     } else {
-        None
+        (None, Vec::new())
     };
     let entries = rows
         .into_iter()
         .enumerate()
         .map(|(i, r)| DayEntry {
+            reactions: reactions
+                .iter()
+                .filter(|reaction| reaction.target == r.id)
+                .map(|reaction| Reaction {
+                    player: Player {
+                        id: reaction.id.clone(),
+                        nickname: reaction.nickname.clone(),
+                    },
+                    kind: reaction.kind,
+                })
+                .collect(),
             player: Player {
                 id: r.id,
                 nickname: r.nickname,

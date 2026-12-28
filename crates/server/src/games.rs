@@ -75,6 +75,15 @@ async fn guessed_words(db: &D1Database, player: &str, date: NaiveDate) -> ApiRes
         .collect()
 }
 
+/// Poskusi igralca z oznakami, ne da bi igro začel ali spremenil.
+pub async fn played(db: &D1Database, player: &str, date: NaiveDate) -> ApiResult<Vec<Guess>> {
+    let guesses = guessed_words(db, player, date).await?;
+    Ok(match stored_answer(db, date).await? {
+        Some(answer) => view(date, &answer, &guesses).guesses,
+        None => Vec::new(),
+    })
+}
+
 fn view(date: NaiveDate, answer: &Word, guesses: &[Word]) -> Game {
     let attempts = guesses.len() as u8;
     let solved = guesses.last() == Some(answer);

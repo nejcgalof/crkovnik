@@ -464,7 +464,7 @@ nav svg {
 }
 .segments {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: repeat(3, 1fr);
   border-radius: 0.75rem;
   background: var(--key);
 }
@@ -500,6 +500,51 @@ nav svg {
   align-items: center;
   gap: 0 0.5rem;
   padding: 0.7rem 0;
+}
+.standings .entry {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: subgrid;
+  align-items: center;
+  min-height: 0;
+  padding: 0;
+  border-radius: 0;
+  background: none;
+  text-align: left;
+}
+.standings .record {
+  grid-template-columns: 1fr;
+  gap: 0.4rem;
+}
+.standings.months li {
+  grid-template-columns: 1fr auto;
+}
+.reaction {
+  margin-left: 0.5rem;
+  color: var(--ink);
+  font-style: normal;
+  white-space: nowrap;
+}
+.moves {
+  --gap: 0.3rem;
+  --tile: min(2.6rem, calc((100vw - 4.5rem) / 7));
+  display: grid;
+  gap: var(--gap);
+}
+.moves .row {
+  justify-content: center;
+}
+.reactions {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.5rem;
+}
+.reactions button {
+  font-size: 1.5rem;
+}
+.reactions [aria-pressed="true"] {
+  outline: 3px solid var(--accent);
+  outline-offset: -3px;
 }
 .standings li + li {
   border-top: 1px solid var(--line);

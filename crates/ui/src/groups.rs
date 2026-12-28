@@ -1,8 +1,8 @@
 use chrono::{Days, NaiveDate};
 use crkovnik_core::{
     api::{
-        CreateGroupRequest, DayEntry, DayStandings, GameStatus, Group, JoinGroupRequest, Player,
-        WeekStandings,
+        CreateGroupRequest, DayEntry, DayStandings, GameStatus, Group, GroupHistory,
+        JoinGroupRequest, Player, WeekStandings,
     },
     calendar, text,
 };
@@ -11,7 +11,9 @@ use leptos::{ev::SubmitEvent, prelude::*, task::spawn_local};
 use crate::{
     answer::Answer,
     api,
+    history::HistoryView,
     invites::{InviteActions, InviteSheet},
+    moves::{MovesSheet, ReactionCounts},
     today, use_app,
 };
 
@@ -161,49 +163,81 @@ fn AddGroup(on_added: Callback<String>) -> impl IntoView {
     }
 }
 
+#[derive(Clone, Copy, PartialEq)]
+enum View {
+    Day,
+    Week,
+    History,
+}
+
+#[derive(Clone)]
+enum Data {
+    Day(DayStandings),
+    Week(WeekStandings),
+    History(GroupHistory),
+}
+
+async fn fetch(group: String, view: View, date: NaiveDate) -> api::ApiResult<Data> {
+    let path = format!("/groups/{group}");
+    match view {
+        View::Day => api::get(&format!("{path}/days/{date}"))
+            .await
+            .map(Data::Day),
+        View::Week => api::get(&format!("{path}/weeks/{date}"))
+            .await
+            .map(Data::Week),
+        View::History => api::get(&format!("{path}/history"))
+            .await
+            .map(Data::History),
+    }
+}
+
 #[component]
 fn GroupView(group: Group, on_leave: Callback<()>) -> impl IntoView {
     let app = use_app();
-    let weekly = RwSignal::new(false);
+    let view = RwSignal::new(View::Day);
     let date = RwSignal::new(today());
-    let day_data = RwSignal::new(None::<DayStandings>);
-    let week_data = RwSignal::new(None::<WeekStandings>);
+    let data = RwSignal::new(None::<Data>);
+    // Igralec, čigar poteze so odprte.
+    let opened = RwSignal::new(None::<String>);
     let id = StoredValue::new(group.id.clone());
     let last_member = group.members == 1;
     let inviting = RwSignal::new(false);
     let invited_group = StoredValue::new(group.clone());
 
-    Effect::new(move |_| {
-        let (weekly, date) = (weekly.get(), date.get());
-        day_data.set(None);
-        week_data.set(None);
-        let id = id.get_value();
+    let load = move |shown: View, day: NaiveDate| {
         spawn_local(async move {
+            let reply = fetch(id.get_value(), shown, day).await;
             // Med nalaganjem je lahko igralec že prešel na drug dan ali skupino.
-            let done = if weekly {
-                api::get::<WeekStandings>(&format!("/groups/{id}/weeks/{date}"))
-                    .await
-                    .map(|data| {
-                        week_data.try_set(Some(data));
-                    })
-            } else {
-                api::get::<DayStandings>(&format!("/groups/{id}/days/{date}"))
-                    .await
-                    .map(|data| {
-                        day_data.try_set(Some(data));
-                    })
-            };
-            if let Err(e) = done {
-                app.fail(e);
+            let current = (view.try_get_untracked(), date.try_get_untracked());
+            if current != (Some(shown), Some(day)) {
+                return;
+            }
+            match reply {
+                Ok(reply) => data.set(Some(reply)),
+                Err(e) => app.fail(e),
             }
         });
+    };
+    Effect::new(move |_| {
+        data.set(None);
+        opened.set(None);
+        load(view.get(), date.get());
+    });
+    let entry = Signal::derive(move || {
+        let opened = opened.get()?;
+        data.with(|data| match data {
+            Some(Data::Day(day)) => day.entries.iter().find(|e| e.player.id == opened).cloned(),
+            _ => None,
+        })
     });
 
-    let step = move || Days::new(if weekly.get() { 7 } else { 1 });
-    let next = move || Some(date.get() + step()).filter(|d| calendar_allows(*d, weekly.get()));
+    let weekly = move || view.get() == View::Week;
+    let step = move || Days::new(if weekly() { 7 } else { 1 });
+    let next = move || Some(date.get() + step()).filter(|d| calendar_allows(*d, weekly()));
     let label = move || {
         let date = date.get();
-        if weekly.get() {
+        if weekly() {
             let days = calendar::week_days(date);
             if days.contains(&today()) {
                 "ta teden".to_owned()
@@ -233,35 +267,65 @@ fn GroupView(group: Group, on_leave: Callback<()>) -> impl IntoView {
 
     view! {
         <div class="segments" role="group">
-            <button
-                aria-pressed=move || (!weekly.get()).to_string()
-                on:click=move |_| weekly.set(false)
-            >
-                "Dan"
-            </button>
-            <button aria-pressed=move || weekly.get().to_string() on:click=move |_| weekly.set(true)>
-                "Teden"
-            </button>
-        </div>
-        <div class="pager">
-            <button aria-label="Nazaj" on:click=move |_| date.set(date.get() - step())>
-                "‹"
-            </button>
-            <h2>{label}</h2>
-            <button
-                aria-label="Naprej"
-                disabled=move || next().is_none()
-                on:click=move |_| {
-                    if let Some(d) = next() {
-                        date.set(d.min(today()));
+            {[(View::Day, "Dan"), (View::Week, "Teden"), (View::History, "Zgodovina")]
+                .into_iter()
+                .map(|(option, label)| {
+                    view! {
+                        <button
+                            aria-pressed=move || (view.get() == option).to_string()
+                            on:click=move |_| view.set(option)
+                        >
+                            {label}
+                        </button>
                     }
-                }
-            >
-                "›"
-            </button>
+                })
+                .collect_view()}
         </div>
-        {move || day_data.get().map(|data| view! { <DayView data /> })}
-        {move || week_data.get().map(|data| view! { <WeekView data /> })}
+        <Show when=move || view.get() != View::History>
+            <div class="pager">
+                <button aria-label="Nazaj" on:click=move |_| date.set(date.get() - step())>
+                    "‹"
+                </button>
+                <h2>{label}</h2>
+                <button
+                    aria-label="Naprej"
+                    disabled=move || next().is_none()
+                    on:click=move |_| {
+                        if let Some(d) = next() {
+                            date.set(d.min(today()));
+                        }
+                    }
+                >
+                    "›"
+                </button>
+            </div>
+        </Show>
+        {move || {
+            data.get()
+                .map(|data| match data {
+                    Data::Day(data) => view! { <DayView data opened /> }.into_any(),
+                    Data::Week(data) => view! { <WeekView data /> }.into_any(),
+                    Data::History(data) => view! { <HistoryView data /> }.into_any(),
+                })
+        }}
+        {move || {
+            opened
+                .get()
+                .map(|player| {
+                    let date = date.get_untracked();
+                    view! {
+                        <MovesSheet
+                            path=format!(
+                                "/groups/{}/days/{date}/players/{player}",
+                                id.get_value(),
+                            )
+                            entry
+                            on_react=Callback::new(move |()| load(View::Day, date))
+                            on_close=Callback::new(move |()| opened.set(None))
+                        />
+                    }
+                })
+        }}
         <div class="card invite">
             <p>"Koda skupine (" {text::members(group.members)} ")"</p>
             <p class="code">{group.invite_code.clone()}</p>
@@ -317,8 +381,17 @@ fn describe(entry: &DayEntry, is_final: bool) -> String {
 }
 
 #[component]
-fn DayView(data: DayStandings) -> impl IntoView {
+fn DayView(data: DayStandings, opened: RwSignal<Option<String>>) -> impl IntoView {
     let is_final = data.is_final;
+    let visible = data.answer.is_some();
+    // Poskusi so znani vsem, poteze pa samo tistim, ki so dan že končali.
+    let has_moves =
+        move |entry: &DayEntry| entry.points.is_some() || is_final && entry.attempts > 0;
+    let hint = data.entries.iter().any(has_moves).then_some(if visible {
+        "Tapni igralca in poglej njegove poteze."
+    } else {
+        "Poteze drugih vidiš, ko končaš tudi ti."
+    });
     view! {
         <Winners winners=data.winners period="dan" />
         {data
@@ -329,21 +402,48 @@ fn DayView(data: DayStandings) -> impl IntoView {
                 .entries
                 .into_iter()
                 .map(|entry| {
+                    let first = entry.rank == Some(1) && entry.points != Some(0);
+                    let can_open = visible && has_moves(&entry);
+                    let status = describe(&entry, is_final);
+                    let name = entry.player.nickname;
+                    let points = u32::from(entry.points.unwrap_or_default());
+                    let label = format!(
+                        "{name}: {status}, {}. Pokaži poteze.",
+                        text::points(points),
+                    );
+                    let row = view! {
+                        <span class="rank">
+                            {entry.rank.map_or("–".to_owned(), |r| format!("{r}."))}
+                        </span>
+                        <span class="name">
+                            {name}
+                            <small>{status} <ReactionCounts reactions=entry.reactions /></small>
+                        </span>
+                        <span class="points">{entry.points}</span>
+                    };
+                    let id = entry.player.id;
                     view! {
-                        <li class:first=entry.rank == Some(1) && entry.points != Some(0)>
-                            <span class="rank">
-                                {entry.rank.map_or("–".to_owned(), |r| format!("{r}."))}
-                            </span>
-                            <span class="name">
-                                {entry.player.nickname.clone()}
-                                <small>{describe(&entry, is_final)}</small>
-                            </span>
-                            <span class="points">{entry.points}</span>
+                        <li class:first=first>
+                            {if can_open {
+                                view! {
+                                    <button
+                                        class="entry"
+                                        aria-label=label
+                                        on:click=move |_| opened.set(Some(id.clone()))
+                                    >
+                                        {row}
+                                    </button>
+                                }
+                                    .into_any()
+                            } else {
+                                view! { <div class="entry">{row}</div> }.into_any()
+                            }}
                         </li>
                     }
                 })
                 .collect_view()}
         </ol>
+        {hint.map(|hint| view! { <p class="hint">{hint}</p> })}
     }
 }
 

@@ -26,6 +26,11 @@ pub fn week_start(date: NaiveDate) -> NaiveDate {
     date - Days::new(date.weekday().num_days_from_monday().into())
 }
 
+/// Prvi dan meseca, v katerem je `date`.
+pub fn month_start(date: NaiveDate) -> NaiveDate {
+    date - Days::new(date.day0().into())
+}
+
 /// Vseh sedem dni tedna, v katerem je `date`.
 pub fn week_days(date: NaiveDate) -> [NaiveDate; 7] {
     let start = week_start(date);
@@ -66,6 +71,12 @@ mod tests {
         assert_eq!(week[0], day("2026-12-28"));
         assert_eq!(week[6], day("2027-01-03"));
         assert_eq!(week_start(day("2026-12-28")), day("2026-12-28"));
+    }
+
+    #[test]
+    fn month_starts_on_the_first() {
+        assert_eq!(month_start(day("2028-02-29")), day("2028-02-01"));
+        assert_eq!(month_start(day("2027-01-01")), day("2027-01-01"));
     }
 
     #[test]

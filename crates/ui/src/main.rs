@@ -4,7 +4,9 @@
 mod answer;
 mod api;
 mod groups;
+mod history;
 mod invites;
+mod moves;
 mod native;
 mod news;
 mod notifications;

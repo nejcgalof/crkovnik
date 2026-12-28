@@ -1,5 +1,12 @@
 # Kaj je novega
 
+## 0.11.0
+
+- Ko končaš, v skupini tapni prijatelja in poglej njegove poteze. Kdor še ugiba, jih ne vidi.
+- Na rezultat prijatelja se lahko odzoveš z 👏, 😂 ali 😱.
+- Zgodovina skupine: osvojeni dnevi, tedni in meseci, najdaljši niz, najboljši teden in
+  zmagovalci mesecev.
+
 ## 0.10.0
 
 - Račun odslej varuje geslo. Na novem telefonu se prijaviš z vzdevkom in geslom, kode za

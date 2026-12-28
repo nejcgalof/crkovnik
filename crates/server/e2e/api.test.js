@@ -333,6 +333,131 @@ test("skupina: dnevni in tedenski zmagovalci", async () => {
   assert.equal((await ok("GET", "/v1/groups", { as: ana }))[0].members, 2);
 });
 
+test("poteze in odzivi so skriti, dokler igralec ne konča", async () => {
+  const [eva, fran, gal] = [await register("Eva"), await register("Fran"), await register("Gal")];
+  const outsider = await register("Radovednež");
+  const monday = "2026-10-05";
+  const tuesday = "2026-10-06";
+  const group = await ok("POST", "/v1/groups", { as: eva, at: monday, body: { name: "Poteze" } });
+  const join = { body: { invite_code: group.invite_code } };
+  await ok("POST", "/v1/groups/join", { as: fran, at: monday, ...join });
+  await ok("POST", "/v1/groups/join", { as: gal, at: tuesday, ...join });
+
+  const path = (whose, date = monday) => `/v1/groups/${group.id}/days/${date}/players/${whose.id}`;
+  const moves = (as, whose, at = monday) => ["GET", path(whose), { as, at }];
+  const react = (as, whose, kind, at = monday) =>
+    ["PUT", `${path(whose)}/reaction`, { as, at, body: { kind } }];
+  const entry = async (as, whose, at = monday) =>
+    (await ok("GET", `/v1/groups/${group.id}/days/${monday}`, { as, at }))
+      .entries.find((e) => e.player.id === whose.id);
+
+  await play(eva, monday, 3);
+  await fails(409, "still_hidden", ...moves(fran, eva));
+  await fails(409, "still_hidden", ...react(fran, eva, "wow"));
+  await fails(404, "not_found", ...moves(outsider, eva));
+  await fails(409, "still_playing", ...moves(eva, fran));
+
+  // Fran začne, a ne konča: Eva njegovih poskusov še ne vidi, on njenih tudi ne.
+  const wrong = words(5).filter((w) => w !== answerOn(monday)).at(-1);
+  await ok("POST", "/v1/today/guesses", { as: fran, at: monday, body: { date: monday, word: wrong } });
+  await fails(409, "still_playing", ...moves(eva, fran));
+  await fails(409, "still_hidden", ...moves(fran, eva));
+  await ok("POST", "/v1/today/guesses", {
+    as: fran, at: monday, body: { date: monday, word: answerOn(monday) },
+  });
+
+  const seen = await ok(...moves(fran, eva));
+  assert.equal(seen.length, 3);
+  assert.equal(seen[2].word, answerOn(monday));
+  assert.ok(seen[2].marks.every((m) => m === "correct"));
+
+  await ok(...react(fran, eva, "wow"));
+  await ok(...react(fran, eva, "bravo"));
+  const { id, nickname } = fran;
+  assert.deepEqual((await entry(eva, eva)).reactions, [{ player: { id, nickname }, kind: "bravo" }]);
+  await ok(...react(fran, eva, null));
+  assert.deepEqual((await entry(eva, eva)).reactions, []);
+  await fails(422, "own_result", ...react(eva, eva, "bravo"));
+  const unknown = await fetch(`${BASE}${path(eva)}/reaction`, {
+    method: "PUT",
+    headers: { "content-type": "application/json", authorization: `Bearer ${fran.token}` },
+    body: JSON.stringify({ kind: "drugo" }),
+  });
+  assert.equal(unknown.status, 422);
+
+  // Naslednji dan sme včerajšnje poteze videti vsak član, tudi nov.
+  assert.equal((await ok(...moves(gal, eva, tuesday))).length, 3);
+  // Gal v ponedeljek še ni bil v skupini.
+  await fails(404, "not_found", ...moves(eva, gal, tuesday));
+  await ok(...react(gal, eva, "funny", tuesday));
+  await play(gal, tuesday, 2);
+  assert.equal((await entry(gal, eva, tuesday)).reactions.length, 1);
+});
+
+test("odzivi ostanejo skriti tudi na lestvici", async () => {
+  const [ela, filip, greta] = [
+    await register("Ela"), await register("Filip"), await register("Greta"),
+  ];
+  const date = "2026-10-12";
+  const group = await ok("POST", "/v1/groups", { as: ela, at: date, body: { name: "Skrito" } });
+  for (const as of [filip, greta]) {
+    await ok("POST", "/v1/groups/join", { as, at: date, body: { invite_code: group.invite_code } });
+  }
+  await play(ela, date, 4);
+  await play(filip, date, 4);
+  const day = `/v1/groups/${group.id}/days/${date}`;
+  await ok("PUT", `${day}/players/${ela.id}/reaction`, { as: filip, at: date, body: { kind: "wow" } });
+  const reactions = async (as) =>
+    (await ok("GET", day, { as, at: date })).entries.flatMap((e) => e.reactions).length;
+  assert.equal(await reactions(ela), 1);
+  assert.equal(await reactions(greta), 0);
+});
+
+test("zgodovina skupine: zmage, nizi, rekordni teden in meseci", async () => {
+  const [hana, igor] = [await register("Hana"), await register("Igor")];
+  const start = "2026-08-27"; // četrtek
+  const group = await ok("POST", "/v1/groups", { as: hana, at: start, body: { name: "Zgodovina" } });
+  const join = { body: { invite_code: group.invite_code } };
+  await ok("POST", "/v1/groups/join", { as: igor, at: start, ...join });
+  const history = (at) => ok("GET", `/v1/groups/${group.id}/history`, { as: hana, at });
+
+  const empty = await history(start);
+  assert.deepEqual([empty.best_week, empty.months], [null, []]);
+  assert.deepEqual(empty.members.map((m) => m.best_streak), [0, 0]);
+
+  // Avgust: Hana 6 + 6 točk, Igor 5. Niz se nadaljuje v september.
+  await play(hana, "2026-08-30", 1);
+  await play(igor, "2026-08-30", 2);
+  await play(hana, "2026-08-31", 1);
+  const during = await history("2026-08-31");
+  assert.deepEqual(during.months.map((m) => [m.month, m.is_final, m.points, m.players[0].nickname]), [
+    ["2026-08-01", false, 12, "Hana"],
+  ]);
+  // September: Igor 6 + 6, Hana 6 in neuganjena beseda, ki prekine niz.
+  await play(hana, "2026-09-01", 1);
+  await play(igor, "2026-09-01", 1);
+  await play(hana, "2026-09-02", 7);
+  // Avgust se zapiše ob prvem ogledu v septembru, sicer pa ponoči.
+  assert.equal((await history("2026-09-02")).months[1].is_final, true);
+  await play(igor, "2026-09-03", 1);
+
+  const h = await history("2026-10-01");
+  assert.deepEqual(
+    h.months.map((m) => [m.month, m.is_final, m.points, m.players.map((p) => p.nickname)]),
+    [["2026-09-01", true, 12, ["Igor"]], ["2026-08-01", true, 12, ["Hana"]]],
+  );
+  // V tednu od 31. 8. imata oba 12 točk, zato si rekord delita.
+  assert.deepEqual(
+    [h.best_week.week_start, h.best_week.points, h.best_week.players.map((p) => p.nickname)],
+    ["2026-08-31", 12, ["Hana", "Igor"]],
+  );
+  assert.deepEqual(
+    h.members.map((m) => [m.player.nickname, m.months_won, m.best_streak]),
+    [["Hana", 1, 3], ["Igor", 1, 1]],
+  );
+  assert.deepEqual((await history("2026-10-01")).members, h.members, "ogled ne podvoji zmag");
+});
+
 test("vzdevek ima lahko samo en igralec", async () => {
   const zan = await register("Žan Č");
   for (const nickname of ["Žan Č", "zan c", " ŽAN  č "]) {

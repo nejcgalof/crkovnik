@@ -154,6 +154,59 @@ pub struct DayEntry {
     pub points: Option<u8>,
     /// Mesto ima samo igralec, ki je končal.
     pub rank: Option<u32>,
+    /// Prazno, dokler igralec, ki sprašuje, ne sme videti potez.
+    pub reactions: Vec<Reaction>,
+}
+
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(rename_all = "snake_case")]
+pub enum ReactionKind {
+    Bravo,
+    Funny,
+    Wow,
+}
+
+impl ReactionKind {
+    pub const ALL: [Self; 3] = [Self::Bravo, Self::Funny, Self::Wow];
+
+    /// Oznaka v bazi, enaka kot v sporočilih.
+    pub fn id(self) -> &'static str {
+        match self {
+            Self::Bravo => "bravo",
+            Self::Funny => "funny",
+            Self::Wow => "wow",
+        }
+    }
+
+    pub fn emoji(self) -> &'static str {
+        match self {
+            Self::Bravo => "👏",
+            Self::Funny => "😂",
+            Self::Wow => "😱",
+        }
+    }
+
+    /// Za bralnik zaslona.
+    pub fn name(self) -> &'static str {
+        match self {
+            Self::Bravo => "Bravo",
+            Self::Funny => "Smešno",
+            Self::Wow => "Neverjetno",
+        }
+    }
+}
+
+/// Kdo se je odzval in kako.
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
+pub struct Reaction {
+    pub player: Player,
+    pub kind: ReactionKind,
+}
+
+/// `None` odziv odstrani.
+#[derive(Clone, Debug, Serialize, Deserialize)]
+pub struct ReactRequest {
+    pub kind: Option<ReactionKind>,
 }
 
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
@@ -161,6 +214,7 @@ pub struct DayStandings {
     pub date: NaiveDate,
     /// Dan je mimo in rezultat se ne more več spremeniti.
     pub is_final: bool,
+    /// Kdor vidi rešitev, sme videti tudi poteze drugih.
     pub answer: Option<String>,
     pub entries: Vec<DayEntry>,
     /// Izenačeni si zmago delijo; prazno, dokler dan ni končan.
@@ -199,4 +253,52 @@ pub struct WeekStandings {
     pub is_final: bool,
     pub entries: Vec<WeekEntry>,
     pub winners: Vec<Player>,
+}
+
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
+pub struct HistoryEntry {
+    pub player: Player,
+    pub days_won: u32,
+    pub weeks_won: u32,
+    pub months_won: u32,
+    /// Največ zaporednih dni z uganjeno besedo, odkar je igralec v skupini.
+    pub best_streak: u32,
+}
+
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
+pub struct BestWeek {
+    pub week_start: NaiveDate,
+    pub points: u32,
+    pub players: Vec<Player>,
+}
+
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
+pub struct MonthResult {
+    /// Prvi dan meseca.
+    pub month: NaiveDate,
+    /// Dokler mesec traja, so `players` samo vodilni.
+    pub is_final: bool,
+    pub points: u32,
+    pub players: Vec<Player>,
+}
+
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
+pub struct GroupHistory {
+    pub members: Vec<HistoryEntry>,
+    pub best_week: Option<BestWeek>,
+    /// Od najnovejšega; meseci brez točk manjkajo.
+    pub months: Vec<MonthResult>,
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn reaction_ids_match_messages() {
+        for kind in ReactionKind::ALL {
+            let json = format!("\"{}\"", kind.id());
+            assert_eq!(serde_json::to_string(&kind).unwrap(), json);
+        }
+    }
 }

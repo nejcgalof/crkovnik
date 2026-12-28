@@ -28,6 +28,20 @@ fn mark_label(mark: Mark) -> &'static str {
     }
 }
 
+/// Razkrita črka; `index` določa zamik pri obračanju.
+pub fn marked_tile(letter: char, mark: Mark, index: usize) -> impl IntoView {
+    view! {
+        <span
+            class=format!("tile {}", mark_class(mark))
+            style=format!("--i:{index}")
+            role="img"
+            aria-label=format!("{letter}, {}", mark_label(mark))
+        >
+            {letter}
+        </span>
+    }
+}
+
 /// Najboljša doslej znana oznaka vsake črke.
 fn known_marks(game: &Game) -> HashMap<char, Mark> {
     let strength = |mark: &Mark| match mark {
@@ -149,17 +163,7 @@ pub fn Play() -> impl IntoView {
                 Some(guess) => {
                     let letter = guess.word.chars().nth(i).unwrap_or(' ');
                     let mark = guess.marks[i];
-                    view! {
-                        <span
-                            class=format!("tile {}", mark_class(mark))
-                            style=format!("--i:{i}")
-                            role="img"
-                            aria-label=format!("{letter}, {}", mark_label(mark))
-                        >
-                            {letter}
-                        </span>
-                    }
-                    .into_any()
+                    marked_tile(letter, mark, i).into_any()
                 }
                 None if is_draft => {
                     let letter = move || draft.with(|d| d.chars().nth(i));

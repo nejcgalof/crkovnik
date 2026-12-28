@@ -7,7 +7,9 @@ mod dictionary;
 mod error;
 mod games;
 mod groups;
+mod history;
 mod invites;
+mod moves;
 mod players;
 mod standings;
 
@@ -69,6 +71,15 @@ fn router(env: Env) -> Router {
         .route("/v1/groups/join", post(groups::join))
         .route("/v1/groups/{id}/membership", delete(groups::leave))
         .route("/v1/groups/{id}/days/{date}", get(standings::day))
+        .route(
+            "/v1/groups/{id}/days/{date}/players/{player}",
+            get(moves::show),
+        )
+        .route(
+            "/v1/groups/{id}/days/{date}/players/{player}/reaction",
+            put(moves::react),
+        )
+        .route("/v1/groups/{id}/history", get(history::show))
         .route("/v1/groups/{id}/weeks/{date}", get(standings::week))
         .route("/v1/groups/{id}/invites", post(invites::invite))
         .route("/v1/inbox", get(invites::inbox))
