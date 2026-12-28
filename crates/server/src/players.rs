@@ -1,12 +1,13 @@
 use axum::{Json, extract::State, http::StatusCode};
 use crkovnik_core::{
-    api::{Credentials, NicknameRequest, Player, RecoverRequest},
+    api::{Credentials, LoginRequest, NicknameRequest, PasswordKey, Player, RegisterRequest, Salt},
     name,
 };
+use serde::Deserialize;
 
 use crate::{
     AppState,
-    auth::{Auth, hash, hex, normalize_code, random_bytes, random_code},
+    auth::{Auth, hash, hex, random_bytes},
     clock::utc_now,
     error::{ApiError, ApiResult},
 };
@@ -53,69 +54,155 @@ fn new_token() -> ApiResult<String> {
     Ok(hex(&random_bytes::<32>()?))
 }
 
+/// Po toliko zaporednih napačnih geslih se prijava za nekaj časa ustavi.
+const MAX_FAILURES: u32 = 5;
+const BLOCK_SECONDS: i64 = 15 * 60;
+
+fn check_password(password: &PasswordKey) -> ApiResult<()> {
+    let is_hex = |s: &str, length| s.len() == length && s.bytes().all(|b| b.is_ascii_hexdigit());
+    if is_hex(&password.salt, 32) && is_hex(&password.key, 64) {
+        Ok(())
+    } else {
+        Err(ApiError::invalid(
+            "invalid_password",
+            "Gesla ni bilo mogoče shraniti. Poskusi znova.",
+        ))
+    }
+}
+
 #[worker::send]
 pub async fn register(
     State(state): State<AppState>,
-    Json(body): Json<NicknameRequest>,
+    Json(body): Json<RegisterRequest>,
 ) -> ApiResult<(StatusCode, Json<Credentials>)> {
     let player = Player {
         id: hex(&random_bytes::<16>()?),
         nickname: clean_nickname(&body.nickname)?,
     };
+    check_password(&body.password)?;
     let token = new_token()?;
-    let code = random_code(16)?;
     state
         .db()?
         .prepare(
-            "INSERT INTO players (id, nickname, token_hash, recovery_hash, created_at,
-                                  name_key)
-             VALUES (?1, ?2, ?3, ?4, ?5, ?6)",
+            "INSERT INTO players (id, nickname, name_key, token_hash, password_salt,
+                                  password_hash, created_at)
+             VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7)",
         )
         .bind(&[
             player.id.as_str().into(),
             player.nickname.as_str().into(),
-            hash(&token).into(),
-            hash(&code).into(),
-            utc_now().to_rfc3339().into(),
             name::key(&player.nickname).into(),
+            hash(&token).into(),
+            body.password.salt.into(),
+            hash(&body.password.key).into(),
+            utc_now().to_rfc3339().into(),
         ])?
         .run()
         .await
         .map_err(name_conflict)?;
-    let recovery_code = [&code[..4], &code[4..8], &code[8..12], &code[12..]].join("-");
-    Ok((
-        StatusCode::CREATED,
-        Json(Credentials {
-            player,
-            token,
-            recovery_code,
-        }),
-    ))
+    Ok((StatusCode::CREATED, Json(Credentials { player, token })))
 }
 
-/// Prenos računa na nov telefon. Stari telefon se s tem odjavi.
+/// Sol ni skrivnost, obstoj vzdevka pa pokaže že prijava novega igralca.
 #[worker::send]
-pub async fn recover(
+pub async fn salt(
     State(state): State<AppState>,
-    Json(body): Json<RecoverRequest>,
-) -> ApiResult<Json<Credentials>> {
-    let code = normalize_code(&body.recovery_code);
-    let token = new_token()?;
-    let player: Option<Player> = state
+    Json(body): Json<NicknameRequest>,
+) -> ApiResult<Json<Salt>> {
+    let salt: Option<Salt> = state
         .db()?
-        .prepare(
-            "UPDATE players SET token_hash = ?1 WHERE recovery_hash = ?2 RETURNING id, nickname",
-        )
-        .bind(&[hash(&token).into(), hash(&code).into()])?
+        .prepare("SELECT password_salt AS salt FROM players WHERE name_key = ?1")
+        .bind(&[name::key(&body.nickname).into()])?
         .first(None)
         .await?;
-    let player =
-        player.ok_or_else(|| ApiError::invalid("wrong_code", "Koda za obnovitev ni pravilna."))?;
+    salt.map(Json).ok_or_else(|| {
+        ApiError::invalid(
+            "unknown_player",
+            "Igralca s tem vzdevkom ni. Preveri zapis.",
+        )
+    })
+}
+
+#[derive(Deserialize)]
+struct LoginRow {
+    id: String,
+    nickname: String,
+    password_hash: String,
+}
+
+/// Prijava na novem telefonu. Stari telefon se s tem odjavi.
+#[worker::send]
+pub async fn login(
+    State(state): State<AppState>,
+    Json(body): Json<LoginRequest>,
+) -> ApiResult<Json<Credentials>> {
+    let db = state.db()?;
+    let now = utc_now().timestamp();
+    // Poskus se šteje, še preden je znano, ali je geslo pravo. Tako omejitve ni
+    // mogoče obiti z množico hkratnih zahtevkov.
+    let row: Option<LoginRow> = db
+        .prepare(
+            "UPDATE players
+             SET login_failures = (login_failures + 1) % ?2,
+                 login_blocked_until = CASE WHEN login_failures + 1 >= ?2 THEN ?4 ELSE 0 END
+             WHERE name_key = ?1 AND login_blocked_until <= ?3
+             RETURNING id, nickname, password_hash",
+        )
+        .bind(&[
+            name::key(&body.nickname).into(),
+            MAX_FAILURES.into(),
+            (now as f64).into(),
+            ((now + BLOCK_SECONDS) as f64).into(),
+        ])?
+        .first(None)
+        .await?;
+    // Neznan vzdevek ustavi že poizvedba po soli.
+    let row = row.ok_or_else(|| {
+        ApiError::Rejected(
+            StatusCode::TOO_MANY_REQUESTS,
+            "too_many_attempts",
+            "Preveč napačnih poskusov. Poskusi znova čez 15 minut.".to_owned(),
+        )
+    })?;
+    if row.password_hash != hash(&body.key) {
+        return Err(ApiError::invalid("wrong_password", "Geslo ni pravo."));
+    }
+    let token = new_token()?;
+    db.prepare(
+        "UPDATE players SET token_hash = ?1, login_failures = 0, login_blocked_until = 0
+         WHERE id = ?2",
+    )
+    .bind(&[hash(&token).into(), row.id.as_str().into()])?
+    .run()
+    .await?;
     Ok(Json(Credentials {
-        player,
+        player: Player {
+            id: row.id,
+            nickname: row.nickname,
+        },
         token,
-        recovery_code: body.recovery_code,
     }))
+}
+
+/// Starega gesla ne zahteva: kdor ga pozabi, a je še prijavljen, ga tu zamenja.
+#[worker::send]
+pub async fn change_password(
+    State(state): State<AppState>,
+    Auth(player): Auth,
+    Json(body): Json<PasswordKey>,
+) -> ApiResult<StatusCode> {
+    check_password(&body)?;
+    state
+        .db()?
+        .prepare(
+            "UPDATE players SET password_salt = ?1, password_hash = ?2, login_failures = 0,
+                    login_blocked_until = 0
+             WHERE id = ?3",
+        )
+        .bind(&[body.salt.into(), hash(&body.key).into(), player.id.into()])?
+        .run()
+        .await?;
+    Ok(StatusCode::NO_CONTENT)
 }
 
 pub async fn me(Auth(player): Auth) -> Json<Player> {

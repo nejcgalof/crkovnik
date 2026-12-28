@@ -71,9 +71,12 @@ async function fails(status, code, ...args) {
   assert.ok(r.body.message.length > 5);
 }
 
-const register = async (nickname) => {
-  const c = await ok("POST", "/v1/players", { body: { nickname } });
-  return { ...c.player, token: c.token, recovery: c.recovery_code };
+/** Telefon pošlje sol in ključ; za strežnik je vseeno, kako sta nastala. */
+const secret = (digit) => ({ salt: digit.repeat(32), key: digit.repeat(64) });
+
+const register = async (nickname, password = secret("a")) => {
+  const c = await ok("POST", "/v1/players", { body: { nickname, password } });
+  return { ...c.player, token: c.token };
 };
 
 /** Rešitev prebere neposredno iz lokalne baze; prek API-ja je ni mogoče dobiti. */
@@ -107,8 +110,15 @@ async function play(as, date, attempts) {
   return game;
 }
 
-test("prijava, preimenovanje, obnovitev in izbris računa", async () => {
-  await fails(422, "invalid_name", "POST", "/v1/players", { body: { nickname: " a " } });
+test("prijava, preimenovanje, geslo in izbris računa", async () => {
+  await fails(422, "invalid_name", "POST", "/v1/players", {
+    body: { nickname: " a ", password: secret("a") },
+  });
+  for (const password of [{ salt: "", key: "" }, { salt: "z".repeat(32), key: "z".repeat(64) }]) {
+    await fails(422, "invalid_password", "POST", "/v1/players", {
+      body: { nickname: "Brez gesla", password },
+    });
+  }
   await fails(401, "unauthorized", "GET", "/v1/me");
   await fails(401, "unauthorized", "GET", "/v1/me", { as: { token: "neveljaven" } });
 
@@ -117,17 +127,53 @@ test("prijava, preimenovanje, obnovitev in izbris računa", async () => {
   await ok("PATCH", "/v1/me", { as: p, body: { nickname: "Špela" } });
   assert.equal((await ok("GET", "/v1/me", { as: p })).nickname, "Špela");
 
-  await fails(422, "wrong_code", "POST", "/v1/players/recover", {
-    body: { recovery_code: "AAAA-AAAA-AAAA-AAAA" },
-  });
-  const restored = await ok("POST", "/v1/players/recover", {
-    body: { recovery_code: p.recovery.toLowerCase().replaceAll("-", " ") },
-  });
-  assert.equal(restored.player.id, p.id);
+  // Prijava na novem telefonu odjavi starega.
+  const login = (digit, nickname = "spela") =>
+    ["POST", "/v1/login", { body: { nickname, key: secret(digit).key } }];
+  await fails(422, "unknown_player", "POST", "/v1/login/salt", { body: { nickname: "Nikogaršnji" } });
+  const { salt } = await ok("POST", "/v1/login/salt", { body: { nickname: "ŠPELA" } });
+  assert.equal(salt, secret("a").salt);
+  await fails(422, "wrong_password", ...login("b"));
+  await ok("GET", "/v1/me", { as: p });
+  const phone = await ok(...login("a"));
+  assert.equal(phone.player.id, p.id);
   await fails(401, "unauthorized", "GET", "/v1/me", { as: p });
 
-  await ok("DELETE", "/v1/me", { as: restored });
-  await fails(401, "unauthorized", "GET", "/v1/me", { as: restored });
+  await ok("PUT", "/v1/me/password", { as: phone, body: secret("c") });
+  await ok("GET", "/v1/me", { as: phone });
+  await fails(422, "wrong_password", ...login("a"));
+  const changed = await ok(...login("c"));
+
+  await ok("DELETE", "/v1/me", { as: changed });
+  await fails(401, "unauthorized", "GET", "/v1/me", { as: changed });
+});
+
+test("po petih napačnih geslih se prijava ustavi", async () => {
+  const p = await register("Tarča");
+  const login = (digit) => call("POST", "/v1/login", {
+    body: { nickname: "Tarča", key: secret(digit).key },
+  });
+  // Uspešna prijava štetje začne znova.
+  for (let i = 0; i < 4; i++) assert.equal((await login("b")).status, 422);
+  const phone = (await login("a")).body;
+  assert.equal(phone.player.id, p.id);
+
+  // Tudi hkratni poskusi ne smejo prek omejitve.
+  const replies = await Promise.all(Array.from({ length: 12 }, () => login("b")));
+  assert.equal(replies.filter((r) => r.status === 422).length, 5);
+  assert.equal(replies.filter((r) => r.status === 429).length, 7);
+  assert.equal((await login("a")).body.code, "too_many_attempts");
+  // Prijavljenega telefona to ne moti; novo geslo zaporo odpravi.
+  await ok("PUT", "/v1/me/password", { as: phone, body: secret("c") });
+  assert.equal((await login("c")).status, 200);
+});
+
+test("aplikacija sme klicati vse metode", async () => {
+  const r = await fetch(`${BASE}/v1/me/password`, {
+    method: "OPTIONS",
+    headers: { origin: "http://tauri.localhost", "access-control-request-method": "PUT" },
+  });
+  assert.match(r.headers.get("access-control-allow-methods"), /PUT/);
 });
 
 test("vsi dobijo isto besedo, napačni vnosi ne porabijo poskusa", async () => {
@@ -290,16 +336,16 @@ test("skupina: dnevni in tedenski zmagovalci", async () => {
 test("vzdevek ima lahko samo en igralec", async () => {
   const zan = await register("Žan Č");
   for (const nickname of ["Žan Č", "zan c", " ŽAN  č "]) {
-    await fails(409, "name_taken", "POST", "/v1/players", { body: { nickname } });
+    await fails(409, "name_taken", "POST", "/v1/players", { body: { nickname, password: secret("a") } });
   }
-  await fails(422, "invalid_name", "POST", "/v1/players", { body: { nickname: "Žan🙂" } });
+  await fails(422, "invalid_name", "POST", "/v1/players", { body: { nickname: "Žan🙂", password: secret("a") } });
   const other = await register("Žan 2");
   await fails(409, "name_taken", "PATCH", "/v1/me", { as: other, body: { nickname: "Zan C" } });
   // Lastnik sme spremeniti zapis svojega vzdevka, sproščeno ime pa dobi drug.
   await ok("PATCH", "/v1/me", { as: zan, body: { nickname: "ZAN Č" } });
   await ok("PATCH", "/v1/me", { as: zan, body: { nickname: "Žanko" } });
   await ok("PATCH", "/v1/me", { as: other, body: { nickname: "Žan Č" } });
-  assert.deepEqual(await ok("GET", "/v1/inbox", { as: zan }), { name_taken: false, invites: [] });
+  assert.deepEqual(await ok("GET", "/v1/inbox", { as: zan }), { invites: [] });
 });
 
 test("vabilo po vzdevku: pošlji, zavrni, sprejmi", async () => {

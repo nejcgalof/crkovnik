@@ -1,10 +1,7 @@
 //! Vabila v skupine: prejeta po vzdevku, odprta s povezavo in poslana drugim.
 
 use crkovnik_core::{
-    api::{
-        Group, GroupPreview, Inbox, Invite, InviteRequest, JoinGroupRequest, NicknameRequest,
-        Player,
-    },
+    api::{Group, GroupPreview, Inbox, Invite, InviteRequest, JoinGroupRequest},
     text,
 };
 use leptos::{ev::SubmitEvent, prelude::*, task::spawn_local};
@@ -81,9 +78,6 @@ pub fn InviteSheets() -> impl IntoView {
             return None;
         }
         let inbox = app.inbox.get().unwrap_or_default();
-        if inbox.name_taken {
-            return Some(view! { <NewName /> }.into_any());
-        }
         if let Some(code) = app.link.get() {
             return Some(view! { <JoinByLink code /> }.into_any());
         }
@@ -109,41 +103,6 @@ pub fn InviteSheets() -> impl IntoView {
             }
             .into_any(),
         )
-    }
-}
-
-/// Dva igralca z enakim vzdevkom sta mogoča samo iz časa pred verzijo 0.9.0.
-#[component]
-fn NewName() -> impl IntoView {
-    let app = use_app();
-    let nickname = RwSignal::new(String::new());
-    let submit = move |event: SubmitEvent| {
-        event.prevent_default();
-        let request = NicknameRequest {
-            nickname: nickname.get_untracked(),
-        };
-        spawn_local(async move {
-            match api::patch::<Player>("/me", &request).await {
-                Ok(player) => app.renamed(player),
-                Err(e) => app.fail(e),
-            }
-        });
-    };
-    view! {
-        <div class="overlay">
-            <section class="sheet" role="dialog" aria-labelledby="name-title">
-                <h2 id="name-title">"Izberi nov vzdevek"</h2>
-                <p>
-                    "Vsak vzdevek ima odslej samo en igralec, da se lahko vabite po imenu. Tvojega že uporablja starejši račun. Rezultati in skupine ostanejo."
-                </p>
-                <form on:submit=submit>
-                    <label>
-                        "Vzdevek" <input bind:value=nickname maxlength="20" autocomplete="off" />
-                    </label>
-                    <button class="primary">"Shrani vzdevek"</button>
-                </form>
-            </section>
-        </div>
     }
 }
 

@@ -7,7 +7,7 @@ use crkovnik_core::{
 };
 use leptos::{prelude::*, task::spawn_local};
 
-use crate::{App, api, native, welcome::copy};
+use crate::{App, api, native};
 
 /// Osebno sporočilo o današnji igri. Stavki se izogibajo oblikam, ki bi
 /// razkrile ali zgrešile spol igralca.
@@ -89,10 +89,25 @@ pub fn share_group(app: App, group: &Group) {
 
 async fn send(app: App, message: String) {
     if !native::is_app() {
-        copy(app, message, "Besedilo je kopirano.");
+        copy(app, message);
     } else if native::share_text(&message).await.is_err() {
         app.say("Deljenje ni uspelo.");
     }
+}
+
+/// Namesto deljenja, kjer ga ni: besedilo gre v odložišče.
+fn copy(app: App, text: String) {
+    spawn_local(async move {
+        let copied = wasm_bindgen_futures::JsFuture::from(
+            window().navigator().clipboard().write_text(&text),
+        )
+        .await;
+        app.say(if copied.is_ok() {
+            "Besedilo je kopirano."
+        } else {
+            "Kopiranje ni uspelo."
+        });
+    });
 }
 
 #[cfg(test)]

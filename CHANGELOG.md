@@ -1,5 +1,12 @@
 # Kaj je novega
 
+## 0.10.0
+
+- Račun odslej varuje geslo. Na novem telefonu se prijaviš z vzdevkom in geslom, kode za
+  obnovitev ni več.
+- Geslo lahko kadarkoli zamenjaš v nastavitvah.
+- Vsi začnemo znova: dosedanji poskusni računi in skupine so izbrisani.
+
 ## 0.9.1
 
 - Jutranje obvestilo o zmagovalcih je zanesljivejše: če ob 8.00 ne pride, ga telefon

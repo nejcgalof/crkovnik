@@ -89,6 +89,13 @@ Vzdevek je enoličen ne glede na velike črke in strešice (`crates/core/src/nam
 Povezavo `/s/{koda}` odpre aplikacija, če Android potrdi `/.well-known/assetlinks.json`;
 v njem je odtis ključa, s katerim je podpisan APK. Brez aplikacije se odpre stran za prenos.
 
+## Račun
+
+Igralec ima vzdevek in geslo. Geslo zgosti že telefon (Argon2id, `crates/ui/src/password.rs`),
+ker brezplačni strežnik za to nima dovolj procesorskega časa; strežnik hrani samo SHA-256
+dobljenega ključa. Po petih napačnih poskusih se prijava ustavi za 15 minut. Kdor geslo
+pozabi, a je še prijavljen, ga zamenja v nastavitvah; druge poti nazaj v račun ni.
+
 ## API
 
 Vse poti razen prijave potrebujejo glavo `Authorization: Bearer <žeton>`. Oblike
@@ -97,8 +104,9 @@ sporočil so v `crates/core/src/api.rs`. Napaka ima vedno obliko
 
 | Pot | Namen |
 |---|---|
-| `POST /v1/players` | nov igralec; vrne žeton in kodo za obnovitev |
-| `POST /v1/players/recover` | prenos računa na nov telefon |
+| `POST /v1/players` | nov igralec z geslom; vrne žeton |
+| `POST /v1/login/salt`, `POST /v1/login` | prijava na novem telefonu; starega odjavi |
+| `PUT /v1/me/password` | novo geslo |
 | `GET`, `PATCH`, `DELETE /v1/me` | igralec, novo ime, izbris računa |
 | `GET /v1/me/stats` | statistika igralca |
 | `GET /v1/today` | današnja igra |
@@ -107,7 +115,7 @@ sporočil so v `crates/core/src/api.rs`. Napaka ima vedno obliko
 | `POST /v1/groups/join` | pridružitev s kodo |
 | `DELETE /v1/groups/{id}/membership` | izstop |
 | `POST /v1/groups/{id}/invites` | vabilo igralcu po vzdevku |
-| `GET /v1/inbox` | prejeta vabila in ali je treba izbrati nov vzdevek |
+| `GET /v1/inbox` | prejeta vabila |
 | `POST /v1/invites/{skupina}/accept`, `DELETE /v1/invites/{skupina}` | sprejem, zavrnitev |
 | `GET /v1/invite-codes/{koda}` | ime skupine iz povezave |
 | `GET /v1/groups/{id}/days/{datum}` | dnevni rezultat in zmagovalec |

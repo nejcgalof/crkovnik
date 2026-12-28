@@ -1,7 +1,12 @@
 use crkovnik_core::api::{NicknameRequest, Player};
 use leptos::{ev::SubmitEvent, prelude::*, task::spawn_local};
 
-use crate::{VERSION, api, share::share_app, store, use_app, welcome::copy};
+use crate::{
+    VERSION, api,
+    password::{self, PasswordInput},
+    share::share_app,
+    store, use_app,
+};
 
 #[component]
 pub fn SettingsPage() -> impl IntoView {
@@ -12,7 +17,7 @@ pub fn SettingsPage() -> impl IntoView {
             .map(|s| s.nickname)
             .unwrap_or_default(),
     );
-    let code_shown = RwSignal::new(false);
+    let new_password = RwSignal::new(String::new());
 
     let rename = move |event: SubmitEvent| {
         event.prevent_default();
@@ -24,6 +29,22 @@ pub fn SettingsPage() -> impl IntoView {
                 Ok(player) => {
                     nickname.set(player.nickname.clone());
                     app.renamed(player);
+                }
+                Err(e) => app.fail(e),
+            }
+        });
+    };
+    let change_password = move |event: SubmitEvent| {
+        event.prevent_default();
+        let request = match password::create(&new_password.get_untracked()) {
+            Ok(request) => request,
+            Err(message) => return app.say(message),
+        };
+        spawn_local(async move {
+            match api::put("/me/password", &request).await {
+                Ok(()) => {
+                    new_password.try_set(String::new());
+                    app.say("Geslo je spremenjeno.");
                 }
                 Err(e) => app.fail(e),
             }
@@ -173,24 +194,18 @@ pub fn SettingsPage() -> impl IntoView {
             </p>
 
             <h2>"Račun"</h2>
-            <div class="card">
-                <p>"S kodo za obnovitev preneseš račun na nov telefon. Ne deli je z drugimi."</p>
-                <Show
-                    when=move || code_shown.get()
-                    fallback=move || {
-                        view! {
-                            <button on:click=move |_| code_shown.set(true)>"Pokaži kodo"</button>
-                        }
-                    }
-                >
-                    <p class="code">{store::recovery_code()}</p>
-                    <button on:click=move |_| copy(
-                        app,
-                        store::recovery_code().unwrap_or_default(),
-                        "Koda je kopirana.",
-                    )>"Kopiraj"</button>
-                </Show>
-            </div>
+            <form class="card" on:submit=change_password>
+                <label>
+                    "Novo geslo"
+                    <PasswordInput
+                        value=new_password
+                        autocomplete="new-password"
+                        placeholder=Some(format!("Vsaj {} znakov", password::MIN_LENGTH))
+                    />
+                </label>
+                <p class="hint">"Z vzdevkom in geslom se prijaviš na novem telefonu."</p>
+                <button>"Spremeni geslo"</button>
+            </form>
             <button class="link danger" on:click=remove>
                 "Izbriši račun"
             </button>

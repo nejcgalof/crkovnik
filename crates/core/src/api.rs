@@ -18,18 +18,36 @@ pub struct NicknameRequest {
     pub nickname: String,
 }
 
-/// Žeton in kodo za obnovitev strežnik izda samo enkrat, hrani pa le zgoščeni
-/// vrednosti.
+/// Geslo, zgoščeno že na telefonu: sol in ključ, oboje šestnajstiško.
+#[derive(Clone, Debug, Serialize, Deserialize)]
+pub struct PasswordKey {
+    pub salt: String,
+    pub key: String,
+}
+
+#[derive(Clone, Debug, Serialize, Deserialize)]
+pub struct RegisterRequest {
+    pub nickname: String,
+    pub password: PasswordKey,
+}
+
+/// Sol igralca, s katero telefon izračuna ključ za prijavo.
+#[derive(Clone, Debug, Serialize, Deserialize)]
+pub struct Salt {
+    pub salt: String,
+}
+
+#[derive(Clone, Debug, Serialize, Deserialize)]
+pub struct LoginRequest {
+    pub nickname: String,
+    pub key: String,
+}
+
+/// Žeton strežnik izda samo enkrat, hrani pa le zgoščeno vrednost.
 #[derive(Clone, Debug, Serialize, Deserialize)]
 pub struct Credentials {
     pub player: Player,
     pub token: String,
-    pub recovery_code: String,
-}
-
-#[derive(Clone, Debug, Serialize, Deserialize)]
-pub struct RecoverRequest {
-    pub recovery_code: String,
 }
 
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
@@ -117,8 +135,6 @@ pub struct Invite {
 
 #[derive(Clone, Debug, Default, PartialEq, Serialize, Deserialize)]
 pub struct Inbox {
-    /// Vzdevek ima že starejši račun, zato si mora igralec izbrati drugega.
-    pub name_taken: bool,
     pub invites: Vec<Invite>,
 }
 

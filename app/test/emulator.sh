@@ -5,7 +5,7 @@ set -euo pipefail
 PS4='+ $(date +%T) '
 apk=$1
 # Kar izpiše seed.js.
-read -r code link token group nickname <<< "$2"
+read -r link token group nickname <<< "$2"
 app=si.nejcgalof.crkovnik
 shots=${SHOTS:-shots}
 mkdir -p "$shots"
@@ -69,6 +69,8 @@ expect() {
   exit 1
 }
 
+expect_text() { screen | grep -q "$1"; }
+
 # Svež emulator je počasen in rad pokaže, da se sistemski zaganjalnik ne odziva.
 adb shell settings put global hide_error_dialogs 1
 sleep 30
@@ -79,14 +81,19 @@ adb install -r "$apk"
 adb shell pm grant $app android.permission.POST_NOTIFICATIONS
 adb logcat -c
 adb shell am start -W -n $app/.MainActivity
-tap "Račun že imam"
-tap android.widget.EditText
-adb shell input text "$code"
-sleep 1
-tap "Obnovi račun"
-sleep 3
+# Novo verzijo ponudi že pred prijavo.
+expect expect_text "Na voljo je nova verzija"
 shot 1-nova-verzija
 tap "Pozneje"
+tap "Račun že imam"
+tap android.widget.EditText
+adb shell input text "$nickname"
+adb shell input keyevent KEYCODE_TAB
+adb shell input text "geslo-123"
+sleep 1
+shot 1b-prijava
+tap "Prijavi se"
+sleep 3
 shot 2-vabilo
 tap "Sprejmi"
 sleep 2
@@ -128,7 +135,6 @@ sleep 1
 tap "Zapri"
 tap "Nastavitve"
 tap "Statistika"
-expect_text() { screen | grep -q "$1"; }
 expect expect_text "trenutni niz"
 shot 3b-statistika
 tap "Zapri"

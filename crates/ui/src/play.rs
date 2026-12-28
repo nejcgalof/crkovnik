@@ -116,10 +116,7 @@ pub fn Play() -> impl IntoView {
     };
 
     let overlay_open = move || {
-        app.news.get_untracked()
-            || app.rules.get_untracked()
-            || app.update_shown.get_untracked()
-            || app.new_code.with_untracked(Option::is_some)
+        app.news.get_untracked() || app.rules.get_untracked() || app.update_shown.get_untracked()
     };
     let keyboard = window_event_listener(ev::keydown, move |event| {
         if event.ctrl_key() || event.meta_key() || overlay_open() {

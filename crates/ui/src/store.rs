@@ -6,7 +6,6 @@ use serde::{Deserialize, Serialize};
 
 const SESSION: &str = "session";
 const SETTINGS: &str = "settings";
-const RECOVERY: &str = "recovery";
 const SEEN_VERSION: &str = "seen_version";
 const POSTPONED: &str = "postponed_update";
 
@@ -61,17 +60,8 @@ pub fn set_settings(settings: Settings) {
     save(SETTINGS, settings);
 }
 
-/// Koda ostane shranjena tudi po odjavi, da se igralec lahko vrne.
-pub fn recovery_code() -> Option<String> {
-    LocalStorage::get(RECOVERY).ok()
-}
-
-pub fn set_recovery_code(code: &str) {
-    save(RECOVERY, code);
-}
-
 pub fn clear() {
-    for key in [SESSION, SETTINGS, RECOVERY] {
+    for key in [SESSION, SETTINGS] {
         LocalStorage::delete(key);
     }
 }

@@ -8,6 +8,7 @@ mod invites;
 mod native;
 mod news;
 mod notifications;
+mod password;
 mod play;
 mod rules;
 mod settings;
@@ -60,8 +61,6 @@ pub struct App {
     pub stats: RwSignal<bool>,
     pub update: RwSignal<Option<update::Update>>,
     pub update_shown: RwSignal<bool>,
-    /// Koda, ki jo je treba pokazati takoj po prijavi.
-    pub new_code: RwSignal<Option<String>>,
     pub inbox: RwSignal<Option<Inbox>>,
     /// Vabila, ki jih je igralec do naslednjega zagona odložil.
     pub postponed: RwSignal<Vec<String>>,
@@ -86,7 +85,6 @@ impl App {
             stats: RwSignal::new(false),
             game: RwSignal::new(None),
             tab: RwSignal::new(Tab::Play),
-            new_code: RwSignal::new(None),
             inbox: RwSignal::new(None),
             postponed: RwSignal::new(Vec::new()),
             link: RwSignal::new(None),
@@ -123,7 +121,6 @@ impl App {
             nickname: credentials.player.nickname.clone(),
         };
         store::set_session(Some(&session));
-        store::set_recovery_code(&credentials.recovery_code);
         self.game.set(None);
         self.tab.set(Tab::Play);
         self.session.set(Some(session));
@@ -136,11 +133,6 @@ impl App {
             }
         });
         store::set_session(self.session.get_untracked().as_ref());
-        self.inbox.update(|inbox| {
-            if let Some(inbox) = inbox {
-                inbox.name_taken = false;
-            }
-        });
         self.say("Vzdevek je spremenjen.");
     }
 
@@ -151,17 +143,16 @@ impl App {
 
     /// Ali je odprto okno, ki ima prednost pred vabili.
     pub fn is_covered(self) -> bool {
-        self.news.get()
-            || self.rules.get()
-            || self.stats.get()
-            || self.update_shown.get()
-            || self.new_code.with(Option::is_some)
+        self.news.get() || self.rules.get() || self.stats.get() || self.update_shown.get()
     }
 
     /// Vse, kar je lahko novo ob odprtju aplikacije in ob vrnitvi vanjo.
     fn refresh(self) {
-        spawn_local(self.load_game());
         spawn_local(update::check(self));
+        if self.session.with_untracked(Option::is_none) {
+            return;
+        }
+        spawn_local(self.load_game());
         spawn_local(invites::load(self));
         spawn_local(invites::take_link(self));
     }
@@ -189,14 +180,13 @@ fn Root() -> impl IntoView {
 
     let signed_in = Memo::new(move |_| app.session.with(Option::is_some));
     Effect::new(move |_| {
-        if signed_in.get() {
-            app.refresh();
-        }
+        signed_in.track();
+        app.refresh();
     });
     // Ob vrnitvi v aplikacijo je lahko že nov dan ali pa je igralec igral drugje.
     let handle = window_event_listener(ev::visibilitychange, move |_| {
         let visible = document().visibility_state() == web_sys::VisibilityState::Visible;
-        if visible && signed_in.get_untracked() {
+        if visible {
             app.refresh();
         }
     });
@@ -279,9 +269,9 @@ fn Root() -> impl IntoView {
                 <stats::StatsSheet />
             </Show>
             <invites::InviteSheets />
-            <update::UpdateSheet />
-            <welcome::RecoveryCode />
         </Show>
+        // Tudi pred prijavo, ker stara verzija morda ne zna več do strežnika.
+        <update::UpdateSheet />
         <div class="toast" role="status" class:shown=move || app.toast.with(Option::is_some)>
             {move || app.toast.get().map(|(_, message)| message)}
         </div>

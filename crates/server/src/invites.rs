@@ -34,11 +34,6 @@ pub fn delete_accepted(db: &D1Database, player: &str) -> ApiResult<D1PreparedSta
         .bind(&[player.into()])?)
 }
 
-#[derive(Deserialize)]
-struct NameRow {
-    name_key: Option<String>,
-}
-
 /// Vse, kar igralca čaka ob odprtju aplikacije.
 #[worker::send]
 pub async fn inbox(State(state): State<AppState>, Auth(player): Auth) -> ApiResult<Json<Inbox>> {
@@ -51,19 +46,11 @@ pub async fn inbox(State(state): State<AppState>, Auth(player): Auth) -> ApiResu
              JOIN players p ON p.id = i.invited_by
              WHERE i.player_id = ?1 ORDER BY i.created_at",
         )
-        .bind(&[player.id.as_str().into()])?
+        .bind(&[player.id.into()])?
         .all()
         .await?
         .results()?;
-    let row: Option<NameRow> = db
-        .prepare("SELECT name_key FROM players WHERE id = ?1")
-        .bind(&[player.id.into()])?
-        .first(None)
-        .await?;
-    Ok(Json(Inbox {
-        name_taken: row.is_some_and(|r| r.name_key.is_none()),
-        invites,
-    }))
+    Ok(Json(Inbox { invites }))
 }
 
 #[derive(Deserialize)]

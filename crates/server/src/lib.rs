@@ -14,7 +14,7 @@ mod standings;
 use axum::{
     Router,
     http::{HeaderName, Method, header},
-    routing::{delete, get, post},
+    routing::{delete, get, post, put},
 };
 use tower_http::cors::{Any, CorsLayer};
 use tower_service::Service;
@@ -38,7 +38,13 @@ fn router(env: Env) -> Router {
     // dostop z vseh izvorov varen.
     let cors = CorsLayer::new()
         .allow_origin(Any)
-        .allow_methods([Method::GET, Method::POST, Method::PATCH, Method::DELETE])
+        .allow_methods([
+            Method::GET,
+            Method::POST,
+            Method::PUT,
+            Method::PATCH,
+            Method::DELETE,
+        ])
         .allow_headers([
             header::AUTHORIZATION,
             header::CONTENT_TYPE,
@@ -47,7 +53,9 @@ fn router(env: Env) -> Router {
     Router::new()
         .route("/v1/health", get(|| async { env!("CARGO_PKG_VERSION") }))
         .route("/v1/players", post(players::register))
-        .route("/v1/players/recover", post(players::recover))
+        .route("/v1/login/salt", post(players::salt))
+        .route("/v1/login", post(players::login))
+        .route("/v1/me/password", put(players::change_password))
         .route(
             "/v1/me",
             get(players::me)

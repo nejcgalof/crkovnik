@@ -1,7 +1,7 @@
 // Pripravi igralca, ki je bil včeraj v skupini z zmagovalko in je danes že
-// odigral, čaka pa ga vabilo v drugo skupino. Izpiše njegovo kodo za
-// obnovitev, kodo tretje skupine za povezavo ter žeton zmagovalke in njeno
-// četrto skupino za vabilo med preizkusom. Vzdevki so enolični, zato ponovni
+// odigral, čaka pa ga vabilo v drugo skupino. Izpiše kodo tretje
+// skupine za povezavo, žeton zmagovalke in njeno četrto skupino za vabilo med
+// preizkusom ter vzdevek igralca, ki ima geslo »geslo-123«. Vzdevki so enolični, zato ponovni
 // poskus poda pripono. Strežnik mora teči s TEST_CLOCK=1.
 const suffix = process.argv[2] ?? "";
 const base = "http://localhost:8787/v1";
@@ -21,8 +21,14 @@ async function call(method, path, body, token, at = yesterday) {
   if (!r.ok) throw new Error(`${method} ${path}: ${r.status} ${await r.text()}`);
   return r.status === 204 ? null : r.json();
 }
-const ana = await call("POST", "/players", { nickname: `Ana${suffix}` });
-const me = await call("POST", "/players", { nickname: `Preizkus${suffix}` });
+// Ključ gesla »geslo-123«; isti par preverja crates/ui/src/password.rs.
+const password = {
+  salt: "00112233445566778899aabbccddeeff",
+  key: "4e8d25aea63f1eb87656510c595b6d9a1b6def466e36c0caf215c11ec8803ec0",
+};
+const register = (nickname) => call("POST", "/players", { nickname: nickname + suffix, password });
+const ana = await register("Ana");
+const me = await register("Preizkus");
 const group = await call("POST", "/groups", { name: "Druzba" }, ana.token);
 await call("POST", "/groups/join", { invite_code: group.invite_code }, me.token);
 const { execFileSync } = await import("node:child_process");
@@ -41,4 +47,4 @@ const [waiting, linked, later] = await Promise.all(
   ["Sodelavci", "Plezalci", "Kolesarji"].map((name) => call("POST", "/groups", { name }, ana.token)),
 );
 await call("POST", `/groups/${waiting.id}/invites`, { nickname: me.player.nickname }, ana.token);
-console.log(me.recovery_code, linked.invite_code, ana.token, later.id, me.player.nickname);
+console.log(linked.invite_code, ana.token, later.id, me.player.nickname);

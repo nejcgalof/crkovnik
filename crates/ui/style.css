@@ -139,6 +139,14 @@ select {
   background: var(--bg);
   user-select: text;
 }
+.password {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 0.5rem;
+}
+.password input {
+  min-width: 0;
+}
 input::placeholder {
   color: var(--muted);
 }

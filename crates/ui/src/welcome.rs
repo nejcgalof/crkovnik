@@ -1,14 +1,40 @@
-use crkovnik_core::api::{Credentials, NicknameRequest, RecoverRequest};
+use crkovnik_core::api::{Credentials, LoginRequest, NicknameRequest, RegisterRequest, Salt};
+use gloo_timers::future::TimeoutFuture;
 use leptos::{ev::SubmitEvent, prelude::*, task::spawn_local};
 
-use crate::{api, store, use_app};
+use crate::{
+    api,
+    password::{self, PasswordInput},
+    use_app,
+};
+
+/// Napačen vnos, ki ga opazi že aplikacija.
+fn rejected(message: impl Into<String>) -> crkovnik_core::api::ErrorBody {
+    crkovnik_core::api::ErrorBody {
+        code: "invalid_input".to_owned(),
+        message: message.into(),
+    }
+}
+
+async fn register(nickname: String, password: &str) -> api::ApiResult<Credentials> {
+    let password = password::create(password).map_err(rejected)?;
+    api::post("/players", &RegisterRequest { nickname, password }).await
+}
+
+async fn log_in(nickname: String, password: &str) -> api::ApiResult<Credentials> {
+    let request = NicknameRequest { nickname };
+    let Salt { salt } = api::post("/login/salt", &request).await?;
+    let key = password::key(password, &salt).map_err(|e| rejected(e.to_string()))?;
+    let nickname = request.nickname;
+    api::post("/login", &LoginRequest { nickname, key }).await
+}
 
 #[component]
 pub fn Welcome() -> impl IntoView {
     let app = use_app();
     let returning = RwSignal::new(false);
     let nickname = RwSignal::new(String::new());
-    let code = RwSignal::new(store::recovery_code().unwrap_or_default());
+    let password = RwSignal::new(String::new());
     let busy = RwSignal::new(false);
 
     let submit = move |event: SubmitEvent| {
@@ -18,18 +44,23 @@ pub fn Welcome() -> impl IntoView {
         }
         busy.set(true);
         spawn_local(async move {
-            let reply: api::ApiResult<Credentials> = if returning.get_untracked() {
-                let recovery_code = code.get_untracked();
-                api::post("/players/recover", &RecoverRequest { recovery_code }).await
+            // Izračun ključa zaslon za hip ustavi, zato naj se prej osveži.
+            TimeoutFuture::new(30).await;
+            let is_new = !returning.get_untracked();
+            let name = nickname.get_untracked();
+            let password = password.get_untracked();
+            let reply = if is_new {
+                register(name, &password).await
             } else {
-                let nickname = nickname.get_untracked();
-                api::post("/players", &NicknameRequest { nickname }).await
+                log_in(name, &password).await
             };
             busy.set(false);
             match reply {
                 Ok(credentials) => {
-                    if !returning.get_untracked() {
-                        app.new_code.set(Some(credentials.recovery_code.clone()));
+                    if is_new {
+                        // Nov igralec najprej spozna pravila, novosti ga ne zanimajo.
+                        app.news.set(false);
+                        app.rules.set(true);
                     }
                     app.sign_in(&credentials);
                 }
@@ -48,90 +79,48 @@ pub fn Welcome() -> impl IntoView {
             </h1>
             <p class="lead">"Ena slovenska beseda na dan, za vso družbo ista."</p>
             <form on:submit=submit>
-                <Show
-                    when=move || returning.get()
-                    fallback=move || {
-                        view! {
-                            <label>
-                                "Vzdevek"
-                                <input
-                                    bind:value=nickname
-                                    maxlength="20"
-                                    autocomplete="off"
-                                    placeholder="Po njem te najdejo prijatelji"
-                                />
-                            </label>
+                <label>
+                    "Vzdevek"
+                    <input
+                        bind:value=nickname
+                        maxlength="20"
+                        autocomplete="username"
+                        autocapitalize="words"
+                        spellcheck="false"
+                        placeholder=move || {
+                            (!returning.get()).then_some("Po njem te najdejo prijatelji")
                         }
-                    }
-                >
-                    <label>
-                        "Koda za obnovitev"
-                        <input
-                            bind:value=code
-                            autocomplete="off"
-                            autocapitalize="characters"
-                            placeholder="XXXX-XXXX-XXXX-XXXX"
-                        />
-                    </label>
-                    <p class="hint">"Na prejšnjem telefonu te bo odjavilo."</p>
-                </Show>
+                    />
+                </label>
+                <label>
+                    "Geslo"
+                    <PasswordInput
+                        value=password
+                        autocomplete=Signal::derive(move || {
+                            if returning.get() { "current-password" } else { "new-password" }
+                        })
+                        placeholder=Signal::derive(move || {
+                            (!returning.get())
+                                .then(|| format!("Vsaj {} znakov", password::MIN_LENGTH))
+                        })
+                    />
+                </label>
+                <p class="hint">
+                    {move || {
+                        if returning.get() {
+                            "Na prejšnjem telefonu te bo odjavilo."
+                        } else {
+                            "Geslo potrebuješ, ko zamenjaš telefon. Zapomni si ga."
+                        }
+                    }}
+                </p>
                 <button class="primary" disabled=move || busy.get()>
-                    {move || if returning.get() { "Obnovi račun" } else { "Začni igrati" }}
+                    {move || if returning.get() { "Prijavi se" } else { "Začni igrati" }}
                 </button>
             </form>
             <button class="link" on:click=move |_| returning.update(|r| *r = !*r)>
-                {move || {
-                    if returning.get() { "Nov igralec" } else { "Račun že imam" }
-                }}
+                {move || if returning.get() { "Nov igralec" } else { "Račun že imam" }}
             </button>
         </main>
-    }
-}
-
-pub fn copy(app: crate::App, text: String, done: &'static str) {
-    spawn_local(async move {
-        let copied = wasm_bindgen_futures::JsFuture::from(
-            window().navigator().clipboard().write_text(&text),
-        )
-        .await;
-        app.say(if copied.is_ok() {
-            done
-        } else {
-            "Kopiranje ni uspelo. Kodo prepiši."
-        });
-    });
-}
-
-/// Po prijavi igralec dobi kodo, brez katere računa ne more prenesti.
-#[component]
-pub fn RecoveryCode() -> impl IntoView {
-    let app = use_app();
-    view! {
-        <Show when=move || app.new_code.with(Option::is_some)>
-            <div class="overlay">
-                <section class="sheet" role="dialog" aria-labelledby="code-title">
-                    <h2 id="code-title">"Shrani si kodo"</h2>
-                    <p>
-                        "S to kodo preneseš račun in rezultate na nov telefon. Najdeš jo tudi v nastavitvah."
-                    </p>
-                    <p class="code">{move || app.new_code.get()}</p>
-                    <button on:click=move |_| copy(
-                        app,
-                        app.new_code.get_untracked().unwrap_or_default(),
-                        "Koda je kopirana.",
-                    )>"Kopiraj"</button>
-                    <button
-                        class="primary"
-                        on:click=move |_| {
-                            app.new_code.set(None);
-                            // Nov igralec najprej spozna pravila.
-                            app.rules.set(true);
-                        }
-                    >
-                        "Koda je shranjena"
-                    </button>
-                </section>
-            </div>
-        </Show>
     }
 }
