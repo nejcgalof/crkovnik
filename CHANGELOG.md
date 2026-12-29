@@ -1,5 +1,10 @@
 # Kaj je novega
 
+## 1.0.0
+
+- Prva uradna verzija: Črkovnik je pripravljen za vso družbo.
+- Igra deluje enako kot v verziji 0.11.0, računi, skupine in rezultati ostanejo.
+
 ## 0.11.0
 
 - Ko končaš, v skupini tapni prijatelja in poglej njegove poteze. Kdor še ugiba, jih ne vidi.
