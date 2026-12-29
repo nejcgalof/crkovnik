@@ -30,7 +30,7 @@
         font-weight: 700; text-align: center; text-decoration: none;
       }
       .button:focus-visible { outline: 3px solid #f2b632; outline-offset: 2px; }
-      section { padding: 1.25rem; border-radius: 1rem; background: var(--card); }
+      section, details { padding: 1.25rem; border-radius: 1rem; background: var(--card); }
       ol, ul { padding-left: 1.25rem; }
       li { margin-top: 0.4rem; }
       p, footer { color: var(--muted); }
@@ -38,6 +38,13 @@
       section a { color: inherit; font-weight: 700; }
       section p { margin-top: 0.6rem; }
       strong { color: var(--ink); }
+      summary { font-size: 1.2rem; font-weight: 700; cursor: pointer; }
+      summary:focus-visible { outline: 3px solid #f2b632; outline-offset: 4px; }
+      h3 { margin-top: 1.25rem; font-size: 1.05rem; }
+      h3 small {
+        margin-left: 0.5rem; padding: 0.1rem 0.5rem; border-radius: 1rem;
+        background: var(--accent); color: #fff; font-weight: 600;
+      }
     </style>
   </head>
   <body>
@@ -95,10 +102,9 @@
         <li><strong>iPhone:</strong> igra za zdaj deluje samo na telefonih Android.</li>
       </ul>
     </section>
-    <section id="news" hidden>
-      <h2>Kaj je novega</h2>
-      <ul></ul>
-    </section>
+    <details id="versions" hidden>
+      <summary>Zgodovina verzij</summary>
+    </details>
     <footer>Avtor igre: Nejc Galof</footer>
     <script>
       const code = new URLSearchParams(location.search).get("skupina");
@@ -120,15 +126,24 @@
       get("CHANGELOG.md")
         .then((r) => r.text())
         .then((text) => {
-          const latest = text.split(/^## .*$/m)[1] ?? "";
-          const items = latest.replace(/\n +/g, " ").match(/^- .+$/gm) ?? [];
-          const news = document.getElementById("news");
-          for (const item of items) {
-            const li = document.createElement("li");
-            li.textContent = item.slice(2);
-            news.querySelector("ul").append(li);
-          }
-          news.hidden = items.length === 0;
+          const versions = document.getElementById("versions");
+          const add = (parent, tag, content) => {
+            const element = document.createElement(tag);
+            element.textContent = content;
+            parent.append(element);
+            return element;
+          };
+          // Za naslovom »## 1.2.3« so alineje, ki se lahko nadaljujejo v novi vrstici.
+          const releases = text.split(/^## /m).slice(1);
+          releases.forEach((release, i) => {
+            const title = add(versions, "h3", release.split("\n", 1)[0].trim());
+            if (i === 0) add(title, "small", "trenutna");
+            const list = add(versions, "ul", "");
+            for (const item of release.replace(/\n +/g, " ").match(/^- .+$/gm) ?? []) {
+              add(list, "li", item.slice(2));
+            }
+          });
+          versions.hidden = releases.length === 0;
         })
         .catch(() => {});
     </script>
