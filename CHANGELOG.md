@@ -5,6 +5,7 @@
 - Tipkovnica ima širše in poravnane tipke. Črka Ž je zdaj zgoraj, ob Š.
 - Polja za besedo se prilagodijo zaslonu, zato jih tipkovnica ne prekrije niti na
   majhnih telefonih.
+- Zaslon ostane pokončen, tudi če telefon obrneš.
 
 ## 1.0.0
 

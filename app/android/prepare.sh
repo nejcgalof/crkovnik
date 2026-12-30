@@ -15,4 +15,8 @@ grep -q WinnersReceiver gen/android/app/src/main/AndroidManifest.xml
 sed -i 's#^\( *\)</activity>#\1    <intent-filter android:autoVerify="true">\n\1        <action android:name="android.intent.action.VIEW" />\n\1        <category android:name="android.intent.category.DEFAULT" />\n\1        <category android:name="android.intent.category.BROWSABLE" />\n\1        <data android:scheme="https" android:host="crkovnik.crkovnik.workers.dev" android:pathPrefix="/s/" />\n\1    </intent-filter>\n&#' \
   gen/android/app/src/main/AndroidManifest.xml
 grep -q autoVerify gen/android/app/src/main/AndroidManifest.xml
+# Igra je samo pokončna; na ležečem telefonu za polja in tipkovnico ni prostora.
+sed -i 's#^\( *\)android:name="\.MainActivity"#&\n\1android:screenOrientation="portrait"#' \
+  gen/android/app/src/main/AndroidManifest.xml
+grep -q 'screenOrientation="portrait"' gen/android/app/src/main/AndroidManifest.xml
 cat android/dependencies.gradle.kts >> gen/android/app/build.gradle.kts

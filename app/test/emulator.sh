@@ -111,6 +111,19 @@ tap "Pridruži se"
 sleep 2
 shot 2-povezava
 tap "Igra"
+# Obrnjen telefon zaslona ne sme obrniti.
+adb shell settings put system accelerometer_rotation 0
+adb shell settings put system user_rotation 1
+sleep 3
+upright() {
+  local size
+  size=$(adb shell dumpsys window displays | grep -oE 'cur=[0-9]+x[0-9]+' | head -1)
+  echo "zaslon: $size"
+  size=${size#cur=}
+  [ -n "$size" ] && [ "${size%x*}" -lt "${size#*x}" ]
+}
+expect upright
+adb shell settings put system user_rotation 0
 shot 2-igra
 tap "Deli rezultat"
 sleep 2
