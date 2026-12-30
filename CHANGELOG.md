@@ -1,5 +1,11 @@
 # Kaj je novega
 
+## 1.0.1
+
+- Tipkovnica ima širše in poravnane tipke. Črka Ž je zdaj zgoraj, ob Š.
+- Polja za besedo se prilagodijo zaslonu, zato jih tipkovnica ne prekrije niti na
+  majhnih telefonih.
+
 ## 1.0.0
 
 - Prva uradna verzija: Črkovnik je pripravljen za vso družbo.

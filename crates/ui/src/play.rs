@@ -10,7 +10,8 @@ use leptos::{ev, prelude::*, task::spawn_local};
 
 use crate::{Tab, answer::Answer, api, is_finished, share, use_app};
 
-const KEYS: [&str; 3] = ["ertzuiopš", "asdfghjklčž", "cvbnm"];
+/// Zgornji vrsti imata po deset črk, da so tipke široke in poravnane.
+const KEYS: [&str; 3] = ["ertzuiopšž", "asdfghjklč", "cvbnm"];
 
 pub fn mark_class(mark: Mark) -> &'static str {
     match mark {

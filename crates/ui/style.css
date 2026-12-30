@@ -281,12 +281,28 @@ nav svg {
 }
 .board {
   --gap: 0.35rem;
-  --tile: min(3.7rem, calc((100vw - 2rem - (var(--n) - 1) * 0.35rem) / var(--n)), 7.6vh);
   flex: 1;
+  min-height: 0;
+  container-type: size;
   display: grid;
   align-content: center;
   justify-content: center;
   gap: var(--gap);
+}
+/* Polja se prilagodijo prostoru nad tipkovnico, zato jih ta nikoli ne prekrije. */
+.board .row {
+  --tile: min(
+    3.7rem,
+    calc((100cqw - 1rem - (var(--n) - 1) * var(--gap)) / var(--n)),
+    calc((100cqh - 5 * var(--gap)) / 6)
+  );
+}
+/* Po koncu igre tipkovnice ni in zaslon se lahko pomika. */
+.finished .board {
+  container-type: normal;
+}
+.finished .board .row {
+  --tile: min(3.7rem, calc((100vw - 2rem - (var(--n) - 1) * var(--gap)) / var(--n)), 7.6vh);
 }
 .row {
   display: grid;
@@ -327,18 +343,18 @@ nav svg {
   color: #fff;
 }
 
+/* Deset tipk v vrsti; vsaka zavzame dva od dvajsetih stolpcev. */
 .keyboard {
   display: grid;
   gap: 0.4rem;
 }
 .keyboard > div {
-  display: flex;
-  justify-content: center;
+  display: grid;
+  grid-template-columns: repeat(20, minmax(0, 1fr));
   gap: 0.25rem;
 }
 .key {
-  flex: 1 1 0;
-  max-width: 2.7rem;
+  grid-column: span 2;
   min-width: 0;
   min-height: min(3.4rem, 7.2vh);
   padding: 0;
@@ -347,8 +363,7 @@ nav svg {
   text-transform: uppercase;
 }
 .key.wide {
-  flex: 1.7 1 0;
-  max-width: 6rem;
+  grid-column: span 5;
   font-size: 1rem;
   text-transform: none;
 }
