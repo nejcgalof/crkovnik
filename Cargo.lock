@@ -347,7 +347,7 @@ dependencies = [
 
 [[package]]
 name = "crkovnik-core"
-version = "1.0.1"
+version = "1.0.2"
 dependencies = [
  "chrono",
  "chrono-tz",
@@ -357,7 +357,7 @@ dependencies = [
 
 [[package]]
 name = "crkovnik-server"
-version = "1.0.1"
+version = "1.0.2"
 dependencies = [
  "axum",
  "chrono",
@@ -372,7 +372,7 @@ dependencies = [
 
 [[package]]
 name = "crkovnik-ui"
-version = "1.0.1"
+version = "1.0.2"
 dependencies = [
  "argon2",
  "chrono",
@@ -385,6 +385,7 @@ dependencies = [
  "leptos",
  "serde",
  "serde-wasm-bindgen",
+ "serde_json",
  "wasm-bindgen",
  "wasm-bindgen-futures",
  "web-sys",

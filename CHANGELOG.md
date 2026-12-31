@@ -1,5 +1,9 @@
 # Kaj je novega
 
+## 1.0.2
+
+- V nastavitvah lahko izbereš razporeditev tipk: QWERTZ ali po abecedi.
+
 ## 1.0.1
 
 - Tipkovnica ima širše in poravnane tipke. Črka Ž je zdaj zgoraj, ob Š.

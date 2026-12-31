@@ -5,7 +5,8 @@ use crate::{
     VERSION, api,
     password::{self, PasswordInput},
     share::share_app,
-    store, use_app,
+    store::{self, KeyboardLayout},
+    use_app,
 };
 
 #[component]
@@ -54,6 +55,10 @@ pub fn SettingsPage() -> impl IntoView {
         app.settings.update(|s| update(s, value));
         store::set_settings(app.settings.get_untracked());
     };
+    let choose = move |layout: KeyboardLayout| {
+        app.settings.update(|s| s.keyboard = layout);
+        store::set_settings(app.settings.get_untracked());
+    };
     let remove = move |_| {
         let sure = window()
             .confirm_with_message(
@@ -93,6 +98,43 @@ pub fn SettingsPage() -> impl IntoView {
             <button class="card line" on:click=move |_| app.stats.set(true)>
                 "Statistika"
             </button>
+
+            <h2>"Tipkovnica"</h2>
+            <div class="card">
+                <div class="segments two" role="group" aria-label="Razporeditev tipk">
+                    {KeyboardLayout::ALL
+                        .into_iter()
+                        .map(|layout| {
+                            view! {
+                                <button
+                                    aria-pressed=move || {
+                                        (app.settings.get().keyboard == layout).to_string()
+                                    }
+                                    on:click=move |_| choose(layout)
+                                >
+                                    {layout.name()}
+                                </button>
+                            }
+                        })
+                        .collect_view()}
+                </div>
+                <div class="layout" aria-hidden="true">
+                    {move || {
+                        app.settings
+                            .get()
+                            .keyboard
+                            .rows()
+                            .map(|row| {
+                                let keys = row
+                                    .chars()
+                                    .map(|c| view! { <span>{c}</span> })
+                                    .collect_view();
+                                view! { <p>{keys}</p> }
+                            })
+                            .collect_view()
+                    }}
+                </div>
+            </div>
 
             <h2>"Obvestila"</h2>
             <div class="card">

@@ -10,9 +10,6 @@ use leptos::{ev, prelude::*, task::spawn_local};
 
 use crate::{Tab, answer::Answer, api, is_finished, share, use_app};
 
-/// Zgornji vrsti imata po deset črk, da so tipke široke in poravnane.
-const KEYS: [&str; 3] = ["ertzuiopšž", "asdfghjklč", "cvbnm"];
-
 pub fn mark_class(mark: Mark) -> &'static str {
     match mark {
         Mark::Correct => "correct",
@@ -230,6 +227,7 @@ pub fn Play() -> impl IntoView {
                     .get()
                     .map(|game| {
                         let finished = is_finished(&game);
+                        let keys = app.settings.with(|s| s.keyboard.rows());
                         view! {
                             <section class="play" class:finished=finished>
                                 <header>
@@ -253,8 +251,8 @@ pub fn Play() -> impl IntoView {
                                 } else {
                                     view! {
                                         <div class="keyboard">
-                                            <div>{KEYS[0].chars().map(key).collect_view()}</div>
-                                            <div>{KEYS[1].chars().map(key).collect_view()}</div>
+                                            <div>{keys[0].chars().map(key).collect_view()}</div>
+                                            <div>{keys[1].chars().map(key).collect_view()}</div>
                                             <div>
                                                 <button
                                                     class="key wide enter"
@@ -263,7 +261,7 @@ pub fn Play() -> impl IntoView {
                                                 >
                                                     "Potrdi"
                                                 </button>
-                                                {KEYS[2].chars().map(key).collect_view()}
+                                                {keys[2].chars().map(key).collect_view()}
                                                 <button
                                                     class="key wide"
                                                     aria-label="Izbriši črko"
@@ -318,15 +316,6 @@ fn Outcome(game: Game) -> impl IntoView {
 mod tests {
     use super::*;
     use crkovnik_core::api::Guess;
-
-    #[test]
-    fn keyboard_has_every_letter_once() {
-        let mut keys: Vec<char> = KEYS.concat().chars().collect();
-        let mut alphabet = ALPHABET.to_vec();
-        keys.sort_unstable();
-        alphabet.sort_unstable();
-        assert_eq!(keys, alphabet);
-    }
 
     #[test]
     fn keyboard_keeps_the_best_mark() {

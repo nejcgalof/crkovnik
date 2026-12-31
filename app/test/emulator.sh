@@ -138,6 +138,8 @@ echo "== naslov: $(adb logcat -d | grep -oE 'dat=https://fran[^ ]*' | head -1)"
 adb shell am start -W -n $app/.MainActivity
 sleep 1
 tap "Nastavitve"
+tap "Po abecedi"
+sleep 1
 shot 3-nastavitve
 # Včerajšnje poteze zmagovalke, odziv nanje in zgodovina skupine.
 tap "Skupine"
@@ -237,7 +239,9 @@ adb shell cmd statusbar collapse
 adb shell input keyevent KEYCODE_HOME
 
 adb shell am start -W -n $app/.MainActivity
-# Včeraj odložena posodobitev se nov dan ponudi znova, vabilo pride za njo.
+# Včeraj odložena posodobitev se nov dan ponudi znova, vabilo pride za njo. Če se
+# vabilo pokaže prvo, počakamo, da ga okno s posodobitvijo prekrije.
+expect expect_text "Na voljo je nova verzija"
 tap "Pozneje"
 expect expect_text "Kolesarji"
 shot 4b-vabilo

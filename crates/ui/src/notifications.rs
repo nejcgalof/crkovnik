@@ -86,12 +86,14 @@ async fn send(schedule: Schedule) {
 #[cfg(test)]
 mod tests {
     use super::*;
+    use crate::store::KeyboardLayout;
 
     const ON: Settings = Settings {
         reminder: true,
         reminder_hour: 19,
         winners: true,
         invites: true,
+        keyboard: KeyboardLayout::Qwertz,
     };
 
     fn plan(now: &str, finished: Option<&str>, settings: Settings) -> Vec<String> {
